@@ -82,14 +82,14 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
       heading="Websites & interfaces"
       headingAccent="built to perform."
       headingLevel={headingLevel}
-      description="Responsive, user-friendly client websites and functional web systems—converting designs into clean, accessible interfaces across desktop, tablet, and mobile. Click any card to view all screenshots."
+      description="Responsive, user-friendly client websites and functional web systems. Click any card to inspect the full slideshow and technical breakdown."
     >
       {/* Text Filter Tabs with Sliding Monochrome Indicator */}
       <div
         role="tablist"
         aria-label="Filter projects by type"
         onKeyDown={handleFilterKeyDown}
-        className="flex items-center gap-6 overflow-x-auto border-b border-line mb-8 pb-px"
+        className="flex items-center gap-6 overflow-x-auto border-b border-line mb-6 pb-px"
       >
         {FILTERS.map((filter) => {
           const isActive = activeFilter === filter.id
@@ -124,164 +124,141 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
         })}
       </div>
 
-      {/* Half-Image / Half-Description Split Cards */}
+      {/* Compact Multi-Column Half-Image / Half-Description Card Grid */}
       <div
         id="work-project-list"
         role="tabpanel"
         aria-labelledby={`work-filter-${activeFilter}`}
-        className="space-y-6"
       >
         {filteredProjects.length === 0 ? (
           <p className="py-12 font-mono text-xs text-muted border-y border-line">
             // no projects in this category yet
           </p>
         ) : (
-          filteredProjects.map((project, idx) => {
-            const typeLabel = project.type === 'system' ? 'Web system' : 'Landing page'
-            const stackList = Array.isArray(project.stack) ? project.stack.filter(Boolean) : []
-            const visibleStack = stackList.slice(0, 5)
-            const extraStackCount = Math.max(0, stackList.length - visibleStack.length)
-            const slides = getProjectImages(project)
-            const coverImage = slides[0]?.src || ''
-            const liveUrl = normalizeExternalUrl(project.live)
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {filteredProjects.map((project, idx) => {
+              const typeLabel = project.type === 'system' ? 'Web system' : 'Landing page'
+              const stackList = Array.isArray(project.stack) ? project.stack.filter(Boolean) : []
+              const visibleStack = stackList.slice(0, 3)
+              const extraStackCount = Math.max(0, stackList.length - visibleStack.length)
+              const slides = getProjectImages(project)
+              const coverImage = slides[0]?.src || ''
+              const liveUrl = normalizeExternalUrl(project.live)
 
-            return (
-              <Reveal key={project.id || project.title} delay={Math.min(idx * 0.04, 0.16)}>
-                <article
-                  data-testid="work-card"
-                  data-project-type={project.type}
-                  className="group relative grid grid-cols-1 md:grid-cols-12 border border-line bg-canvas hover:border-line-strong transition-colors duration-200 overflow-hidden"
-                >
-                  {/* Left Half: Project Preview Image (auto-hidden when blank) */}
-                  {coverImage && (
-                    <div className="relative md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[268px] lg:min-h-[292px] bg-surface overflow-hidden border-b md:border-b-0 md:border-r border-line">
-                      <img
-                        src={coverImage}
-                        alt={`${project.title} preview`}
-                        width={960}
-                        height={600}
-                        loading="lazy"
-                        decoding="async"
-                        className={`block w-full h-full object-cover object-top ${
-                          shouldReduceMotion
-                            ? ''
-                            : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
-                        }`}
-                      />
-
-                      {/* Screen Count Indicator */}
-                      {slides.length > 1 && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 border border-line-strong bg-canvas px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink tabular-nums"
-                        >
-                          <Images className="w-3 h-3" aria-hidden="true" />
-                          <span>{slides.length} screens</span>
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Right Half: Structured Editorial Description & Actions */}
-                  <div
-                    className={`${
-                      coverImage ? 'md:col-span-6' : 'md:col-span-12'
-                    } p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-5 min-w-0`}
+              return (
+                <Reveal key={project.id || project.title} delay={Math.min(idx * 0.03, 0.12)}>
+                  <article
+                    data-testid="work-card"
+                    data-project-type={project.type}
+                    className="group relative flex flex-col h-full border border-line bg-canvas hover:border-line-strong transition-colors duration-200 overflow-hidden"
                   >
-                    <div className="min-w-0">
-                      {/* Index · Category · Year · Role */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
-                        <span className="inline-flex items-center gap-2 tabular-nums">
-                          <span className="text-ink">{String(idx + 1).padStart(2, '0')}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{typeLabel}</span>
-                          {project.year && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span>{project.year}</span>
-                            </>
-                          )}
-                        </span>
+                    {/* Top Half: Preview Image (auto-hidden when blank) */}
+                    {coverImage && (
+                      <div className="relative aspect-[16/10] bg-surface overflow-hidden border-b border-line shrink-0">
+                        <img
+                          src={coverImage}
+                          alt={`${project.title} preview`}
+                          width={800}
+                          height={500}
+                          loading="lazy"
+                          decoding="async"
+                          className={`block w-full h-full object-cover object-top ${
+                            shouldReduceMotion
+                              ? ''
+                              : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                          }`}
+                        />
 
-                        {project.role && (
-                          <span className="border border-line bg-surface px-2 py-0.5 text-[10px] text-muted">
-                            {project.role}
+                        {slides.length > 1 && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 border border-line-strong bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink tabular-nums"
+                          >
+                            <Images className="w-3 h-3" aria-hidden="true" />
+                            <span>{slides.length}</span>
                           </span>
                         )}
                       </div>
+                    )}
 
-                      {/* Accessible Stretched Trigger Button on Heading */}
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-snug">
-                        <button
-                          type="button"
-                          data-testid="work-row"
-                          data-project-type={project.type}
-                          onClick={(e) => handleOpenProject(project, e.currentTarget)}
-                          className="text-left w-full break-words [overflow-wrap:anywhere] after:content-[''] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4"
-                        >
-                          {project.title}
-                        </button>
-                      </h3>
+                    {/* Bottom Half: Compact Structured Description & Actions */}
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
+                      <div className="min-w-0">
+                        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-subtle mb-2">
+                          <span className="inline-flex items-center gap-1.5 tabular-nums truncate">
+                            <span className="text-ink">{String(idx + 1).padStart(2, '0')}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{typeLabel}</span>
+                          </span>
+                          {project.year && <span className="shrink-0 tabular-nums">{project.year}</span>}
+                        </div>
 
-                      {/* Concise Description */}
-                      {project.description && (
-                        <p className="mt-3 text-sm text-muted leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]">
-                          {project.description}
-                        </p>
-                      )}
+                        <h3 className="font-display text-lg font-semibold tracking-tight text-ink leading-snug">
+                          <button
+                            type="button"
+                            data-testid="work-row"
+                            data-project-type={project.type}
+                            onClick={(e) => handleOpenProject(project, e.currentTarget)}
+                            className="text-left w-full break-words [overflow-wrap:anywhere] after:content-[''] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+                          >
+                            {project.title}
+                          </button>
+                        </h3>
 
-                      {/* Tech Stack Pills */}
-                      {visibleStack.length > 0 && (
-                        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
-                          {visibleStack.map((tech) => (
-                            <li
-                              key={tech}
-                              className="border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink"
-                            >
-                              {tech}
-                            </li>
-                          ))}
-                          {extraStackCount > 0 && (
-                            <li className="border border-line px-2 py-0.5 font-mono text-[11px] text-subtle">
-                              +{extraStackCount}
-                            </li>
-                          )}
-                        </ul>
-                      )}
-                    </div>
+                        {project.description && (
+                          <p className="mt-2 text-xs sm:text-[13px] text-muted leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]">
+                            {project.description}
+                          </p>
+                        )}
 
-                    {/* Footer Action Strip */}
-                    <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-ink transition-colors duration-150"
-                      >
-                        <span>{slides.length > 1 ? 'Open slideshow & details' : 'View project details'}</span>
-                        <ArrowUpRight
-                          className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
+                        {visibleStack.length > 0 && (
+                          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                            {visibleStack.map((tech) => (
+                              <li
+                                key={tech}
+                                className="border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-ink"
+                              >
+                                {tech}
+                              </li>
+                            ))}
+                            {extraStackCount > 0 && (
+                              <li className="border border-line px-1.5 py-0.5 font-mono text-[10px] text-subtle">
+                                +{extraStackCount}
+                              </li>
+                            )}
+                          </ul>
+                        )}
+                      </div>
+
+                      <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
+                        <span
                           aria-hidden="true"
-                        />
-                      </span>
-
-                      {liveUrl && (
-                        <a
-                          href={liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-testid="work-card-live"
-                          aria-label={`Visit ${project.title} live website`}
-                          className="relative z-10 inline-flex items-center gap-1.5 min-h-[34px] px-3.5 py-1 bg-invert-bg text-invert-fg font-mono text-[11px] uppercase tracking-wider hover:opacity-85 transition-opacity duration-150"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] text-muted group-hover:text-ink transition-colors duration-150"
                         >
-                          <span>Live</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      )}
+                          <span>{slides.length > 1 ? 'Slideshow' : 'Details'}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </span>
+
+                        {liveUrl && (
+                          <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-testid="work-card-live"
+                            aria-label={`Visit ${project.title} live website`}
+                            className="relative z-10 inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 bg-invert-bg text-invert-fg font-mono text-[10px] uppercase tracking-wider hover:opacity-85 transition-opacity duration-150"
+                          >
+                            <span>Live</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
-            )
-          })
+                  </article>
+                </Reveal>
+              )
+            })}
+          </div>
         )}
       </div>
 

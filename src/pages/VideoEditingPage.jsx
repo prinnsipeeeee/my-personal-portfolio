@@ -19,25 +19,25 @@ export default function VideoEditingPage({ data = videoEditingData }) {
   return (
     <Section
       id="video-editing"
-      label="video editing"
-      heading="Visual storytelling,"
-      headingAccent="frame by frame."
+      label="video editing · church reels"
+      heading="Church Reels &"
+      headingAccent="vertical storytelling."
       headingLevel="h1"
       description={source?.intro}
       className="border-b-0"
     >
-      {/* Capabilities Summary Bar */}
+      {/* Compact Capabilities Strip */}
       {capabilities.length > 0 && (
         <ul
           aria-label="Video editing capabilities"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
         >
           {capabilities.map((cap, idx) => (
             <li
               key={idx}
-              className="border border-line bg-surface/50 px-4 py-3 text-xs sm:text-sm text-ink flex items-start gap-2.5"
+              className="border border-line bg-surface/50 px-3.5 py-2.5 text-xs text-ink flex items-start gap-2"
             >
-              <span className="font-mono text-[11px] text-subtle tabular-nums shrink-0 mt-0.5">
+              <span className="font-mono text-[10px] text-subtle tabular-nums shrink-0 mt-0.5">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <span className="leading-snug">{cap}</span>
@@ -46,95 +46,86 @@ export default function VideoEditingPage({ data = videoEditingData }) {
         </ul>
       )}
 
-      {/* Playable Video Showcase List */}
+      {/* Side-by-Side 3-Column Church Reels Grid */}
       {samples.length === 0 ? (
-        <p className="py-12 font-mono text-xs text-muted border-y border-line">
+        <p className="py-10 font-mono text-xs text-muted border-y border-line">
           // no video editing samples added yet
         </p>
       ) : (
-        <div className="space-y-8" data-testid="video-samples-list">
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+          data-testid="video-samples-list"
+        >
           {samples.map((sample, idx) => {
             const techniques = Array.isArray(sample.techniques)
               ? sample.techniques.filter(Boolean)
               : []
 
             return (
-              <Reveal key={sample.id || sample.title} delay={Math.min(idx * 0.04, 0.16)}>
+              <Reveal key={sample.id || sample.title} delay={Math.min(idx * 0.04, 0.12)}>
                 <article
                   data-testid="video-sample-card"
-                  className="grid grid-cols-1 lg:grid-cols-12 border border-line bg-canvas overflow-hidden"
+                  className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
                 >
-                  {/* Video Player Stage */}
-                  <div className="lg:col-span-7 p-4 sm:p-5 bg-surface/40 border-b lg:border-b-0 lg:border-r border-line flex items-center justify-center">
+                  {/* Top: Vertical Reel Player Frame */}
+                  <div className="p-4 bg-surface/40 border-b border-line flex items-center justify-center">
                     <VideoPlayer sample={sample} />
                   </div>
 
-                  {/* Video Project Details */}
-                  <div className="lg:col-span-5 p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-6 min-w-0">
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-subtle">
-                        <span className="tabular-nums">
+                  {/* Bottom: Compact Reel Details */}
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-subtle">
+                        <span className="tabular-nums truncate">
                           {String(idx + 1).padStart(2, '0')}
                           {sample.category ? ` · ${sample.category}` : ''}
-                          {sample.year ? ` · ${sample.year}` : ''}
                         </span>
                         {sample.isPlaceholder && (
-                          <span className="border border-line-strong bg-surface px-2 py-0.5 text-[10px] text-ink">
-                            Ready for upload
+                          <span className="shrink-0 border border-line-strong bg-surface px-1.5 py-0.5 text-[9px] text-ink">
+                            Ready
                           </span>
                         )}
                       </div>
 
-                      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-snug break-words [overflow-wrap:anywhere]">
+                      <h2 className="font-display text-lg font-semibold tracking-tight text-ink leading-snug break-words [overflow-wrap:anywhere]">
                         {sample.title}
                       </h2>
 
                       {sample.description && (
-                        <p className="text-sm text-muted leading-relaxed break-words [overflow-wrap:anywhere]">
+                        <p className="text-xs sm:text-[13px] text-muted leading-relaxed break-words [overflow-wrap:anywhere]">
                           {sample.description}
                         </p>
                       )}
 
-                      <dl className="border-t border-line divide-y divide-line text-sm">
-                        {sample.role && (
-                          <div className="py-2.5 flex items-baseline justify-between gap-3">
-                            <dt className="font-mono text-[11px] uppercase tracking-wider text-subtle shrink-0">
-                              Role
-                            </dt>
-                            <dd className="text-ink text-right break-words [overflow-wrap:anywhere]">
-                              {sample.role}
-                            </dd>
-                          </div>
-                        )}
-                        {sample.editingStyle && (
-                          <div className="py-2.5 space-y-1">
-                            <dt className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-                              Editing style
-                            </dt>
-                            <dd className="text-xs sm:text-sm text-ink leading-relaxed break-words [overflow-wrap:anywhere]">
-                              {sample.editingStyle}
-                            </dd>
-                          </div>
-                        )}
-                      </dl>
+                      {(sample.role || sample.editingStyle) && (
+                        <dl className="pt-2 border-t border-line space-y-1.5 text-xs">
+                          {sample.role && (
+                            <div className="flex items-baseline justify-between gap-2">
+                              <dt className="font-mono text-[10px] uppercase text-subtle">Role</dt>
+                              <dd className="text-ink text-right">{sample.role}</dd>
+                            </div>
+                          )}
+                          {sample.editingStyle && (
+                            <div>
+                              <dt className="font-mono text-[10px] uppercase text-subtle">Style</dt>
+                              <dd className="text-muted leading-snug mt-0.5">{sample.editingStyle}</dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
                     </div>
 
                     {techniques.length > 0 && (
-                      <div className="pt-4 border-t border-line space-y-2">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">
-                          Techniques used
-                        </p>
-                        <ul className="flex flex-wrap gap-1.5">
-                          {techniques.map((tech) => (
-                            <li
-                              key={tech}
-                              className="border border-line bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink"
-                            >
-                              {tech}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <ul className="pt-3 border-t border-line flex flex-wrap gap-1.5">
+                        {techniques.map((tech) => (
+                          <li
+                            key={tech}
+                            className="border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-ink"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </article>
@@ -145,21 +136,21 @@ export default function VideoEditingPage({ data = videoEditingData }) {
       )}
 
       {/* Next Navigation CTA */}
-      <div className="mt-12 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-10 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted">
-          Need video edits for social campaigns, promos, or YouTube content?
+          Looking for clean church Reels or vertical short-form video editing?
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/social-media"
-            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
           >
             <span>Social Media Work</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
           >
             <span>Inquire About Editing</span>
           </Link>

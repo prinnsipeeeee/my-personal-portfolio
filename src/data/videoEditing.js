@@ -1,19 +1,13 @@
 /**
- * Video Editing Portfolio Data
+ * Video Editing Portfolio Data (Church Reels & Short-Form Vertical Edits)
  *
- * Paano maglagay ng sarili mong playable videos:
- * 1. OPTION A (Local MP4/WebM — pinakamabilis at walang ads):
- *    - Ilagay ang compressed `.mp4` (H.264, ideal <= 15–25MB) sa `public/videos/` (hal. `public/videos/reel-01.mp4`).
- *    - Opsyonal: maglagay ng thumbnail image sa `public/videos/reel-01-poster.jpg` para mabilis ang load.
- *    - Ilagay sa entry: `videoSrc: '/videos/reel-01.mp4'`, `poster: '/videos/reel-01-poster.jpg'`, `isPlaceholder: false`.
+ * Paano maglagay ng sarili mong playable reels:
+ * 1. OPTION A (Local MP4/WebM — pinakamabilis):
+ *    - Ilagay ang `.mp4` reels mo sa `public/videos/` (hal. `public/videos/church-reel-01.mp4`).
+ *    - Ilagay sa entry: `videoSrc: '/videos/church-reel-01.mp4'`, `isPlaceholder: false`.
  *
- * 2. OPTION B (YouTube, Vimeo, o Google Drive embed — hindi mabigat sa repo/hosting):
- *    - I-paste lang ang YouTube link (`https://youtu.be/...` o `https://www.youtube.com/watch?v=...`),
- *      YouTube Shorts link, Vimeo link, o Google Drive share link sa `embedUrl`.
- *    - Awtomatikong kino-convert ng `resolveEmbedUrl()` ang link at click-to-load ito para hindi bumagal ang page.
- *
- * PAALALA: Walang inimbentong kliyente rito — ang mga entry sa ibaba ay malinaw na ready-to-fill slots.
- * Palitan ang `// EDIT ME` fields at gawing `isPlaceholder: false` kapag nailagay mo na ang aktwal mong videos.
+ * 2. OPTION B (YouTube Shorts, Vimeo, o Google Drive share link):
+ *    - I-paste lang ang link sa `embedUrl` (awtomatikong kino-convert ng `resolveEmbedUrl()`).
  */
 
 /**
@@ -29,7 +23,6 @@ export function resolveEmbedUrl(rawUrl) {
     const url = new URL(trimmed)
     const host = url.hostname.replace(/^www\./, '').toLowerCase()
 
-    // YouTube standard watch, shorts, or youtu.be
     if (host === 'youtu.be') {
       const id = url.pathname.replace(/^\//, '').split('/')[0]
       return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : ''
@@ -44,13 +37,11 @@ export function resolveEmbedUrl(rawUrl) {
       return v ? `https://www.youtube-nocookie.com/embed/${v}?rel=0` : ''
     }
 
-    // Vimeo
     if (host === 'vimeo.com') {
       const id = url.pathname.replace(/^\//, '').split('/')[0]
       return /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}` : ''
     }
 
-    // Google Drive file share link
     if (host === 'drive.google.com') {
       const match = url.pathname.match(/\/file\/d\/([^/]+)/)
       if (match?.[1]) return `https://drive.google.com/file/d/${match[1]}/preview`
@@ -65,58 +56,58 @@ export function resolveEmbedUrl(rawUrl) {
 
 export const videoEditingData = {
   intro:
-    'A dedicated showcase for my video editing work—covering pacing, clean cuts, subtitles, audio balancing, and platform-ready exports for both widescreen and vertical formats.',
+    'Focused on editing vertical Reels for our church—crafting meaningful Sunday service highlights, worship moments, sermon clips, and ministry announcements optimized for Facebook Reels, Instagram, and TikTok.',
   capabilities: [
-    'Clean cuts, rhythm & narrative pacing',
-    'Dynamic captions & readable subtitles',
-    'Audio cleanup, background music & SFX balance',
-    '16:9 widescreen & 9:16 vertical (Reels / TikTok / Shorts) exports',
+    'Church Reels & vertical 9:16 short-form editing',
+    'Sermon clip pacing, clean cuts & smooth transitions',
+    'Readable scripture, lyrics & message captions',
+    'Clear vocal audio & background worship music balance',
   ],
   samples: [
     {
-      id: 'video-sample-01',
-      title: 'Promotional / Highlight Edit (Sample Slot)', // EDIT ME: Palitan ng actual project title mo
-      category: 'Short-Form / Promo', // EDIT ME
-      aspectRatio: '16/9', // '16/9' para sa landscape o '9/16' para sa Reels/TikTok
-      role: 'Video Editor', // EDIT ME
+      id: 'church-reel-01',
+      title: 'Sunday Service Highlight Reel', // EDIT ME: Palitan ng actual title ng church reel mo
+      category: 'Church Reel · 9:16',
+      aspectRatio: '9/16',
+      role: 'Church Media Video Editor',
       year: '2026', // EDIT ME
-      editingStyle: 'Clean cuts, beat-synced pacing & crisp typography overlays', // EDIT ME
-      techniques: ['Jump Cuts & Pacing', 'Color & Exposure Balancing', 'Audio Mixing', 'On-Screen Captions'], // EDIT ME
+      editingStyle: 'Heartfelt storytelling pacing with smooth transitions and clean message captions',
+      techniques: ['9:16 Vertical Framing', 'Sermon Clip Cutting', 'Clean Subtitles', 'Music Sync'],
       description:
-        'Ready-to-upload video showcase slot. Drop your `.mp4` file into `public/videos/` or paste a YouTube / Google Drive link in `src/data/videoEditing.js` to display your playable edit here.', // EDIT ME
-      videoSrc: '', // EDIT ME: hal. '/videos/promo-edit.mp4'
-      embedUrl: '', // EDIT ME: hal. 'https://youtu.be/VIDEO_ID' o Google Drive share link
-      poster: '', // EDIT ME: opsyonal na thumbnail image path
+        'Vertical recap Reel capturing key fellowship and Sunday service moments for church social media posting. Drop your `.mp4` or embed link in `videoEditing.js` to play live.', // EDIT ME
+      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-01.mp4'
+      embedUrl: '', // EDIT ME: hal. YouTube Shorts o Google Drive link
+      poster: '', // EDIT ME: opsyonal na thumbnail image
       isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video
     },
     {
-      id: 'video-sample-02',
-      title: 'Vertical Social Reel / TikTok Edit (Sample Slot)', // EDIT ME
-      category: 'Reels / TikTok', // EDIT ME
+      id: 'church-reel-02',
+      title: 'Worship & Ministry Moment Reel', // EDIT ME
+      category: 'Worship Reel · 9:16',
       aspectRatio: '9/16',
-      role: 'Video Editor & Content Creator', // EDIT ME
+      role: 'Church Media Video Editor',
       year: '2026', // EDIT ME
-      editingStyle: 'Fast hook-first retention pacing with bold readable captions', // EDIT ME
-      techniques: ['Hook Structuring', 'Kinetic Subtitles', 'B-Roll Layering', 'Sound Effects'], // EDIT ME
+      editingStyle: 'Beat-matched worship cuts with atmospheric color balance and lyric overlays',
+      techniques: ['Worship Audio Balance', 'Lyric / Verse Captions', 'Color Tone Adjustment', 'B-Roll Flow'],
       description:
-        'Ready-to-upload vertical video slot designed for Reels, TikTok, or YouTube Shorts samples. Supports native HTML5 playback with `preload="metadata"` so pages stay fast.', // EDIT ME
-      videoSrc: '', // EDIT ME: hal. '/videos/vertical-reel.mp4'
-      embedUrl: '', // EDIT ME: hal. 'https://youtube.com/shorts/VIDEO_ID'
+        'Short-form vertical Reel highlighting worship and youth ministry moments built for clear mobile viewing and social engagement.', // EDIT ME
+      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-02.mp4'
+      embedUrl: '', // EDIT ME
       poster: '',
       isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video
     },
     {
-      id: 'video-sample-03',
-      title: 'Event / Story Montage Edit (Sample Slot)', // EDIT ME
-      category: 'Event / Montage', // EDIT ME
-      aspectRatio: '16/9',
-      role: 'Video Editor', // EDIT ME
+      id: 'church-reel-03',
+      title: 'Church Event & Announcement Reel', // EDIT ME
+      category: 'Event Promo · 9:16',
+      aspectRatio: '9/16',
+      role: 'Church Media Video Editor',
       year: '2026', // EDIT ME
-      editingStyle: 'Smooth storytelling flow with ambient audio and subtle transitions', // EDIT ME
-      techniques: ['Story Assembly', 'Smooth Transitions', 'Music Ducking', 'Export Optimization'], // EDIT ME
+      editingStyle: 'Clear, engaging announcement pacing with legible dates, details, and call-to-action',
+      techniques: ['Hook Opening', 'Title Overlays', 'Audio Ducking', 'Social Export Optimization'],
       description:
-        'Ready-to-upload widescreen montage slot for event recaps, client showcases, or product demos. Add your real video asset in `src/data/videoEditing.js`.', // EDIT ME
-      videoSrc: '', // EDIT ME
+        'Promotional vertical Reel created for upcoming church gatherings, youth fellowships, and community events posted on church pages.', // EDIT ME
+      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-03.mp4'
       embedUrl: '', // EDIT ME
       poster: '',
       isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video

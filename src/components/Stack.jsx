@@ -58,7 +58,7 @@ export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
           // no stack items configured yet
         </p>
       ) : (
-        <div className="space-y-14">
+        <div className="space-y-8">
           {visibleGroups.map((group, groupIdx) => {
             const isPrimary = group.emphasis === 'primary' || groupIdx === 0
             const isCompact = group.emphasis === 'compact'
@@ -66,15 +66,15 @@ export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
             return (
               <Reveal
                 key={group.id || group.label}
-                delay={groupIdx * 0.05}
-                className="border-t border-line pt-8"
+                delay={groupIdx * 0.04}
+                className="border-t border-line pt-6"
               >
                 <div
                   data-testid={`stack-group-${group.id}`}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start"
                 >
                   {/* Left: Group Label & Short Description */}
-                  <div className="lg:col-span-4 space-y-2 min-w-0">
+                  <div className="lg:col-span-3 space-y-1.5 min-w-0">
                     <div className="flex items-baseline justify-between lg:justify-start lg:gap-3">
                       <h3
                         className={`font-display tracking-tight text-ink ${
@@ -94,14 +94,14 @@ export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
                     )}
                   </div>
 
-                  {/* Right: Hairline Rows / Grid (No cards, no shadows, no level bars) */}
-                  <div className="lg:col-span-8 min-w-0">
+                  {/* Right: Compact Multi-Column Hairline Grid */}
+                  <div className="lg:col-span-9 min-w-0">
                     {isCompact ? (
                       <ul className="divide-y divide-line border-t border-line lg:border-t-0">
                         {group.skills.map((skill) => (
                           <li
                             key={skill.name}
-                            className="group py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 min-w-0"
+                            className="group py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 min-w-0"
                           >
                             <span
                               title={skill.name}
@@ -122,17 +122,11 @@ export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
                         ))}
                       </ul>
                     ) : (
-                      <ul
-                        className={`grid grid-cols-1 ${
-                          isPrimary ? 'sm:grid-cols-2 gap-x-8' : 'sm:grid-cols-2 gap-x-8'
-                        }`}
-                      >
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6">
                         {group.skills.map((skill) => (
                           <li
                             key={skill.name}
-                            className={`group flex items-start gap-3.5 border-b border-line min-w-0 transition-colors duration-150 ${
-                              isPrimary ? 'py-5' : 'py-4'
-                            }`}
+                            className="group flex items-start gap-3 border-b border-line py-3.5 min-w-0 transition-colors duration-150"
                           >
                             <SkillIcon skill={skill} size={isPrimary ? 'lg' : 'md'} />
                             <div className="min-w-0 flex-1">

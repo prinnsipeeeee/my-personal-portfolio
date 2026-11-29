@@ -86,9 +86,10 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
               platform: 'Facebook',
               role: 'Social Media Manager',
               period: '2026',
-              description: 'Testing screenshot gallery and lightbox.',
+              description: 'Testing landscape page screenshot and lightbox.',
               responsibilities: ['Created weekly promotional posts.'],
-              screenshots: ['/rozana-1.png', '/rozana-2.png'],
+              screenshot: '/rozana-1.png',
+              screenshots: ['/rozana-2.png'],
               isPlaceholder: false,
             },
           ],
@@ -98,7 +99,7 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
 
     await page.goto('/social-media')
     const shotBtns = page.getByTestId('social-screenshot-btn')
-    await expect(shotBtns).toHaveCount(2)
+    await expect(shotBtns).toHaveCount(1)
     await shotBtns.first().click()
 
     const lightbox = page.getByTestId('social-lightbox')
@@ -107,7 +108,7 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     await expect(lightbox).toBeHidden()
   })
 
-  test('Other Work Experiences page presents all 3 authentic roles clearly and passes axe', async ({ page }) => {
+  test('Other Work Experiences page presents all 3 roles with photo slots clearly and passes axe', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/other-experience')
 
@@ -119,6 +120,7 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     )
     await expect(page.getByTestId('other-role-live-seller')).toContainText('Live Seller')
     await expect(page.getByTestId('other-role-tricycle-driver')).toContainText('Tricycle Driver')
+    await expect(page.getByTestId('other-photo-placeholder')).toHaveCount(3)
 
     await runAxeScan(page)
   })

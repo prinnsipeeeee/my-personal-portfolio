@@ -1,81 +1,80 @@
 /**
  * Social Media Management Portfolio Data
  *
- * Paano maglagay ng actual screenshots at outputs mo:
- * 1. Ilagay ang screenshots ng posts, page feed, o campaign outputs sa `public/social/`
- *    (hal. `public/social/campaign-1.png`, `public/social/campaign-2.png`).
- * 2. I-update ang `screenshots: ['/social/campaign-1.png', ...]` sa bawat entry sa ibaba.
- * 3. Palitan ang `// EDIT ME` descriptions ng tunay mong responsibilities at gawing `isPlaceholder: false`.
- *
- * PAALALA: Walang inimbentong brand, client, o fake follower stats dito — malinaw na placeholder slots
- * ang mga ito na handa na para sa aktwal mong social media screenshots.
+ * Paano maglagay ng actual page screenshot mo (landscape 16:9 default):
+ * 1. Ilagay ang landscape screenshot ng page sa `public/social/` (hal. `public/social/page-01.png`).
+ * 2. Ilagay ang path sa `screenshot: '/social/page-01.png'` (o `screenshots: [...]` kung higit sa isa).
+ * 3. Palitan ang `// EDIT ME` fields at gawing `isPlaceholder: false`.
  */
 
 export const socialMediaData = {
   intro:
-    'Practical experience managing social media pages, creating consistent visual and written content, and engaging directly with online audiences and customers.',
+    'Practical experience managing social media pages, preparing consistent posts and Reels, and communicating clearly with online audiences and inquiries.',
   coreActivities: [
     {
-      title: 'Content Creation & Scheduling',
-      detail: 'Designing clean post visuals, preparing captions, and keeping feeds active and organized.',
+      title: 'Content Creation & Posting',
+      detail: 'Preparing visual posts, Reels, and captions to keep pages active and organized.',
     },
     {
-      title: 'Page Management & Brand Voice',
-      detail: 'Maintaining clear, approachable messaging aligned with the page or business goals.',
+      title: 'Page Management & Consistency',
+      detail: 'Maintaining clear page layout, timely announcements, and approachable messaging.',
     },
     {
-      title: 'Audience & Customer Communication',
-      detail: 'Responding promptly to comments and inbox inquiries to build trust and guide buyers.',
+      title: 'Audience Communication',
+      detail: 'Responding politely and promptly to comments, messages, and inquiries.',
     },
   ],
   projects: [
     {
       id: 'social-sample-01',
-      title: 'Page Content & Feed Management (Sample Slot)', // EDIT ME: Palitan ng pangalan ng page/campaign mo
-      platform: 'Facebook / Instagram', // EDIT ME
-      role: 'Social Media Manager & Content Creator', // EDIT ME
-      period: 'Add dates', // EDIT ME: hal. '2025 – 2026'
+      title: 'Page Feed & Content Management', // EDIT ME: Palitan ng pangalan ng page
+      platform: 'Facebook Page', // EDIT ME
+      role: 'Social Media Manager', // EDIT ME
+      period: '2025 – 2026', // EDIT ME
       description:
-        'Ready-to-fill slot for your real social media page management screenshots—such as feed layout, scheduled posts, or promotional announcements.', // EDIT ME
+        'Managed regular page posts, announcements, and content updates to keep followers informed and engaged.', // EDIT ME
       responsibilities: [
-        'Planned and published regular posts tailored to the page audience.', // EDIT ME
-        'Designed simple promotional graphics and wrote clear, readable captions.', // EDIT ME
-        'Monitored comments and replied to incoming inquiries politely and promptly.', // EDIT ME
+        'Published scheduled posts, Reels, and event updates consistently.',
+        'Wrote clear captions and maintained an approachable page voice.',
+        'Monitored comments and responded to audience inquiries promptly.',
       ],
-      screenshots: [], // EDIT ME: hal. ['/social/page-feed-1.png', '/social/page-post-2.png']
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshots na
+      screenshot: '', // EDIT ME: Landscape screenshot ng page (hal. '/social/page-01.png')
+      screenshots: [], // Optional extra screenshots
+      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
     },
     {
       id: 'social-sample-02',
-      title: 'Promotional Campaign & Visual Posts (Sample Slot)', // EDIT ME
-      platform: 'Facebook / TikTok', // EDIT ME
+      title: 'Promotional Content & Announcements', // EDIT ME
+      platform: 'Facebook / Instagram', // EDIT ME
       role: 'Content Creator', // EDIT ME
-      period: 'Add dates', // EDIT ME
+      period: '2025 – 2026', // EDIT ME
       description:
-        'Ready-to-fill slot for product promos, event announcements, or visual carousel posts you created and published.', // EDIT ME
+        'Created promotional posts, visual graphics, and timely announcements tailored for clear mobile and desktop viewing.', // EDIT ME
       responsibilities: [
-        'Created eye-catching announcement graphics and short-form promotional posts.', // EDIT ME
-        'Organized post copy with clear calls to action for inquiries and orders.', // EDIT ME
-        'Coordinated updates and visual revisions based on audience feedback.', // EDIT ME
+        'Designed simple announcement visuals and readable post layouts.',
+        'Structured captions with clear dates, details, and calls to action.',
+        'Updated content quickly based on feedback and event changes.',
       ],
-      screenshots: [], // EDIT ME: hal. ['/social/promo-1.png', '/social/promo-2.png']
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshots na
+      screenshot: '', // EDIT ME: hal. '/social/page-02.png'
+      screenshots: [],
+      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
     },
     {
       id: 'social-sample-03',
-      title: 'Community Engagement & Live Promotion (Sample Slot)', // EDIT ME
+      title: 'Community & Live Audience Engagement', // EDIT ME
       platform: 'Facebook Live / Messenger', // EDIT ME
-      role: 'Page Coordinator & Live Presenter', // EDIT ME
-      period: 'Add dates', // EDIT ME
+      role: 'Page Coordinator', // EDIT ME
+      period: '2025 – 2026', // EDIT ME
       description:
-        'Ready-to-fill slot showcasing real screenshots of live selling promos, customer engagement threads, or community updates.', // EDIT ME
+        'Supported live posts, answered viewer questions in real time, and followed up on inquiries cleanly across channels.', // EDIT ME
       responsibilities: [
-        'Promoted upcoming sessions and answered viewer questions in real time.', // EDIT ME
-        'Followed up with interested buyers and organized customer inquiries clearly.', // EDIT ME
-        'Kept communication friendly, accurate, and dependable across channels.', // EDIT ME
+        'Promoted live sessions and engaged with active comments.',
+        'Organized incoming buyer and community questions clearly.',
+        'Maintained friendly, accurate, and dependable communication.',
       ],
-      screenshots: [], // EDIT ME: hal. ['/social/engagement-1.png']
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshots na
+      screenshot: '', // EDIT ME: hal. '/social/page-03.png'
+      screenshots: [],
+      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
     },
   ],
 }

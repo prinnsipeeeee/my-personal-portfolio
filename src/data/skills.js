@@ -69,7 +69,7 @@ export const skillsData = {
       items: [
         {
           name: 'Video Editing',
-          detail: 'Cutting, pacing, clean transitions, subtitles/captions, audio balancing, and preparing exports for web and social platforms.',
+          detail: 'Editing vertical 9:16 church Reels—service highlights, worship clips, clean captions, audio balance, and social-ready exports.',
         },
         {
           name: 'Social Media Content Creation',

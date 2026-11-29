@@ -50,9 +50,9 @@ export const profileData = {
       num: '02',
       to: '/video-editing',
       title: 'Video Editing',
-      subtitle: 'Playable video samples, pacing, transitions & storytelling edits',
-      meta: 'Built-in video showcase',
-      cta: 'Watch video samples',
+      subtitle: 'Vertical church Reels, service highlights, captions & smooth pacing',
+      meta: '9:16 Church Reels showcase',
+      cta: 'Watch church reels',
     },
     {
       num: '03',

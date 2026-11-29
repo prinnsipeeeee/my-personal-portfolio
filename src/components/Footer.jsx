@@ -21,7 +21,7 @@ export default function Footer() {
       role="contentinfo"
       className="border-t border-line bg-canvas text-ink overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-6 space-y-6">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-5 space-y-5">
         {/* Quick Page Directory Links */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-5 border-b border-line font-mono text-xs text-muted">
           {profileData.navLinks.map((link) => (

@@ -27,10 +27,13 @@ test.describe('Contact page and Footer', () => {
     await copyBtn.click()
     await expect(copyBtn).toContainText('Copied')
 
-    // External social links open in new tab safely
+    // External social links include GitHub, LinkedIn, and Facebook safely
     const socials = contact.getByTestId('contact-social-link')
     const socialCount = await socials.count()
-    expect(socialCount).toBeGreaterThan(0)
+    expect(socialCount).toBe(3)
+    await expect(contact).toContainText('GitHub')
+    await expect(contact).toContainText('LinkedIn')
+    await expect(contact).toContainText('Facebook')
     for (let i = 0; i < socialCount; i++) {
       await expect(socials.nth(i)).toHaveAttribute('target', '_blank')
       await expect(socials.nth(i)).toHaveAttribute('rel', 'noopener noreferrer')

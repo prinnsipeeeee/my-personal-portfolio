@@ -28,7 +28,7 @@ export default function HomePage() {
         id="home"
         className="relative border-b border-line bg-dot-grid"
       >
-        <div className="max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28">
+        <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
           {/* Eyebrow & Availability */}
           <motion.div
             {...itemProps(0)}
@@ -154,7 +154,7 @@ export default function HomePage() {
         headingAccent="dedicated page."
         description="Jump straight to the work, skills, or experience most relevant to your team—no endless scrolling."
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-testid="home-directory">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="home-directory">
           {profileData.directoryCards.map((card, idx) => (
             <Reveal key={card.to} delay={Math.min(idx * 0.04, 0.16)}>
               <Link

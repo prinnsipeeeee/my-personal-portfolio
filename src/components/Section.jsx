@@ -22,19 +22,19 @@ export default function Section({
   const HeadingTag = headingLevel === 'h1' ? 'h1' : 'h2'
   const headingSizeClass =
     headingLevel === 'h1'
-      ? 'text-3xl sm:text-4xl lg:text-5xl leading-[1.1]'
-      : 'text-3xl sm:text-4xl leading-[1.15]'
+      ? 'text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1]'
+      : 'text-2xl sm:text-3xl leading-[1.15]'
 
   return (
     <section
       id={id}
-      className={`relative scroll-mt-20 lg:scroll-mt-8 py-16 sm:py-24 border-b border-line ${textureClass} ${className}`}
+      className={`relative scroll-mt-20 lg:scroll-mt-8 py-12 sm:py-16 border-b border-line ${textureClass} ${className}`}
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         {(label || heading) && (
-          <Reveal className="mb-10 sm:mb-12">
+          <Reveal className="mb-8 sm:mb-10">
             {label && (
-              <p className="font-mono text-xs tracking-wider text-muted mb-3">
+              <p className="font-mono text-xs tracking-wider text-muted mb-2.5">
                 // {label}
               </p>
             )}
@@ -55,7 +55,7 @@ export default function Section({
               </HeadingTag>
             )}
             {description && (
-              <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
+              <p className="mt-3 max-w-2xl text-sm sm:text-[15px] text-muted leading-relaxed">
                 {description}
               </p>
             )}

@@ -1,83 +1,71 @@
 /**
  * Other Work Experiences (Non-IT & Hands-On Practical Roles)
  *
- * Authentic, real-world roles that shaped Prince's communication skills,
- * customer service, responsibility, and adaptability across environments.
- * Palitan ang `period` o dagdagan ng detalye kung nais mo (`// EDIT ME`).
+ * Paano maglagay ng sarili mong photos:
+ * - Ilagay ang pictures sa `public/other/` (hal. `public/other/kiddie-pool.jpg`, `public/other/live-seller.jpg`, `public/other/tricycle.jpg`).
+ * - I-update ang `image: '/other/...'` sa bawat role sa ibaba.
  */
 
 export const otherExperienceData = {
   intro:
-    'Good work ethic is built everywhere—not only behind a computer screen. These hands-on roles taught me how to communicate clearly with all kinds of people, stay reliable under pressure, and adapt quickly to any environment.',
+    'Strong work ethic is built everywhere—not only behind a screen. These hands-on roles built my communication skills, customer care, responsibility, and adaptability across different environments.',
   roles: [
     {
       id: 'kiddie-pool-organizer',
       num: '01',
       role: 'Kiddie Pool Playground Organizer',
-      category: 'Event Operations & Customer Care',
-      period: 'Hands-on Experience', // EDIT ME: Pwedeng palitan ng eksaktong taon (hal. '2024 – 2025')
+      category: 'Event Operations & Care',
+      period: 'Hands-on Experience', // EDIT ME: Palitan ng eksaktong taon kung gusto mo
+      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/kiddie-pool.jpg')
+      imageAlt: 'Kiddie Pool Playground Organizer work experience',
       summary:
-        'Coordinated and managed a kiddie pool playground area, making sure setups were clean, orderly, and safe while assisting parents and children throughout each session.',
+        'Coordinated and managed a kiddie pool playground area—keeping setups clean, orderly, and safe while assisting parents and children throughout each session.',
       responsibilities: [
-        'Prepared, organized, and maintained the playground setup before and after sessions to ensure a safe and welcoming space.',
-        'Guided parents and children clearly on guidelines, schedules, and area safety with patience and warmth.',
-        'Handled guest questions, managed crowd flow during busy hours, and resolved practical on-site concerns quickly.',
+        'Prepared and maintained the playground setup for a safe, welcoming experience.',
+        'Guided parents and children clearly on area guidelines and schedules.',
+        'Handled guest questions and resolved practical on-site concerns calmly.',
       ],
-      skillsGained: [
-        'Customer Care & Patience',
-        'Safety & Responsibility',
-        'Event Coordination',
-        'Clear Verbal Communication',
-        'Staying Calm Under Pressure',
-      ],
+      skillsGained: ['Customer Care', 'Safety & Accountability', 'Event Coordination', 'Clear Communication'],
       takeaway:
-        'Taught me how to stay organized in lively, fast-moving spaces and take ownership of people’s safety and overall experience.',
+        'Built calm organization and full ownership of people’s safety and experience in busy spaces.',
     },
     {
       id: 'live-seller',
       num: '02',
       role: 'Live Seller',
-      category: 'Online Sales & Live Communication',
-      period: 'Hands-on Experience', // EDIT ME: Pwedeng palitan ng eksaktong taon
+      category: 'Online Sales & Live Hosting',
+      period: 'Hands-on Experience', // EDIT ME
+      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/live-seller.jpg')
+      imageAlt: 'Live Seller hosting online selling sessions',
       summary:
-        'Hosted live online selling sessions—presenting products clearly on camera, interacting with viewers in real time, and coordinating inquiries and orders smoothly.',
+        'Hosted live online selling sessions—presenting products clearly on camera, engaging viewers in real time, and coordinating buyer inquiries and orders smoothly.',
       responsibilities: [
-        'Presented products clearly and honestly on live video while keeping viewers engaged and informed.',
-        'Read and responded to rapid live comments, pricing questions, and product requests without losing composure.',
-        'Tracked buyer reservations and followed through on customer inquiries to ensure smooth order confirmation.',
+        'Presented items clearly and honestly on live video to keep viewers engaged.',
+        'Responded quickly to rapid live comments, pricing questions, and requests.',
+        'Tracked buyer reservations and followed through cleanly on order details.',
       ],
-      skillsGained: [
-        'Real-Time Communication',
-        'Customer Engagement',
-        'Confidence on Camera',
-        'Multitasking & Quick Thinking',
-        'Sales & Inquiry Handling',
-      ],
+      skillsGained: ['Live Communication', 'Customer Engagement', 'On-Camera Confidence', 'Multitasking'],
       takeaway:
-        'Sharpened my ability to think on my feet, communicate persuasively with energy, and handle customer expectations accurately in real time.',
+        'Sharpened quick thinking, persuasive communication, and real-time customer handling under pressure.',
     },
     {
       id: 'tricycle-driver',
       num: '03',
       role: 'Tricycle Driver',
-      category: 'Daily Transport & Community Service',
-      period: 'Hands-on Experience', // EDIT ME: Pwedeng palitan ng eksaktong taon
+      category: 'Transport & Community Service',
+      period: 'Hands-on Experience', // EDIT ME
+      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/tricycle-driver.jpg')
+      imageAlt: 'Tricycle Driver community transport experience',
       summary:
-        'Provided dependable everyday transportation service in the community—prioritizing passenger safety, punctuality, fair service, and respectful interaction with commuters from all walks of life.',
+        'Provided dependable everyday transportation in the community—prioritizing passenger safety, punctuality, fair service, and respectful interaction with commuters.',
       responsibilities: [
-        'Navigated daily routes reliably while prioritizing passenger safety, comfort, and on-time arrival.',
-        'Interacted respectfully with diverse passengers every day, handling directions, requests, and fares honestly.',
-        'Maintained daily discipline, time management, and routine upkeep to keep operations dependable.',
+        'Navigated daily routes reliably with focus on safety and on-time arrival.',
+        'Treated every passenger respectfully while handling directions and fares honestly.',
+        'Maintained daily discipline, time management, and routine vehicle upkeep.',
       ],
-      skillsGained: [
-        'Accountability & Work Ethic',
-        'Adaptability in Diverse Environments',
-        'Respectful People Skills',
-        'Time Management',
-        'Practical Problem-Solving',
-      ],
+      skillsGained: ['Accountability', 'Adaptability', 'People Skills', 'Time Management'],
       takeaway:
-        'Grounded my work ethic in humility, patience, and resilience—proving I can show up consistently, respect every person I meet, and handle real-world responsibilities with pride.',
+        'Grounded my work ethic in humility, patience, and showing up consistently for diverse people.',
     },
   ],
 }
