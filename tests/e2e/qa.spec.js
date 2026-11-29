@@ -1,8 +1,19 @@
 import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers'
 
-test.describe('Phase 11 Final QA', () => {
-  test('full-page scroll has zero console/page errors, valid SEO meta, and loaded images', async ({ page }) => {
+const ALL_ROUTES = [
+  '/',
+  '/about',
+  '/web-development',
+  '/video-editing',
+  '/social-media',
+  '/other-experience',
+  '/skills-resume',
+  '/contact',
+]
+
+test.describe('Multi-Page Final QA', () => {
+  test('all 8 routes load with valid SEO meta, unique h1, loaded images, and zero errors', async ({ page }) => {
     const consoleErrors = []
     const pageErrors = []
 
@@ -14,10 +25,9 @@ test.describe('Phase 11 Final QA', () => {
     await mockGitHubAPIs(page, { mode: 'success' })
     await page.goto('/')
 
-    // Verify SEO and Open Graph metadata
+    // Verify SEO, Open Graph metadata, and Person JSON-LD schema
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    const title = await page.title()
-    expect(title).toContain('Prince Peñaflor')
+    await expect(page).toHaveTitle(/Prince Peñaflor/i)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/)
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/)
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/)
@@ -29,60 +39,43 @@ test.describe('Phase 11 Final QA', () => {
     expect(ldJson['@type']).toBe('Person')
     expect(ldJson.name).toContain('Prince')
 
-    // Scroll through every section + footer so lazy content & animations settle
-    const anchors = ['#home', '#about', '#stack', '#work', '#experience', '#github', '#contact', 'footer']
-    for (const selector of anchors) {
-      const el = page.locator(selector).first()
-      await el.scrollIntoViewIfNeeded()
-      await expect(el).toBeVisible()
+    // Visit every dedicated page and confirm <h1> + zero overflow + zero errors
+    for (const route of ALL_ROUTES) {
+      await page.goto(route)
+      await expect(page.locator('main h1')).toHaveCount(1)
+      await expect(page.locator('main h1')).toBeVisible()
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      )
+      expect(overflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(1)
     }
 
-    // Scroll through every visible <img> so lazy-loaded images finish loading
-    const allImgs = page.locator('img')
-    const imgCount = await allImgs.count()
-    let checkedVisibleImgs = 0
+    // Verify visible images on /web-development load cleanly
+    await page.goto('/web-development')
+    const imgs = page.locator('#work img')
+    const imgCount = await imgs.count()
+    expect(imgCount).toBeGreaterThanOrEqual(9)
     for (let i = 0; i < imgCount; i++) {
-      const img = allImgs.nth(i)
-      if (await img.isVisible()) {
-        await img.scrollIntoViewIfNeeded()
-        await expect
-          .poll(
-            () => img.evaluate((el) => el.complete && el.naturalWidth > 0),
-            { message: `Visible image #${i} failed to load`, timeout: 5000 }
-          )
-          .toBe(true)
-        const alt = await img.getAttribute('alt')
-        expect(alt && alt.trim().length, `Missing alt on visible image #${i}`).toBeGreaterThan(0)
-        checkedVisibleImgs++
-      }
+      const img = imgs.nth(i)
+      await img.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0), { timeout: 5000 })
+        .toBe(true)
     }
-    expect(checkedVisibleImgs).toBeGreaterThan(0)
 
     expect(consoleErrors).toEqual([])
     expect(pageErrors).toEqual([])
   })
 
-  test('passes full-page axe scan in both dark and light modes after revealing all sections', async ({ page }) => {
+  test('passes full-page axe scan in dark and light modes on Home and Web Development', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'success' })
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/')
-
-    // Scroll step-by-step through the entire page so every IntersectionObserver reveal settles
-    const totalHeight = await page.evaluate(() => document.body.scrollHeight)
-    const step = 450
-    for (let y = 0; y <= totalHeight; y += step) {
-      await page.evaluate((pos) => window.scrollTo(0, pos), y)
-      await page.waitForTimeout(80)
-    }
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-    await page.waitForTimeout(250)
-
-    // Dark mode full-page axe audit
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
     await runAxeScan(page)
 
     // Switch to light mode via visible theme toggle
-    await page.evaluate(() => window.scrollTo(0, 0))
     const toggles = page.locator('[data-testid="theme-toggle"]')
     const count = await toggles.count()
     for (let i = 0; i < count; i++) {
@@ -92,14 +85,16 @@ test.describe('Phase 11 Final QA', () => {
       }
     }
     await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    await runAxeScan(page)
 
-    // Light mode full-page axe audit
+    // Verify /web-development in light mode as well
+    await page.goto('/web-development')
     await runAxeScan(page)
   })
 
-  test('keyboard-only navigation works with visible focus indicators', async ({ page }) => {
+  test('keyboard-only navigation works with visible focus indicators across modal and skip link', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'success' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
     // First Tab lands on skip-to-content link with visible focus outline
     await page.keyboard.press('Tab')
@@ -116,7 +111,7 @@ test.describe('Phase 11 Final QA', () => {
     await page.keyboard.press('Enter')
     await expect(page.locator('#main-content')).toBeFocused()
 
-    // Focus a project row via keyboard and open/close modal using Enter & Escape
+    // Focus a project card trigger via keyboard and open/close modal using Enter & Escape
     const firstRow = page.locator('[data-testid="work-row"]').first()
     await firstRow.scrollIntoViewIfNeeded()
     await firstRow.focus()
@@ -131,13 +126,11 @@ test.describe('Phase 11 Final QA', () => {
   test('respects prefers-reduced-motion: reduce with zero stuck opacity-0 content', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'success' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/')
+    await page.goto('/skills-resume')
 
-    // Scroll behavior should resolve to auto under reduced motion
     const scrollBehavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
     expect(scrollBehavior).toBe('auto')
 
-    // Check every section heading & main block renders at full opacity immediately
     const hiddenContent = await page.evaluate(() => {
       const targets = document.querySelectorAll('section h1, section h2, section p, footer p')
       const stuck = []
@@ -167,23 +160,6 @@ test.describe('Phase 11 Final QA', () => {
 
     await page.addInitScript(() => {
       window.__PORTFOLIO_TEST_OVERRIDES__ = {
-        skills: {
-          groups: [
-            {
-              id: 'core',
-              title: 'Core',
-              emphasis: 'primary',
-              description: '',
-              skills: [
-                {
-                  name: 'SupercalifragilisticexpialidociousFrontendFrameworkArchitectureV99',
-                  note: 'ExtraordinarilyLongSingleTokenNoteWithoutSpacesToVerifyWrappingBehavior',
-                  icon: null,
-                },
-              ],
-            },
-          ],
-        },
         projects: [
           {
             id: 'long-project',
@@ -191,7 +167,7 @@ test.describe('Phase 11 Final QA', () => {
             type: 'landing',
             role: '',
             year: '',
-            stack: ['React', 'VeryLongCustomToolingIdentifierName'],
+            stack: ['HTML5', 'VeryLongCustomToolingIdentifierName'],
             description:
               'Stress-testing long unbroken URLs like https://example.com/very/long/path/that/must/not/cause/horizontal/overflow/on/mobile/devices',
             image: '',
@@ -199,40 +175,12 @@ test.describe('Phase 11 Final QA', () => {
             repo: '',
           },
         ],
-        experience: {
-          experience: [
-            {
-              id: 'stress-exp',
-              role: 'FrontEndDeveloperWithAnExceptionallyLongRoleTitleForOverflowChecks',
-              company: 'IndependentClientProjectsStudioInternational',
-              location: '',
-              type: '',
-              start: '2025-01',
-              end: null,
-              highlights: ['Built responsive React landing pages with strict accessibility and zero overflow.'],
-              tech: [],
-            },
-          ],
-          education: [],
-          certifications: [],
-        },
-        contact: {
-          email: 'superlongemailaddressforstresstestingoverflow@subdomain.example.com',
-          location: '',
-          timezoneLabel: '',
-          responseTime: '',
-          availability: { open: false, label: '', closedLabel: 'Currently booked' },
-          socials: [{ name: 'GitHub', url: 'https://github.com/prinnsipeeeee', handle: '' }],
-          projectTypes: [{ id: 'other', label: 'Project inquiry', subject: 'Hello', body: '' }],
-          checklist: [],
-        },
       }
     })
 
     await mockGitHubAPIs(page, { mode: 'empty' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
-    // Verify no horizontal overflow at 375px, 768px, and 1280px
     for (const width of [375, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 })
       await page.waitForTimeout(100)

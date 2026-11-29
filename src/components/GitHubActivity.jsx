@@ -125,7 +125,7 @@ export default function GitHubActivity() {
   return (
     <Section
       id="github"
-      label="06 — github"
+      label="github activity"
       heading="Code shipped"
       headingAccent="in the open."
       description="52-week contribution activity and recent public pushes pulled directly from GitHub."

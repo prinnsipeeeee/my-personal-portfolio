@@ -1,8 +1,8 @@
+import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { profileData } from '../data/profile'
 
 const START_YEAR = 2026
-const BUILT_WITH = ['React', 'Tailwind', 'Motion']
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -21,14 +21,28 @@ export default function Footer() {
       role="contentinfo"
       className="border-t border-line bg-canvas text-ink overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-6">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-6 space-y-6">
+        {/* Quick Page Directory Links */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-5 border-b border-line font-mono text-xs text-muted">
+          {profileData.navLinks.map((link) => (
+            <Link
+              key={link.id}
+              to={link.to}
+              className="hover:text-ink transition-colors duration-150"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Bottom Meta Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-muted">
           <p data-testid="footer-copyright">
             © {yearLabel} {profileData.name}
           </p>
 
-          <p data-testid="footer-stack">
-            Built with {BUILT_WITH.join(' · ')}
+          <p data-testid="footer-identity">
+            Front-End Web Developer · Creative Professional
           </p>
 
           <button
@@ -46,7 +60,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant Decorative Outline Name (cropped subtly at bottom) */}
+      {/* Giant Decorative Outline Name */}
       <div
         aria-hidden="true"
         data-testid="footer-giant-name"

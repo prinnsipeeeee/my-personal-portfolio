@@ -4,7 +4,7 @@ import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 test.describe('Experience and Education section', () => {
   test('switches tabs, displays CV records, and expands/collapses details', async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
+    await page.goto('/skills-resume')
 
     const exp = page.locator('#experience')
     await exp.scrollIntoViewIfNeeded()
@@ -54,7 +54,7 @@ test.describe('Experience and Education section', () => {
       }
     })
 
-    await page.goto('/')
+    await page.goto('/skills-resume')
     const exp = page.locator('#experience')
     await exp.scrollIntoViewIfNeeded()
 

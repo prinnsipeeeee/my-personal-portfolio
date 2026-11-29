@@ -2,7 +2,7 @@
  * Contact Data
  *
  * Paano i-edit:
- * - Palitan ang `url` ng Facebook entry ng eksaktong Facebook profile link mo (hal. `https://www.facebook.com/username-mo`) para lumabas ito sa Sidebar at Contact section.
+ * - Palitan ang `url` ng Facebook entry ng eksaktong Facebook profile link mo (hal. `https://www.facebook.com/username-mo`) para lumabas ito sa Sidebar at Contact page.
  * - Kung blangko ang `url` (`''`), awtomatikong itatago muna ito para walang sirang link habang naka-deploy.
  */
 
@@ -17,8 +17,8 @@ export const contactData = {
 
   availability: {
     open: true,
-    label: 'Open to Front-End Developer roles & projects',
-    closedLabel: 'Currently booked for projects',
+    label: 'Open to full-time, web & creative roles',
+    closedLabel: 'Currently unavailable for new roles',
   },
 
   socials: [
@@ -45,40 +45,40 @@ export const contactData = {
   projectTypes: [
     {
       id: 'hiring',
-      label: 'Hiring / Full-Time Role',
-      subject: 'Front-End Web Developer Opportunity — Prince Peñaflor',
-      body: `Hi Prince,\n\nI reviewed your portfolio and would like to connect regarding a Front-End Web Developer role.\n\n- Company / Team: \n- Role & Setup (Remote / Hybrid / Onsite): \n- Tech Stack: \n- Suggested Interview Schedule: \n\nLooking forward to speaking with you!`,
+      label: 'Full-Time / Role Inquiry',
+      subject: 'Job Opportunity — Prince Peñaflor',
+      body: `Hi Prince,\n\nI reviewed your portfolio and would like to connect regarding an open role on our team.\n\n- Company / Team: \n- Position & Setup (Remote / Hybrid / Onsite): \n- Key Responsibilities: \n- Suggested Interview Schedule: \n\nLooking forward to speaking with you!`,
     },
     {
-      id: 'landing-page',
-      label: 'Landing Page',
-      subject: 'Landing Page Project Inquiry',
-      body: `Hi Prince,\n\nI need a fast, responsive React landing page.\n\n- Name / Brand: \n- Goal of the page: \n- Target timeline: \n- Budget range: \n- Reference links: \n\nThanks!`,
+      id: 'web-dev',
+      label: 'Web Development',
+      subject: 'Front-End Web Development Inquiry',
+      body: `Hi Prince,\n\nI need a clean, responsive website or front-end updates.\n\n- Name / Brand: \n- Scope of work: \n- Target timeline: \n- Reference links: \n\nThanks!`,
     },
     {
-      id: 'web-system',
-      label: 'Web App / System',
-      subject: 'Front-End / Web App Development Inquiry',
-      body: `Hi Prince,\n\nI am looking for a front-end developer for a web application or system.\n\n- Name / Company: \n- Main screens or features: \n- Target timeline: \n- Reference links: \n\nLet's discuss.`,
+      id: 'video-editing',
+      label: 'Video Editing',
+      subject: 'Video Editing Inquiry — Prince Peñaflor',
+      body: `Hi Prince,\n\nI am looking for help with video editing.\n\n- Project / Format (16:9 or Vertical Reels/TikTok): \n- Estimated length & quantity: \n- Target deadline: \n- Style references: \n\nLet's discuss!`,
     },
     {
-      id: 'maintenance',
-      label: 'UI Polish & Fixes',
-      subject: 'Front-End Maintenance & UI Polish Inquiry',
-      body: `Hi Prince,\n\nI need responsive fixes or UI updates on an existing website.\n\n- Live URL: \n- Issues or updates needed: \n- Target timeline: \n\nThank you!`,
+      id: 'social-media',
+      label: 'Social Media Management',
+      subject: 'Social Media Management Inquiry',
+      body: `Hi Prince,\n\nI would like to discuss social media content creation or page management.\n\n- Brand / Page: \n- Platforms: \n- Goals & posting frequency: \n- Target start date: \n\nBest regards,`,
     },
     {
       id: 'other',
-      label: 'Other',
+      label: 'Other Opportunity',
       subject: 'Inquiry — Prince Peñaflor Portfolio',
-      body: `Hi Prince,\n\nI would like to connect regarding a role or project.\n\n- Name: \n- Details: \n\nBest regards,`,
+      body: `Hi Prince,\n\nI would like to connect regarding a role or collaboration.\n\n- Name / Organization: \n- Details: \n\nBest regards,`,
     },
   ],
 
   checklist: [
-    'Role details or project scope (full-time, freelance, or contract)',
-    'Core tech stack or product goals',
-    'Target start date or project timeline',
-    'Job description, Figma file, or reference links',
+    'Role or project type (web dev, creative, social media, or customer-facing)',
+    'Key responsibilities or deliverables',
+    'Target start date or timeline',
+    'Job description, links, or reference materials',
   ],
 }

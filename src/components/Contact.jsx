@@ -13,7 +13,7 @@ export function buildMailtoHref(email, subject = '', body = '') {
   return params.length > 0 ? `mailto:${email}?${params.join('&')}` : `mailto:${email}`
 }
 
-export default function Contact({ data = contactData }) {
+export default function Contact({ data = contactData, headingLevel = 'h1' }) {
   const source =
     (typeof window !== 'undefined' && window.__PORTFOLIO_TEST_OVERRIDES__?.contact) || data
 
@@ -70,16 +70,17 @@ export default function Contact({ data = contactData }) {
   return (
     <Section
       id="contact"
-      label="07 — contact"
-      heading="Let's build something"
+      label="contact"
+      heading="Let's work"
       headingAccent="together."
+      headingLevel={headingLevel}
       className="border-b-0"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         {/* Left Column: Intro, Availability, Response Time, Checklist */}
         <div className="lg:col-span-5 min-w-0 space-y-6 lg:sticky lg:top-16">
           <Reveal as="p" className="text-sm sm:text-base text-muted leading-relaxed">
-            Hiring a Front-End Web Developer, or need a fast React website and UI partner? Pick an option below or reach out directly—I respond promptly.
+            Hiring for a Front-End Web Developer, creative media, social media management, or versatile team role? Choose an inquiry option or email me directly—I respond promptly.
           </Reveal>
 
           {/* Monochrome Availability Status */}

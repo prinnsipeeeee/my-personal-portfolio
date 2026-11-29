@@ -32,7 +32,7 @@ function SkillIcon({ skill, size = 'md' }) {
   )
 }
 
-export default function Stack({ data = skillsData }) {
+export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
   const source =
     (typeof window !== 'undefined' && window.__PORTFOLIO_TEST_OVERRIDES__?.skills) || data
 
@@ -46,10 +46,11 @@ export default function Stack({ data = skillsData }) {
   return (
     <Section
       id="stack"
-      label="03 — stack"
-      heading="Tools I reach for"
-      headingAccent="every day."
-      description="Front-end craft first—React, JavaScript, and Tailwind—accelerated by modern AI coding agents (Antigravity, Claude Code, ChatGPT) and backed by full-stack and mobile app store delivery."
+      label="tools & platforms"
+      heading="Technologies I actually"
+      headingAccent="work with."
+      headingLevel={headingLevel}
+      description="Web technologies, deployment platforms, and AI-assisted workflows I use across real projects and day-to-day builds."
       texture="grid"
     >
       {visibleGroups.length === 0 ? (

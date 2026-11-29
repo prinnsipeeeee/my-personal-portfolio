@@ -170,10 +170,10 @@ export default function Experience({ data = experienceData }) {
   return (
     <Section
       id="experience"
-      label="05 — experience"
-      heading="Where I've worked and what I've"
-      headingAccent="learned."
-      description="Front-end client work, academic foundations, and programming competency training."
+      label="background & credentials"
+      heading="Experience, education &"
+      headingAccent="training."
+      description="Web development experience, academic background, and accredited programming competency training."
       texture="dots"
     >
       {tabs.length === 0 ? (

@@ -6,7 +6,7 @@ const personSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Prince Peñaflor',
-  jobTitle: 'Front-End Web Developer',
+  jobTitle: 'Front-End Web Developer & Creative Professional',
   description: siteConfig.siteDescription,
   url: siteConfig.siteUrl,
   address: {
@@ -20,17 +20,14 @@ const personSchema = JSON.stringify({
   ],
   knowsAbout: [
     'Front-End Web Development',
-    'React',
-    'JavaScript',
-    'Tailwind CSS',
-    'HTML5',
-    'CSS3',
     'Responsive Web Design',
-    'Web Accessibility',
-    'Back-End Development',
-    'Google Play Store Deployment',
-    'Apple App Store Deployment',
-    'AI-Assisted Software Engineering',
+    'Website Maintenance',
+    'Software Testing and Debugging',
+    'Video Editing',
+    'Social Media Management',
+    'Graphic Design',
+    'Customer Service',
+    'Communication',
   ],
 })
 

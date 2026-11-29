@@ -1,52 +1,46 @@
 import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
-test.describe('Home and About sections', () => {
+test.describe('Home and About pages', () => {
   test.beforeEach(async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
   })
 
-  test('renders name, Front-End Web Developer headline, tagline, and currently status', async ({ page }) => {
+  test('Home page displays comprehensive identity, directory cards, and working CTAs', async ({ page }) => {
+    await page.goto('/')
+
     const home = page.locator('#home')
     await expect(home.locator('h1')).toContainText(/Prince/i)
     await expect(home.locator('h1')).toContainText(/Peñaflor/i)
     await expect(home.locator('h1')).toContainText(/Front-End Web Developer/i)
-    await expect(home).toContainText(/React/i)
-    await expect(home).toContainText(/Currently/i)
-  })
+    await expect(home.locator('h1')).toContainText(/Creative Professional/i)
 
-  test('View work button scrolls to #work and Download CV link has valid href and download', async ({ page }) => {
-    const home = page.locator('#home')
-    const cvLink = home.getByRole('link', { name: /Download CV/i })
+    // Directory provides quick multi-page navigation cards
+    await expect(page.getByTestId('home-directory').locator('a')).toHaveCount(6)
+
+    // Download CV link points to reachable PDF
+    const cvLink = page.getByTestId('home-cta-cv')
     await expect(cvLink).toHaveAttribute('href', /^\/.*\.pdf$/i)
     await expect(cvLink).toHaveAttribute('download', '')
-
     const cvHref = await cvLink.getAttribute('href')
     const cvResponse = await page.request.get(encodeURI(cvHref))
     expect(cvResponse.ok(), `CV file at ${cvHref} returned ${cvResponse.status()}`).toBe(true)
 
-    const viewWorkLink = home.getByRole('link', { name: /View work/i })
-    await viewWorkLink.click()
-
-    await expect
-      .poll(async () => {
-        return page.evaluate(() => {
-          const el = document.getElementById('work')
-          return el ? Math.abs(el.getBoundingClientRect().top) : 9999
-        })
-      })
-      .toBeLessThan(150)
+    // Explore Web Work CTA navigates to dedicated Web Development page
+    await page.getByTestId('home-cta-work').click()
+    await expect(page).toHaveURL(/\/web-development$/)
+    await expect(page.locator('#work')).toBeVisible()
   })
 
-  test('About section displays bio, quick facts, and loaded portrait image with alt text', async ({ page }) => {
-    const about = page.locator('#about')
-    await about.scrollIntoViewIfNeeded()
+  test('About page displays bio, work attitude values, quick facts, and loaded portrait image', async ({ page }) => {
+    await page.goto('/about')
 
+    const about = page.locator('#about')
+    await expect(about).toBeVisible()
+    await expect(about.locator('h1')).toBeVisible()
     await expect(about).toContainText(/Quick facts/i)
     await expect(about).toContainText(/Antipolo City/i)
     await expect(about).toContainText(/3\+ years/i)
-    await expect(about).toContainText(/Antigravity/i)
 
     const img = about.locator('img')
     await expect(img).toBeVisible()
@@ -56,11 +50,10 @@ test.describe('Home and About sections', () => {
     await expect
       .poll(async () => img.evaluate((el) => el.complete && el.naturalWidth > 0))
       .toBe(true)
-  })
 
-  test('passes axe scan on Home and About sections', async ({ page }) => {
-    await runAxeScan(page, { include: '#home' })
-    await page.locator('#about').scrollIntoViewIfNeeded()
-    await runAxeScan(page, { include: '#about' })
+    await expect(page.locator('#work-attitude')).toContainText(/Clear Communication/i)
+    await expect(page.locator('#work-attitude')).toContainText(/Willingness to Learn/i)
+
+    await runAxeScan(page)
   })
 })

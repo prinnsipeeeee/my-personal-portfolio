@@ -1,6 +1,7 @@
-import { useRef, useState, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { profileData } from '../data/profile'
 import { useManilaTime } from '../hooks/useManilaTime'
 import { useFocusTrap } from '../hooks/useFocusTrap'
@@ -8,78 +9,77 @@ import { EASE, DURATION } from '../lib/motion'
 import NavIcon from './NavIcon'
 import ThemeToggle from './ThemeToggle'
 
-export default function MobileNav({ activeSection, onSelect }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const menuButtonRef = useRef(null)
+export default function MobileNav() {
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
   const drawerRef = useRef(null)
+  const menuButtonRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
   const manilaTime = useManilaTime(profileData.timezone)
   const isAvailable = profileData.availability?.open
+  const visibleSocials = (profileData.socials || []).filter((s) => s && s.name && s.url)
 
-  const closeDrawer = useCallback(() => {
-    setIsOpen(false)
-  }, [])
+  const closeDrawer = useCallback(() => setOpen(false), [])
+  useFocusTrap(drawerRef, open, closeDrawer, menuButtonRef)
 
-  useFocusTrap(drawerRef, isOpen, closeDrawer, menuButtonRef)
+  // Close drawer automatically whenever route changes
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
-  const handleLinkClick = (e, id) => {
-    e.preventDefault()
-    onSelect?.(id)
-    document.body.style.overflow = ''
-    setIsOpen(false)
-    requestAnimationFrame(() => {
-      const target = document.getElementById(id)
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-    })
-  }
+  const activeNav = profileData.navLinks.find((link) =>
+    link.to === '/'
+      ? pathname === '/'
+      : pathname === link.to || pathname.startsWith(`${link.to}/`)
+  )
 
   return (
     <>
-      {/* Mobile / Tablet Sticky Top Bar */}
+      {/* Mobile / Tablet Fixed Top Bar */}
       <header
         data-testid="mobile-topbar"
-        className="lg:hidden fixed top-0 inset-x-0 z-40 h-14 border-b border-line bg-canvas/95 backdrop-blur-sm px-4 flex items-center justify-between"
+        className="lg:hidden fixed top-0 inset-x-0 z-40 h-14 border-b border-line bg-canvas/95 backdrop-blur-sm px-4 sm:px-6 flex items-center justify-between gap-3"
       >
-        <a
-          href="#home"
-          onClick={() => onSelect?.('home')}
+        <Link
+          to="/"
           className="flex items-center gap-2.5 min-w-0"
         >
-          <span className="w-8 h-8 shrink-0 border border-line-strong flex items-center justify-center font-display text-xs font-bold text-ink">
+          <span className="w-7 h-7 shrink-0 border border-line-strong flex items-center justify-center font-display text-[11px] font-bold text-ink">
             {profileData.initials}
           </span>
           <span className="font-display text-sm font-semibold tracking-tight text-ink truncate">
             {profileData.name}
           </span>
-        </a>
+          {activeNav && activeNav.to !== '/' && (
+            <span className="hidden sm:inline-flex items-center font-mono text-[11px] text-subtle">
+              <span aria-hidden="true" className="mx-1.5">/</span>
+              <span>{activeNav.label}</span>
+            </span>
+          )}
+        </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
             data-testid="mobile-menu-button"
-            className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] px-2.5 py-1.5 border border-line text-muted hover:text-ink hover:border-line-strong transition-colors duration-150"
+            className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line bg-canvas text-ink hover:border-line-strong transition-colors duration-150"
           >
-            {isOpen ? (
-              <X className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Menu className="w-4 h-4" aria-hidden="true" />
-            )}
+            <Menu className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </header>
 
-      {/* Full-Height Mobile Drawer */}
+      {/* Accessible Slide-Over Drawer */}
       <AnimatePresence>
-        {isOpen && (
-          <div className="lg:hidden fixed inset-0 z-50 flex">
-            {/* Dimmed Backdrop */}
+        {open && (
+          <div className="lg:hidden fixed inset-0 z-50">
+            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -88,32 +88,32 @@ export default function MobileNav({ activeSection, onSelect }) {
               onClick={closeDrawer}
               aria-hidden="true"
               data-testid="mobile-drawer-backdrop"
-              className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-black/65 backdrop-blur-[1px]"
             />
 
             {/* Drawer Panel */}
             <motion.div
-              id="mobile-nav-drawer"
               ref={drawerRef}
+              id="mobile-drawer"
               role="dialog"
               aria-modal="true"
-              aria-label="Mobile navigation"
+              aria-label="Site navigation"
               tabIndex={-1}
-              data-testid="mobile-nav-drawer"
-              initial={{ x: '-100%' }}
+              data-testid="mobile-drawer"
+              initial={shouldReduceMotion ? false : { x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ duration: 0.24, ease: EASE }}
-              className="relative z-10 w-[82vw] max-w-xs h-full bg-canvas border-r border-line flex flex-col justify-between p-5 overflow-y-auto"
+              exit={shouldReduceMotion ? undefined : { x: '-100%' }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: EASE }}
+              className="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-canvas border-r border-line p-5 flex flex-col justify-between overflow-y-auto focus:outline-none"
             >
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-line pb-4">
-                  <div>
-                    <p className="font-display text-sm font-semibold text-ink">
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-semibold text-ink truncate">
                       {profileData.name}
                     </p>
-                    <p className="font-mono text-[11px] text-muted">
-                      {profileData.title}
+                    <p className="font-mono text-[11px] text-muted truncate">
+                      Web Dev · Creative
                     </p>
                   </div>
                   <button
@@ -144,27 +144,31 @@ export default function MobileNav({ activeSection, onSelect }) {
                 )}
 
                 <nav aria-label="Mobile">
-                  <ul className="space-y-1">
+                  <ul className="space-y-0.5">
                     {profileData.navLinks.map((link) => {
-                      const isActive = activeSection === link.id
+                      const isActive =
+                        link.to === '/'
+                          ? pathname === '/'
+                          : pathname === link.to || pathname.startsWith(`${link.to}/`)
+
                       return (
                         <li key={link.id}>
-                          <a
-                            href={link.href}
-                            onClick={(e) => handleLinkClick(e, link.id)}
-                            aria-current={isActive ? 'location' : undefined}
+                          <NavLink
+                            to={link.to}
+                            end={link.to === '/'}
+                            onClick={closeDrawer}
                             className={`flex items-center gap-3 px-3 py-2.5 text-sm border-l-2 transition-colors ${
                               isActive
                                 ? 'border-ink bg-surface text-ink font-medium'
                                 : 'border-transparent text-muted hover:text-ink'
                             }`}
                           >
-                            <span className="font-mono text-[11px] text-subtle w-5">
+                            <span className="font-mono text-[11px] text-subtle w-5 tabular-nums">
                               {link.num}
                             </span>
                             <NavIcon name={link.icon} className="w-4 h-4 shrink-0" />
                             <span>{link.label}</span>
-                          </a>
+                          </NavLink>
                         </li>
                       )
                     })}
@@ -172,7 +176,7 @@ export default function MobileNav({ activeSection, onSelect }) {
                 </nav>
               </div>
 
-              <div className="border-t border-line pt-4 flex items-center justify-between gap-3">
+              <div className="border-t border-line pt-4 mt-6 flex items-center justify-between gap-3">
                 <div>
                   <span className="block font-mono text-[10px] uppercase tracking-wider text-subtle">
                     Manila
@@ -181,11 +185,9 @@ export default function MobileNav({ activeSection, onSelect }) {
                     {manilaTime}
                   </span>
                 </div>
-                {(profileData.socials || []).filter((s) => s && s.name && s.url).length > 0 && (
+                {visibleSocials.length > 0 && (
                   <div className="flex items-center gap-2">
-                    {(profileData.socials || [])
-                      .filter((s) => s && s.name && s.url)
-                      .map((social) => (
+                    {visibleSocials.map((social) => (
                       <a
                         key={social.name}
                         href={social.url}

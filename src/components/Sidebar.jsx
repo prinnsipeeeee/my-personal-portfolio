@@ -1,3 +1,4 @@
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { profileData } from '../data/profile'
 import { useManilaTime } from '../hooks/useManilaTime'
@@ -5,7 +6,8 @@ import { SPRING } from '../lib/motion'
 import NavIcon from './NavIcon'
 import ThemeToggle from './ThemeToggle'
 
-export default function Sidebar({ activeSection, onSelect }) {
+export default function Sidebar() {
+  const { pathname } = useLocation()
   const manilaTime = useManilaTime(profileData.timezone)
   const shouldReduceMotion = useReducedMotion()
   const isAvailable = profileData.availability?.open
@@ -15,13 +17,12 @@ export default function Sidebar({ activeSection, onSelect }) {
     <aside
       aria-label="Sidebar"
       data-testid="desktop-sidebar"
-      className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-60 flex-col justify-between border-r border-line bg-canvas px-5 py-7 select-none"
+      className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-64 flex-col justify-between border-r border-line bg-canvas px-5 py-6 select-none overflow-y-auto"
     >
-      {/* Top: Identity & Availability */}
-      <div className="space-y-6">
-        <a
-          href="#home"
-          onClick={() => onSelect?.('home')}
+      {/* Top: Identity, Availability & Multi-Page Navigation */}
+      <div className="space-y-5">
+        <Link
+          to="/"
           className="group flex items-center gap-3 focus-visible:outline-2"
         >
           <span className="w-9 h-9 shrink-0 border border-line-strong flex items-center justify-center font-display text-xs font-bold tracking-tight text-ink group-hover:bg-invert-bg group-hover:text-invert-fg transition-colors duration-150">
@@ -32,10 +33,10 @@ export default function Sidebar({ activeSection, onSelect }) {
               {profileData.name}
             </span>
             <span className="block font-mono text-[11px] text-muted truncate">
-              {profileData.title}
+              Web Dev · Creative
             </span>
           </span>
-        </a>
+        </Link>
 
         {/* Monochrome Availability Status */}
         {profileData.availability?.label && (
@@ -58,21 +59,24 @@ export default function Sidebar({ activeSection, onSelect }) {
           </div>
         )}
 
-        {/* Primary Section Navigation */}
+        {/* Primary Page Navigation */}
         <nav aria-label="Primary">
-          <ul className="space-y-1">
+          <ul className="space-y-0.5">
             {profileData.navLinks.map((link) => {
-              const isActive = activeSection === link.id
+              const isActive =
+                link.to === '/'
+                  ? pathname === '/'
+                  : pathname === link.to || pathname.startsWith(`${link.to}/`)
+
               return (
                 <li key={link.id}>
-                  <a
-                    href={link.href}
-                    onClick={() => onSelect?.(link.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`relative flex items-center gap-3 px-3 py-2 text-sm transition-colors duration-150 ${
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    className={`relative flex items-center gap-2.5 px-3 py-2 text-[13px] transition-colors duration-150 ${
                       isActive
                         ? 'text-ink font-medium'
-                        : 'text-muted hover:text-ink'
+                        : 'text-muted hover:text-ink hover:bg-surface/60'
                     }`}
                   >
                     {isActive && (
@@ -80,15 +84,15 @@ export default function Sidebar({ activeSection, onSelect }) {
                         layoutId="sidebar-active-indicator"
                         transition={SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 bg-surface border-l-2 border-ink -z-10"
+                        className="absolute inset-0 border-l-2 border-ink bg-surface -z-10"
                       />
                     )}
-                    <span className="font-mono text-[11px] text-subtle w-5">
+                    <span className="font-mono text-[10px] text-subtle w-4 shrink-0 tabular-nums">
                       {link.num}
                     </span>
                     <NavIcon name={link.icon} className="w-3.5 h-3.5 shrink-0" />
-                    <span>{link.label}</span>
-                  </a>
+                    <span className="truncate">{link.label}</span>
+                  </NavLink>
                 </li>
               )
             })}
@@ -97,7 +101,7 @@ export default function Sidebar({ activeSection, onSelect }) {
       </div>
 
       {/* Bottom: Theme Toggle, Live Manila Clock, Socials */}
-      <div className="border-t border-line pt-4 space-y-4">
+      <div className="border-t border-line pt-4 mt-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="block font-mono text-[10px] uppercase tracking-wider text-subtle">

@@ -4,7 +4,7 @@ import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 test.describe('Work section and project modal', () => {
   test('filters split cards correctly with landing pages listed first in All', async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
@@ -43,7 +43,7 @@ test.describe('Work section and project modal', () => {
 
   test('opens detail modal, traps focus, locks scroll, and closes via Escape, backdrop, and close button', async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
@@ -94,7 +94,7 @@ test.describe('Work section and project modal', () => {
 
   test('navigates project modal slideshow via prev/next buttons, thumbnails, and arrow keys', async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
@@ -162,7 +162,7 @@ test.describe('Work section and project modal', () => {
       }
     })
 
-    await page.goto('/')
+    await page.goto('/web-development')
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
     await work.getByTestId('work-row').first().click()
@@ -200,7 +200,7 @@ test.describe('Work section and project modal', () => {
       }
     })
 
-    await page.goto('/')
+    await page.goto('/web-development')
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
 

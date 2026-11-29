@@ -17,7 +17,7 @@ const FILTERS = [
   { id: 'system', label: 'Web systems' },
 ]
 
-export default function Work({ data = projectsData }) {
+export default function Work({ data = projectsData, headingLevel = 'h1' }) {
   const source =
     (typeof window !== 'undefined' && window.__PORTFOLIO_TEST_OVERRIDES__?.projects) || data
 
@@ -78,10 +78,11 @@ export default function Work({ data = projectsData }) {
   return (
     <Section
       id="work"
-      label="04 — work"
-      heading="Selected"
-      headingAccent="front-end work."
-      description="Production React landing pages and full-stack web systems built for speed, clarity, and real client workflows. Click any card to inspect the full slideshow."
+      label="web development"
+      heading="Websites & interfaces"
+      headingAccent="built to perform."
+      headingLevel={headingLevel}
+      description="Responsive, user-friendly client websites and functional web systems—converting designs into clean, accessible interfaces across desktop, tablet, and mobile. Click any card to view all screenshots."
     >
       {/* Text Filter Tabs with Sliding Monochrome Indicator */}
       <div

@@ -1,17 +1,17 @@
 import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
-test.describe('Contact section and Footer', () => {
+test.describe('Contact page and Footer', () => {
   test.beforeEach(async ({ page }) => {
     await mockGitHubAPIs(page)
-    await page.goto('/')
+    await page.goto('/contact')
   })
 
-  test('renders mailto project pills with encoded subject and body, Copy button, and safe external socials', async ({ page }) => {
+  test('renders mailto inquiry pills with encoded subject and body, Copy button, and safe external socials', async ({ page }) => {
     const contact = page.locator('#contact')
-    await contact.scrollIntoViewIfNeeded()
+    await expect(contact).toBeVisible()
 
-    // Check every project type pill has valid encoded mailto: href
+    // Check every inquiry pill has valid encoded mailto: href
     const pills = contact.getByTestId('project-type-pill')
     const count = await pills.count()
     expect(count).toBeGreaterThanOrEqual(4)
@@ -19,7 +19,6 @@ test.describe('Contact section and Footer', () => {
     for (let i = 0; i < count; i++) {
       const href = await pills.nth(i).getAttribute('href')
       expect(href).toMatch(/^mailto:[^?]+\?subject=[^&]+&body=.+/)
-      // Ensure spaces are URL-encoded
       expect(href).not.toMatch(/\s/)
     }
 
@@ -40,13 +39,13 @@ test.describe('Contact section and Footer', () => {
     await runAxeScan(page, { include: '#contact' })
   })
 
-  test('footer displays current year, stack credits, decorative outline name, and Back to top works', async ({ page }) => {
+  test('footer displays current year, professional identity, decorative outline name, and Back to top works', async ({ page }) => {
     const footer = page.locator('footer[role="contentinfo"]')
     await footer.scrollIntoViewIfNeeded()
 
     const currentYear = String(new Date().getFullYear())
     await expect(footer.getByTestId('footer-copyright')).toContainText(currentYear)
-    await expect(footer.getByTestId('footer-stack')).toContainText('Built with React · Tailwind · Motion')
+    await expect(footer.getByTestId('footer-identity')).toContainText(/Front-End Web Developer/i)
     await expect(footer.getByTestId('footer-giant-name')).toHaveAttribute('aria-hidden', 'true')
 
     await runAxeScan(page, { include: 'footer' })

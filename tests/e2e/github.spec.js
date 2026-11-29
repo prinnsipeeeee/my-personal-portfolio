@@ -4,7 +4,7 @@ import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 test.describe('GitHub Activity section', () => {
   test('renders 52-week heatmap, tooltip, streak summary, and recent pushes on success', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'success' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const section = page.locator('#github')
     await section.scrollIntoViewIfNeeded()
@@ -25,7 +25,7 @@ test.describe('GitHub Activity section', () => {
 
   test('shows sample data and clear label when API returns server error (500)', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'error' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const section = page.locator('#github')
     await section.scrollIntoViewIfNeeded()
@@ -38,7 +38,7 @@ test.describe('GitHub Activity section', () => {
 
   test('shows rate-limit notice and sample data when API returns 403', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'rateLimit' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const section = page.locator('#github')
     await section.scrollIntoViewIfNeeded()
@@ -50,7 +50,7 @@ test.describe('GitHub Activity section', () => {
 
   test('renders clean empty state when API returns empty data', async ({ page }) => {
     await mockGitHubAPIs(page, { mode: 'empty' })
-    await page.goto('/')
+    await page.goto('/web-development')
 
     const section = page.locator('#github')
     await section.scrollIntoViewIfNeeded()

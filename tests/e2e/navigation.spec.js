@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
-test.describe('Sidebar, MobileNav, and Layout shell', () => {
+test.describe('Multi-page Sidebar, MobileNav, and Layout shell', () => {
   test.beforeEach(async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/')
@@ -21,32 +21,42 @@ test.describe('Sidebar, MobileNav, and Layout shell', () => {
     }
   })
 
-  test('desktop nav links scroll to target section and active link updates on scroll', async ({ page, viewport }) => {
+  test('desktop sidebar navigates across dedicated pages with active aria-current="page"', async ({ page, viewport }) => {
     test.skip((viewport?.width ?? 1280) < 1024, 'Desktop sidebar test')
 
-    const sidebar = page.getByTestId('desktop-sidebar')
-    const workLink = sidebar.getByRole('link', { name: /Work/i })
-    await workLink.click()
+    const nav = page.getByTestId('desktop-sidebar').getByRole('navigation', { name: 'Primary' })
+    await expect(nav.getByRole('link', { name: /Home/i })).toHaveAttribute('aria-current', 'page')
 
-    await expect
-      .poll(async () => {
-        return page.evaluate(() => {
-          const el = document.getElementById('work')
-          if (!el) return 9999
-          return Math.abs(el.getBoundingClientRect().top)
-        })
-      })
-      .toBeLessThan(140)
+    // Navigate to Web Dev page
+    const webLink = nav.getByRole('link', { name: /Web Dev/i })
+    await webLink.click()
+    await expect(page).toHaveURL(/\/web-development$/)
+    await expect(webLink).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('#work')).toBeVisible()
 
-    await expect(workLink).toHaveAttribute('aria-current', 'location')
+    // Navigate to Video Editing page
+    const videoLink = nav.getByRole('link', { name: /Video Editing/i })
+    await videoLink.click()
+    await expect(page).toHaveURL(/\/video-editing$/)
+    await expect(videoLink).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('#video-editing')).toBeVisible()
 
-    // Scroll to bottom and verify Contact becomes active
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-    const contactLink = sidebar.getByRole('link', { name: /Contact/i })
-    await expect(contactLink).toHaveAttribute('aria-current', 'location')
+    // Navigate to Other Work page
+    const otherLink = nav.getByRole('link', { name: /Other Work/i })
+    await otherLink.click()
+    await expect(page).toHaveURL(/\/other-experience$/)
+    await expect(otherLink).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('#other-experience')).toBeVisible()
+
+    // Navigate to Contact page
+    const contactLink = nav.getByRole('link', { name: /Contact/i })
+    await contactLink.click()
+    await expect(page).toHaveURL(/\/contact$/)
+    await expect(contactLink).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('#contact')).toBeVisible()
   })
 
-  test('mobile drawer opens, traps focus, closes via Escape returning focus, and closes on link click', async ({ page, viewport }) => {
+  test('mobile drawer opens, traps focus, closes via Escape returning focus, and navigates on link click', async ({ page, viewport }) => {
     test.skip((viewport?.width ?? 1280) >= 1024, 'Mobile/Tablet drawer test')
 
     const menuBtn = page.getByTestId('mobile-menu-button')
@@ -54,14 +64,14 @@ test.describe('Sidebar, MobileNav, and Layout shell', () => {
 
     await menuBtn.click()
     await expect(menuBtn).toHaveAttribute('aria-expanded', 'true')
-    const drawer = page.getByTestId('mobile-nav-drawer')
+    const drawer = page.getByTestId('mobile-drawer')
     await expect(drawer).toBeVisible()
 
-    // Focus should move inside drawer and stay trapped across Tab presses
+    // Focus stays trapped inside drawer across Tab presses
     await expect
       .poll(() =>
         page.evaluate(() => {
-          const d = document.getElementById('mobile-nav-drawer')
+          const d = document.getElementById('mobile-drawer')
           return d ? d.contains(document.activeElement) : false
         })
       )
@@ -70,7 +80,7 @@ test.describe('Sidebar, MobileNav, and Layout shell', () => {
     for (let i = 0; i < 14; i++) {
       await page.keyboard.press('Tab')
       const inside = await page.evaluate(() => {
-        const d = document.getElementById('mobile-nav-drawer')
+        const d = document.getElementById('mobile-drawer')
         return d ? d.contains(document.activeElement) : false
       })
       expect(inside).toBe(true)
@@ -82,19 +92,13 @@ test.describe('Sidebar, MobileNav, and Layout shell', () => {
     await expect(menuBtn).toHaveAttribute('aria-expanded', 'false')
     await expect(menuBtn).toBeFocused()
 
-    // Reopen and click a nav link -> closes drawer and scrolls
+    // Reopen and click a route link -> closes drawer and navigates cleanly
     await menuBtn.click()
     await expect(drawer).toBeVisible()
-    await drawer.getByRole('link', { name: /Work/i }).click()
+    await drawer.getByRole('link', { name: /Web Dev/i }).click()
     await expect(drawer).toBeHidden()
-    await expect
-      .poll(async () => {
-        return page.evaluate(() => {
-          const el = document.getElementById('work')
-          return el ? Math.abs(el.getBoundingClientRect().top) : 9999
-        })
-      })
-      .toBeLessThan(140)
+    await expect(page).toHaveURL(/\/web-development$/)
+    await expect(page.locator('#work')).toBeVisible()
   })
 
   test('skip-to-content link focuses main landmark via keyboard', async ({ page }) => {

@@ -1,22 +1,23 @@
-# Prince Peñaflor — Personal Portfolio
+# Prince Peñaflor — Personal Portfolio & Digital CV
 
-A minimalist, monochrome Front-End Web Developer portfolio built with **React 18**, **Vite**, **Tailwind CSS**, and **Motion**. Focused on responsive React landing pages, clean UI craft, web performance, and accessibility — with web systems as a secondary focus.
+**Front-End Web Developer | Creative Professional | Versatile and Adaptable**
 
-> **Backup Note:** The previous Vue 3 version of this repository is preserved under the `vue-v1` git tag (`git checkout vue-v1` to inspect).
+A comprehensive, multi-page personal portfolio and digital CV built with clean editorial monochrome design, fast routing, dark/light theme support, accessibility compliance, and dedicated pages for technical, creative, and real-world professional experiences.
 
-## Features
+> **Backup Note:** The previous Vue 3 version is preserved under the `vue-v1` git tag.
 
-- **Monochrome Design System:** Dark (`#0a0a0a`) and light (`#f4f4f2`) themes with system preference detection, localStorage persistence, zero FOUC, subtle SVG grain overlay, and hairline/dot-grid accents.
-- **Responsive Navigation:** Fixed left sidebar on desktop (`lg+`) with active section tracking, live Manila time, theme toggle, and social links; top bar + focus-trapped slide-over drawer on tablet/mobile.
-- **Sections:** Home, About, Stack, Work (with All / Landing pages / Web systems filters + accessible detail modal), Experience & Education, GitHub Activity (52-week monochrome heatmap + recent pushes with 1-hour cache and sample fallback), Contact (design-only `mailto:` project templates), and Footer.
-- **Accessibility & Motion:** Keyboard-first navigation, skip-to-content link, ARIA landmarks, WCAG AA contrast, and full `prefers-reduced-motion` support.
+## Multi-Page Structure
 
-## Tech Stack
-
-- **Core:** React 18 (JavaScript), Vite 6, Tailwind CSS 3
-- **Motion & Icons:** `motion` (`motion/react`), `lucide-react`, `simple-icons`
-- **Typography:** `@fontsource/space-grotesk`, `@fontsource/inter`, `@fontsource/jetbrains-mono`, `@fontsource/instrument-serif`
-- **Testing:** Vitest (unit), Playwright + `@axe-core/playwright` (E2E & accessibility)
+| Route | Page | Content |
+| --- | --- | --- |
+| `/` | **Home** | Professional identity, quick highlights, capability directory & featured live sites |
+| `/about` | **About Me** | Personal background, communication style, work attitude, adaptability & quick facts |
+| `/web-development` | **Web Development** | 9 live client websites & web systems (split cards + slideshow modal) + GitHub Activity heatmap |
+| `/video-editing` | **Video Editing** | Playable video gallery supporting local `.mp4`/`.webm` (`preload="metadata"`) & click-to-load YouTube/Drive embeds |
+| `/social-media` | **Social Media Management** | Content creation & page management showcase with interactive screenshot lightbox |
+| `/other-experience` | **Other Work Experiences** | Authentic non-IT roles (Kiddie Pool Playground Organizer, Live Seller, Tricycle Driver) & transferable skills |
+| `/skills-resume` | **Skills & Resume** | Technical, Creative & Professional skill pillars, tools, CV timeline, certifications & PDF CV download |
+| `/contact` | **Contact** | Multi-role inquiry `mailto:` templates, copyable email, social links & Manila timezone |
 
 ## Getting Started
 
@@ -24,69 +25,44 @@ A minimalist, monochrome Front-End Web Developer portfolio built with **React 18
 # Install dependencies
 npm install
 
-# Start the development server (http://localhost:5173)
+# Start development server (http://localhost:5173)
 npm run dev
 
-# Build for production
+# Production build
 npm run build
 
-# Preview the production build locally
+# Preview production build locally
 npm run preview
 ```
 
 ## Running Tests
 
 ```bash
-# Run all unit tests (Vitest) and E2E + accessibility tests (Playwright)
+# Run all unit tests (Vitest) + E2E & axe accessibility tests (Playwright)
 npm test
 
-# Run unit tests only
+# Unit tests only
 npm run test:unit
 
-# Run Playwright E2E tests only (Desktop Chrome, Tablet, Mobile)
+# E2E tests only (Desktop Chrome, Tablet, Mobile)
 npm run test:e2e
 ```
 
-## Paano palitan ang content
+## Paano palitan o magdagdag ng content
 
-Lahat ng text, links, projects, at profile details ay nasa `src/config.js` at `src/data/`. Walang hardcoded personal content sa mga UI component.
+Mag-search ng `EDIT ME` sa project para makita ang mga ready-to-fill slots:
 
-1. Mag-search ng `EDIT ME` sa buong project (hal. `Ctrl+Shift+F` → `EDIT ME`) para makita agad ang bawat placeholder na puwede mong palitan.
-2. I-edit ang mga sumusunod na file:
-
-| File | Ano ang pwedeng palitan |
+| File | Ano ang pwedeng i-update |
 | --- | --- |
-| `src/config.js` | `githubUsername`, `siteTitle`, `siteDescription`, `favicon`, at `ogImage` (awtomatikong ini-inject sa `index.html`) |
-| `src/data/profile.js` | Pangalan, initials, role/title, tagline, `currently` status, bio paragraphs, quick facts, CV download path (`public/`), at sidebar navigation links |
-| `src/data/skills.js` | Mga tech stack item sa `Core`, `Tooling`, `Also work with`, at `Currently learning` |
-| `src/data/projects.js` | Mga project sa Work section (`category: 'landing'` o `'system'`), screenshots, role, year, stack, description, live URL, at repo URL |
-| `src/data/experience.js` | Work/project experience, education history, at certifications (may automatic duration calculation) |
-| `src/data/github.js` | GitHub username (galing sa `siteConfig`), fallback sample pushes, at profile URL |
-| `src/data/contact.js` | Email address, location, response time, availability status (`open: true/false`), social links, `mailto:` project type templates, at checklist |
-
-> **Tip para sa CV at Project Screenshots:**
-> - Ilagay ang PDF CV mo sa `public/` (hal. `public/Prince-Penaflor-CV.pdf`) at itugma ang `cvUrl` sa `src/data/profile.js`.
-> - Palitan ang placeholder SVGs sa `src/assets/projects/` ng totoong screenshots ng mga website mo at i-update ang imports sa `src/data/projects.js`.
-
-## Project Structure
-
-```text
-src/
-├── assets/projects/   # Project preview images / wireframes
-├── components/        # React section & UI components
-├── context/           # ThemeContext (dark/light mode)
-├── data/              # Plain JS data files (profile, skills, projects, experience, github, contact)
-├── hooks/             # useActiveSection, useFocusTrap, useManilaTime
-├── lib/               # motion.js constants & github.js API/cache helpers
-├── App.jsx
-├── config.js          # Site metadata & GitHub username
-├── main.jsx
-└── style.css          # Monochrome design tokens, textures & focus styles
-tests/
-├── unit/              # Vitest unit tests
-├── e2e/               # Playwright E2E & axe-core accessibility tests
-└── helpers.js         # Shared GitHub API mocks & axe scan helper
-```
+| `src/config.js` | `siteUrl` (final domain), SEO title/description, favicon & Open Graph image |
+| `src/data/profile.js` | Bio, quick facts, work values, CV PDF path (`public/`), at navigation links |
+| `src/data/projects.js` | Web Development projects, screenshots (`public/`), descriptions, Live & Repo URLs |
+| `src/data/videoEditing.js` | Actual `.mp4` videos (`public/videos/`) o YouTube / Vimeo / Google Drive links |
+| `src/data/socialMedia.js` | Actual social media screenshots (`public/social/`), platforms & responsibilities |
+| `src/data/otherExperience.js` | Dates, descriptions, at takeaways para sa Kiddie Pool Organizer, Live Seller & Tricycle Driver |
+| `src/data/skills.js` | Technical, Creative & Professional capabilities + tools |
+| `src/data/experience.js` | Web dev work history, education, at certifications |
+| `src/data/contact.js` | Email, availability, social links (kasama ang Facebook URL slot), at inquiry templates |
 
 ## License
 

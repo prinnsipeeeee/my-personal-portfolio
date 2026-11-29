@@ -1,24 +1,32 @@
 import {
   Home,
   User,
-  Layers,
+  Code2,
+  Film,
+  Share2,
   Briefcase,
+  FileText,
+  Mail,
+  Layers,
   Clock,
   GitBranch,
-  Mail,
 } from 'lucide-react'
 
-const ICON_MAP = {
+const ICONS = {
   home: Home,
   user: User,
-  layers: Layers,
+  code: Code2,
+  video: Film,
+  share: Share2,
   briefcase: Briefcase,
+  file: FileText,
+  mail: Mail,
+  layers: Layers,
   clock: Clock,
   'git-branch': GitBranch,
-  mail: Mail,
 }
 
-export default function NavIcon({ name, className = 'w-3.5 h-3.5' }) {
-  const Icon = ICON_MAP[name] || Home
+export default function NavIcon({ name, className = 'w-4 h-4' }) {
+  const Icon = ICONS[name] || Home
   return <Icon className={className} aria-hidden="true" />
 }
