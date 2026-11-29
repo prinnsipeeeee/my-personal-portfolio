@@ -2,15 +2,18 @@
  * Site Configuration
  *
  * Paano i-edit:
- * - Palitan ang mga linyang may `// EDIT ME` ng sarili mong impormasyon.
- * - Awtomatikong ginagamit ng `index.html` ang `siteTitle`, `siteDescription`, `favicon`, at `ogImage`.
+ * - Palitan ang `siteUrl` kapag naka-live na ang final production domain mo (hal. Vercel o custom domain).
+ * - Awtomatikong ginagamit ng `index.html` ang metadata at JSON-LD structured data mula rito.
  */
 
 export const siteConfig = {
-  githubUsername: 'prinnsipeeeee', // EDIT ME: GitHub username mo
-  siteTitle: 'Prince Peñaflor — Front-End Web Developer', // EDIT ME: Pamagat sa browser tab at SEO
+  githubUsername: 'prinnsipeeeee',
+  siteUrl: 'https://prince-penaflor.vercel.app', // EDIT ME: Palitan ng final deployed URL mo
+  siteTitle: 'Prince Peñaflor — Front-End Web Developer (React & Tailwind CSS)',
   siteDescription:
-    'Front-End Web Developer specializing in responsive React landing pages, clean UI craft, performance, and accessibility.', // EDIT ME: Meta description para sa SEO at link previews
-  favicon: '/assets/logo_1.png', // EDIT ME: Path ng favicon
-  ogImage: '/assets/logo_1.png', // EDIT ME: Preview image para sa Open Graph sharing
+    'Front-End Web Developer with 3+ years of programming experience specializing in React, Tailwind CSS, responsive UI, performance, accessibility, backend integration, and Play Store / App Store releases.',
+  siteKeywords:
+    'Prince Peñaflor, Front-End Web Developer, React Developer, Tailwind CSS, JavaScript Developer, Web Developer Philippines, Antipolo Web Developer, Play Store, App Store, Antigravity AI',
+  favicon: '/assets/logo_1.png',
+  ogImage: '/assets/logo_1.png',
 }

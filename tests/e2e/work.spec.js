@@ -2,33 +2,41 @@ import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
 test.describe('Work section and project modal', () => {
-  test('filters projects correctly with landing pages listed first in All', async ({ page }) => {
+  test('filters split cards correctly with landing pages listed first in All', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/')
 
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
 
+    const cards = work.getByTestId('work-card')
     const rows = work.getByTestId('work-row')
-    await expect(rows).toHaveCount(5)
+    await expect(cards).toHaveCount(9)
+    await expect(rows).toHaveCount(9)
 
-    // Landing pages must appear first in default All view
-    const firstThreeTypes = await rows.evaluateAll((els) =>
-      els.slice(0, 3).map((el) => el.getAttribute('data-project-type'))
+    // Landing pages must appear first in default All view (6 landing pages, then 3 web systems)
+    const firstSixTypes = await rows.evaluateAll((els) =>
+      els.slice(0, 6).map((el) => el.getAttribute('data-project-type'))
     )
-    expect(firstThreeTypes).toEqual(['landing', 'landing', 'landing'])
+    expect(firstSixTypes).toEqual(['landing', 'landing', 'landing', 'landing', 'landing', 'landing'])
+
+    // Each split card shows preview image, description, and direct Live link
+    const firstCard = cards.first()
+    await expect(firstCard.locator('img')).toBeVisible()
+    await expect(firstCard).toContainText('Rozana Travel Agency')
+    await expect(firstCard.getByTestId('work-card-live')).toHaveAttribute('href', 'https://rozanatravels.com/')
 
     // Filter: Landing pages
     await work.getByRole('tab', { name: /Landing pages/i }).click()
-    await expect(rows).toHaveCount(3)
+    await expect(rows).toHaveCount(6)
 
     // Filter: Web systems
     await work.getByRole('tab', { name: /Web systems/i }).click()
-    await expect(rows).toHaveCount(2)
+    await expect(rows).toHaveCount(3)
 
     // Filter: All
     await work.getByRole('tab', { name: /All/i }).click()
-    await expect(rows).toHaveCount(5)
+    await expect(rows).toHaveCount(9)
 
     await runAxeScan(page, { include: '#work' })
   })
@@ -196,9 +204,11 @@ test.describe('Work section and project modal', () => {
     const work = page.locator('#work')
     await work.scrollIntoViewIfNeeded()
 
+    const card = work.getByTestId('work-card').first()
     const row = work.getByTestId('work-row').first()
-    await expect(row).toBeVisible()
-    await expect(row.locator('img')).toHaveCount(0)
+    await expect(card).toBeVisible()
+    await expect(card.locator('img')).toHaveCount(0)
+    await expect(card.getByTestId('work-card-live')).toHaveCount(0)
 
     await row.click()
     const modal = page.getByTestId('project-modal')

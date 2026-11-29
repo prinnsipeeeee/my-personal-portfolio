@@ -181,9 +181,11 @@ export default function MobileNav({ activeSection, onSelect }) {
                     {manilaTime}
                   </span>
                 </div>
-                {profileData.socials?.length > 0 && (
+                {(profileData.socials || []).filter((s) => s && s.name && s.url).length > 0 && (
                   <div className="flex items-center gap-2">
-                    {profileData.socials.map((social) => (
+                    {(profileData.socials || [])
+                      .filter((s) => s && s.name && s.url)
+                      .map((social) => (
                       <a
                         key={social.name}
                         href={social.url}

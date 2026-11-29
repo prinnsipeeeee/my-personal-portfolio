@@ -10,6 +10,7 @@ test.describe('Stack section', () => {
     await stack.scrollIntoViewIfNeeded()
 
     await expect(page.getByTestId('stack-group-core')).toBeVisible()
+    await expect(page.getByTestId('stack-group-ai-workflow')).toBeVisible()
     await expect(page.getByTestId('stack-group-tooling')).toBeVisible()
     await expect(page.getByTestId('stack-group-also-work-with')).toBeVisible()
     await expect(page.getByTestId('stack-group-learning')).toBeVisible()
@@ -18,8 +19,13 @@ test.describe('Stack section', () => {
     const firstGroupTestId = await stack.locator('[data-testid^="stack-group-"]').first().getAttribute('data-testid')
     expect(firstGroupTestId).toBe('stack-group-core')
 
-    // Contains key front-end skills & initials fallback (VS Code has null icon -> VC)
+    // Contains key front-end skills, AI agents, mobile store deployment & initials fallback
     await expect(page.getByTestId('stack-group-core')).toContainText('React')
+    await expect(page.getByTestId('stack-group-ai-workflow')).toContainText('Antigravity')
+    await expect(page.getByTestId('stack-group-ai-workflow')).toContainText('Claude Code')
+    await expect(page.getByTestId('stack-group-ai-workflow')).toContainText('ChatGPT')
+    await expect(page.getByTestId('stack-group-tooling')).toContainText('Google Play Store')
+    await expect(page.getByTestId('stack-group-tooling')).toContainText('Apple App Store')
     await expect(page.getByTestId('stack-group-tooling')).toContainText('VS Code')
 
     await runAxeScan(page, { include: '#stack' })

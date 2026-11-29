@@ -7,12 +7,12 @@ test.describe('Home and About sections', () => {
     await page.goto('/')
   })
 
-  test('renders name, Front-End Developer headline, tagline, and currently status', async ({ page }) => {
+  test('renders name, Front-End Web Developer headline, tagline, and currently status', async ({ page }) => {
     const home = page.locator('#home')
     await expect(home.locator('h1')).toContainText(/Prince/i)
     await expect(home.locator('h1')).toContainText(/Peñaflor/i)
-    await expect(home.locator('h1')).toContainText(/Front-End Developer/i)
-    await expect(home).toContainText(/React landing pages/i)
+    await expect(home.locator('h1')).toContainText(/Front-End Web Developer/i)
+    await expect(home).toContainText(/React/i)
     await expect(home).toContainText(/Currently/i)
   })
 
@@ -45,6 +45,8 @@ test.describe('Home and About sections', () => {
 
     await expect(about).toContainText(/Quick facts/i)
     await expect(about).toContainText(/Antipolo City/i)
+    await expect(about).toContainText(/3\+ years/i)
+    await expect(about).toContainText(/Antigravity/i)
 
     const img = about.locator('img')
     await expect(img).toBeVisible()

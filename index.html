@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)" />
+    <meta name="author" content="Prince Peñaflor" />
+    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content="%SITE_KEYWORDS%" />
     <script>
       (function () {
         try {
@@ -25,6 +30,8 @@
     <title>%SITE_TITLE%</title>
     <meta name="description" content="%SITE_DESCRIPTION%" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prince Peñaflor" />
+    <meta property="og:url" content="%SITE_URL%" />
     <meta property="og:title" content="%SITE_TITLE%" />
     <meta property="og:description" content="%SITE_DESCRIPTION%" />
     <meta property="og:image" content="%SITE_OG_IMAGE%" />
@@ -32,6 +39,7 @@
     <meta name="twitter:title" content="%SITE_TITLE%" />
     <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
     <meta name="twitter:image" content="%SITE_OG_IMAGE%" />
+    <script type="application/ld+json">%SITE_PERSON_SCHEMA%</script>
   </head>
   <body>
     <div id="root"></div>

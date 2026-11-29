@@ -2,7 +2,6 @@
  * Profile & Navigation Data
  *
  * Paano i-edit:
- * - Palitan ang mga linyang may `// EDIT ME` ng sarili mong impormasyon.
  * - Ang `socials`, `email`, at `availability` ay kinukuha mula sa `contact.js` para iisa lang ang source of truth.
  * - Ang blangkong field (`''` o `[]`) ay awtomatikong itatago sa UI.
  */
@@ -13,14 +12,16 @@ export const profileData = {
   name: 'Prince Peñaflor',
   firstName: 'Prince',
   lastName: 'Peñaflor',
-  initials: 'PP', // EDIT ME: Initials sa sidebar logo
-  title: 'Front-End Developer', // EDIT ME: Pangunahing role headline
-  tagline: 'Building fast, responsive React websites with clean, modern, and user-friendly interfaces.',
+  initials: 'PP',
+  title: 'Front-End Web Developer',
+  tagline:
+    'Building fast, responsive React websites and web apps with clean UI, accessibility, and modern AI-assisted workflows.',
   taglinePrefix: 'Building fast, responsive',
-  taglineAccent: 'Websites',
-  taglineSuffix: 'with clean, modern, and user-friendly interfaces.',
-  currently: 'Building React landing pages & learning TypeScript + UI testing', // EDIT ME
-  cvPath: '/Prince_Albert_Cinco_Peñaflor_CV.pdf', 
+  taglineAccent: 'React web apps',
+  taglineSuffix: 'with clean UI, strong accessibility, and production polish.',
+  currently:
+    'Open to Front-End Web Developer roles · 3+ yrs coding · React, UI systems & Antigravity AI workflow',
+  cvPath: '/Prince_Albert_Cinco_Peñaflor_CV.pdf',
   location: contactData.location,
   timezone: contactData.timezone,
   timezoneLabel: contactData.timezoneLabel,
@@ -29,22 +30,23 @@ export const profileData = {
   socials: contactData.socials,
 
   about: {
-    heading: 'Design-minded front-end craft,', // EDIT ME
-    headingAccent: 'built for clarity', // EDIT ME
+    heading: 'Front-end focused,',
+    headingAccent: 'built to ship.',
     paragraphs: [
-      'I am a front-end web developer focused on turning Figma layouts and product ideas into fast, responsive React landing pages. I care deeply about layout rhythm, legible typography, and accessible interactions that hold up across every viewport.', // EDIT ME
-      'Most of my work centers on marketing sites, product landing pages, and modular UI components—with a secondary background supporting full web systems, database integrations, and manual QA testing when a project needs end-to-end reliability.', // EDIT ME
-      'Whether shipping a new landing page or tightening an existing interface, I keep code simple, semantic, and maintainable so teams can iterate with confidence.', // EDIT ME
+      'I am a Front-End Web Developer with 3+ years of hands-on programming experience turning product requirements and Figma designs into fast, responsive React websites and web applications. My primary focus is clean UI architecture, accessible keyboard and mobile interactions, and strong SEO and performance fundamentals.',
+      'While front-end development is my core strength, I bring practical end-to-end delivery experience across back-end systems (Node.js, PHP, MySQL, Supabase, Firebase) and releasing production mobile applications to both the Google Play Store and Apple App Store.',
+      'To deliver reliably and move faster with modern engineering teams, I pair clean hand-crafted architecture with AI coding agents—working most efficiently in Antigravity alongside ChatGPT and Claude Code for implementation, refactoring, and automated testing.',
     ],
     quickFacts: [
-      { label: 'Location', value: 'Antipolo City, PH' }, // EDIT ME
-      { label: 'Experience', value: '1+ yr shipping front-end UI' }, // EDIT ME
-      { label: 'Primary focus', value: 'React landing pages & UI craft' }, // EDIT ME
-      { label: 'Secondary', value: 'Web systems & manual QA' }, // EDIT ME
-      { label: 'Languages', value: 'English, Filipino' }, // EDIT ME
+      { label: 'Location', value: 'Antipolo City, Philippines' },
+      { label: 'Experience', value: '3+ years programming & shipping production UI' },
+      { label: 'Primary focus', value: 'Front-End Web Development (React, Tailwind, UI/UX)' },
+      { label: 'Broader delivery', value: 'Back-end APIs · Google Play Store & App Store releases' },
+      { label: 'AI workflow', value: 'Antigravity (Primary), ChatGPT, Claude Code' },
+      { label: 'Languages', value: 'English, Filipino' },
     ],
-    portraitAlt: 'Portrait of Prince Peñaflor, Front-End Web Developer', // EDIT ME
-    portraitCaption: 'Antipolo City, PH — Front-End Dev', // EDIT ME
+    portraitAlt: 'Portrait of Prince Peñaflor, Front-End Web Developer',
+    portraitCaption: 'Antipolo City, PH — Front-End Dev',
   },
 
   navLinks: [

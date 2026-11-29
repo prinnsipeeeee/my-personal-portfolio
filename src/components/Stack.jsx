@@ -49,7 +49,7 @@ export default function Stack({ data = skillsData }) {
       label="03 — stack"
       heading="Tools I reach for"
       headingAccent="every day."
-      description="Front-end craft first—React, semantic HTML/CSS, and Tailwind—backed by dependable tooling and web systems fundamentals."
+      description="Front-end craft first—React, JavaScript, and Tailwind—accelerated by modern AI coding agents (Antigravity, Claude Code, ChatGPT) and backed by full-stack and mobile app store delivery."
       texture="grid"
     >
       {visibleGroups.length === 0 ? (
@@ -135,16 +135,23 @@ export default function Stack({ data = skillsData }) {
                           >
                             <SkillIcon skill={skill} size={isPrimary ? 'lg' : 'md'} />
                             <div className="min-w-0 flex-1">
-                              <h4
-                                title={skill.name}
-                                className={`font-display text-ink truncate ${
-                                  isPrimary
-                                    ? 'text-base sm:text-lg font-semibold'
-                                    : 'text-sm sm:text-[15px] font-medium'
-                                }`}
-                              >
-                                {skill.name}
-                              </h4>
+                              <div className="flex items-center gap-2 min-w-0">
+                                <h4
+                                  title={skill.name}
+                                  className={`font-display text-ink truncate ${
+                                    isPrimary
+                                      ? 'text-base sm:text-lg font-semibold'
+                                      : 'text-sm sm:text-[15px] font-medium'
+                                  }`}
+                                >
+                                  {skill.name}
+                                </h4>
+                                {skill.badge && (
+                                  <span className="shrink-0 border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink">
+                                    {skill.badge}
+                                  </span>
+                                )}
+                              </div>
                               {skill.note && (
                                 <p className="mt-1 text-xs sm:text-sm text-muted leading-snug break-words [overflow-wrap:anywhere]">
                                   {skill.note}

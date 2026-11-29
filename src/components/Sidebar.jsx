@@ -9,6 +9,7 @@ export default function Sidebar({ activeSection, onSelect }) {
   const manilaTime = useManilaTime(profileData.timezone)
   const shouldReduceMotion = useReducedMotion()
   const isAvailable = profileData.availability?.open
+  const visibleSocials = (profileData.socials || []).filter((s) => s && s.name && s.url)
 
   return (
     <aside
@@ -113,9 +114,9 @@ export default function Sidebar({ activeSection, onSelect }) {
           <ThemeToggle />
         </div>
 
-        {profileData.socials?.length > 0 && (
+        {visibleSocials.length > 0 && (
           <div className="flex items-center gap-2">
-            {profileData.socials.map((social) => (
+            {visibleSocials.map((social) => (
               <a
                 key={social.name}
                 href={social.url}

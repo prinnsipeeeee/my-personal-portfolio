@@ -79,7 +79,7 @@ export default function Contact({ data = contactData }) {
         {/* Left Column: Intro, Availability, Response Time, Checklist */}
         <div className="lg:col-span-5 min-w-0 space-y-6 lg:sticky lg:top-16">
           <Reveal as="p" className="text-sm sm:text-base text-muted leading-relaxed">
-            Need a responsive React landing page, a UI refresh, or a front-end partner for a web system? Pick a starting point or send an email directly.
+            Hiring a Front-End Web Developer, or need a fast React website and UI partner? Pick an option below or reach out directly—I respond promptly.
           </Reveal>
 
           {/* Monochrome Availability Status */}

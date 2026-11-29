@@ -23,6 +23,11 @@ test.describe('Phase 11 Final QA', () => {
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/)
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /.+/)
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /.+/)
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index/i)
+    const ldJsonRaw = await page.locator('script[type="application/ld+json"]').textContent()
+    const ldJson = JSON.parse(ldJsonRaw || '{}')
+    expect(ldJson['@type']).toBe('Person')
+    expect(ldJson.name).toContain('Prince')
 
     // Scroll through every section + footer so lazy content & animations settle
     const anchors = ['#home', '#about', '#stack', '#work', '#experience', '#github', '#contact', 'footer']
