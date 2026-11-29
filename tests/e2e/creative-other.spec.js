@@ -84,7 +84,7 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     await expect(lightbox).toBeHidden()
   })
 
-  test('Other Work Experiences page presents all 3 roles with photo slots clearly and passes axe', async ({ page }) => {
+  test('Other Work Experiences page presents all 3 roles with real loaded photos and passes axe', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/other-experience')
 
@@ -96,7 +96,16 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     )
     await expect(page.getByTestId('other-role-live-seller')).toContainText('Live Seller')
     await expect(page.getByTestId('other-role-tricycle-driver')).toContainText('Tricycle Driver')
-    await expect(page.getByTestId('other-photo-placeholder')).toHaveCount(3)
+
+    const photos = section.locator('article img')
+    await expect(photos).toHaveCount(3)
+    for (let i = 0; i < 3; i++) {
+      const img = photos.nth(i)
+      await img.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0))
+        .toBe(true)
+    }
 
     await runAxeScan(page)
   })

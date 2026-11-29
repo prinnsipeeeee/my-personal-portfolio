@@ -1,9 +1,7 @@
 /**
  * Other Work Experiences (Non-IT & Hands-On Practical Roles)
  *
- * Paano maglagay ng sarili mong photos:
- * - Ilagay ang pictures sa `public/other/` (hal. `public/other/kiddie-pool.jpg`, `public/other/live-seller.jpg`, `public/other/tricycle.jpg`).
- * - I-update ang `image: '/other/...'` sa bawat role sa ibaba.
+ * Photos are organized inside `public/other/`.
  */
 
 export const otherExperienceData = {
@@ -15,15 +13,15 @@ export const otherExperienceData = {
       num: '01',
       role: 'Kiddie Pool Playground Organizer',
       category: 'Event Operations & Care',
-      period: 'Hands-on Experience', // EDIT ME: Palitan ng eksaktong taon kung gusto mo
-      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/kiddie-pool.jpg')
-      imageAlt: 'Kiddie Pool Playground Organizer work experience',
+      period: 'Hands-on Experience',
+      image: '/other/kiddie.jpg',
+      imageAlt: 'Inflatable kiddie pool and children playground event setup',
       summary:
-        'Coordinated and managed a kiddie pool playground area—keeping setups clean, orderly, and safe while assisting parents and children throughout each session.',
+        'Set up, coordinated, and managed an indoor inflatable kiddie pool and soft-play playground area—keeping equipment clean, orderly, and safe while assisting parents and children.',
       responsibilities: [
-        'Prepared and maintained the playground setup for a safe, welcoming experience.',
-        'Guided parents and children clearly on area guidelines and schedules.',
-        'Handled guest questions and resolved practical on-site concerns calmly.',
+        'Prepared and organized inflatables, floor mats, and safety barriers for clean, welcoming sessions.',
+        'Guided parents and children clearly on play area guidelines and session flow.',
+        'Handled guest questions and resolved on-site logistics and safety concerns calmly.',
       ],
       skillsGained: ['Customer Care', 'Safety & Accountability', 'Event Coordination', 'Clear Communication'],
       takeaway:
@@ -34,15 +32,15 @@ export const otherExperienceData = {
       num: '02',
       role: 'Live Seller',
       category: 'Online Sales & Live Hosting',
-      period: 'Hands-on Experience', // EDIT ME
-      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/live-seller.jpg')
-      imageAlt: 'Live Seller hosting online selling sessions',
+      period: 'Hands-on Experience',
+      image: '/other/live.jpg',
+      imageAlt: 'Curated clothing rack and jackets displayed for live online selling',
       summary:
-        'Hosted live online selling sessions—presenting products clearly on camera, engaging viewers in real time, and coordinating buyer inquiries and orders smoothly.',
+        'Hosted live online apparel selling sessions—organizing racks, presenting jackets and garments clearly on camera, engaging viewers in real time, and coordinating buyer orders smoothly.',
       responsibilities: [
-        'Presented items clearly and honestly on live video to keep viewers engaged.',
-        'Responded quickly to rapid live comments, pricing questions, and requests.',
-        'Tracked buyer reservations and followed through cleanly on order details.',
+        'Prepared and styled merchandise displays and presented product details honestly on live video.',
+        'Responded quickly to rapid live comments, sizing inquiries, and pricing questions.',
+        'Tracked buyer reservations and followed through cleanly on order confirmation.',
       ],
       skillsGained: ['Live Communication', 'Customer Engagement', 'On-Camera Confidence', 'Multitasking'],
       takeaway:
@@ -53,15 +51,15 @@ export const otherExperienceData = {
       num: '03',
       role: 'Tricycle Driver',
       category: 'Transport & Community Service',
-      period: 'Hands-on Experience', // EDIT ME
-      image: '', // EDIT ME: Ilagay ang photo path (hal. '/other/tricycle-driver.jpg')
-      imageAlt: 'Tricycle Driver community transport experience',
+      period: 'Hands-on Experience',
+      image: '/other/bajaj.jpg',
+      imageAlt: 'Well-maintained Bajaj passenger tricycle used for daily community service',
       summary:
-        'Provided dependable everyday transportation in the community—prioritizing passenger safety, punctuality, fair service, and respectful interaction with commuters.',
+        'Provided dependable everyday Bajaj passenger transportation in the community—prioritizing passenger safety, punctuality, fair service, and respectful interaction with commuters.',
       responsibilities: [
-        'Navigated daily routes reliably with focus on safety and on-time arrival.',
+        'Navigated daily routes reliably with focus on passenger safety, comfort, and on-time arrival.',
         'Treated every passenger respectfully while handling directions and fares honestly.',
-        'Maintained daily discipline, time management, and routine vehicle upkeep.',
+        'Maintained daily discipline, time management, and routine vehicle cleanliness and upkeep.',
       ],
       skillsGained: ['Accountability', 'Adaptability', 'People Skills', 'Time Management'],
       takeaway:
