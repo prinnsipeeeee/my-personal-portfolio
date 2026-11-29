@@ -178,7 +178,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
                         triggerRef.current = e.currentTarget
                         setLightboxState({ item: project, shots, index: 0 })
                       }}
-                      aria-label={`Inspect ${project.title} landscape page screenshot`}
+                      aria-label={`View ${project.title} landscape page screenshot`}
                       data-testid="social-screenshot-btn"
                       className="group relative block w-full aspect-[16/9] bg-surface overflow-hidden"
                     >

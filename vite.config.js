@@ -17,6 +17,7 @@ const personSchema = JSON.stringify({
   sameAs: [
     `https://github.com/${siteConfig.githubUsername}`,
     'https://www.linkedin.com/in/prynz-peñaflor',
+    'https://www.facebook.com/prynzpenaflor10',
   ],
   knowsAbout: [
     'Front-End Web Development',

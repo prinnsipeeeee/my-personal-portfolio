@@ -2,35 +2,28 @@ import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
 test.describe('Video Editing, Social Media, and Other Work Experiences pages', () => {
-  test('Video Editing page renders sample slots, native video player, click-to-load embed, and passes axe', async ({ page }) => {
+  test('Video Editing page renders all 4 playable church Reels with preload="metadata" and click-to-load embed support', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/video-editing')
 
     await expect(page.locator('#video-editing h1')).toBeVisible()
-    await expect(page.getByTestId('video-sample-card')).toHaveCount(3)
-    await expect(page.getByTestId('video-placeholder-stage')).toHaveCount(3)
+    await expect(page.getByTestId('video-sample-card')).toHaveCount(4)
+
+    const players = page.getByTestId('video-native-player')
+    await expect(players).toHaveCount(4)
+    await expect(players.first()).toHaveAttribute('preload', 'metadata')
+    await expect(players.first()).toHaveAttribute('controls', '')
+    await expect(page.locator('#video-editing')).toContainText('Takot Ka Pa Ba Sa Persecution?')
+    await expect(page.locator('#video-editing')).toContainText('Jesus Is The Light')
     await runAxeScan(page)
 
-    // Verify native HTML5 <video> with preload="metadata" AND click-to-load embed facade
+    // Verify click-to-load YouTube facade still works when embedUrl is configured
     await page.addInitScript(() => {
       window.__PORTFOLIO_TEST_OVERRIDES__ = {
         videoEditing: {
-          intro: 'Test video samples',
+          intro: 'Embed check',
           capabilities: ['Pacing & Cuts'],
           samples: [
-            {
-              id: 'native-vid',
-              title: 'Native MP4 Sample',
-              category: 'Promo',
-              aspectRatio: '16/9',
-              role: 'Video Editor',
-              editingStyle: 'Fast cuts',
-              techniques: ['Color Grading'],
-              description: 'Testing native video element.',
-              videoSrc: '/videos/sample.mp4',
-              embedUrl: '',
-              isPlaceholder: false,
-            },
             {
               id: 'embed-vid',
               title: 'YouTube Embed Sample',
@@ -50,12 +43,6 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     })
 
     await page.goto('/video-editing')
-    const nativePlayer = page.getByTestId('video-native-player')
-    await expect(nativePlayer).toBeVisible()
-    await expect(nativePlayer).toHaveAttribute('preload', 'metadata')
-    await expect(nativePlayer).toHaveAttribute('controls', '')
-
-    // Facade renders first (no eager iframe loaded), then clicking loads iframe
     await expect(page.getByTestId('video-embed-iframe')).toHaveCount(0)
     await page.getByTestId('video-embed-facade').click()
     await expect(page.getByTestId('video-embed-iframe')).toHaveAttribute(
@@ -64,44 +51,33 @@ test.describe('Video Editing, Social Media, and Other Work Experiences pages', (
     )
   })
 
-  test('Social Media page renders content slots, screenshot lightbox when populated, and passes axe', async ({ page }) => {
+  test('Social Media page renders all 3 real landscape Facebook pages with working lightbox and passes axe', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/social-media')
 
-    await expect(page.locator('#social-media h1')).toBeVisible()
+    const section = page.locator('#social-media')
+    await expect(section.locator('h1')).toBeVisible()
     await expect(page.getByTestId('social-project-card')).toHaveCount(3)
-    await expect(page.getByTestId('social-placeholder-frame')).toHaveCount(3)
+    await expect(section).toContainText('Smart Mappia')
+    await expect(section).toContainText('Rozana Tours & Travels')
+    await expect(section).toContainText('Kagawad Albert Peñaflor')
+
+    const shotBtns = page.getByTestId('social-screenshot-btn')
+    await expect(shotBtns).toHaveCount(3)
+
+    // Verify all 3 landscape screenshots actually load with naturalWidth > 0
+    for (let i = 0; i < 3; i++) {
+      const img = shotBtns.nth(i).locator('img')
+      await img.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0))
+        .toBe(true)
+    }
+
     await runAxeScan(page)
 
-    // Verify real screenshot rendering and accessible lightbox modal
-    await page.addInitScript(() => {
-      window.__PORTFOLIO_TEST_OVERRIDES__ = {
-        socialMedia: {
-          intro: 'Social media showcase',
-          coreActivities: [{ title: 'Content Creation', detail: 'Daily visuals' }],
-          projects: [
-            {
-              id: 'real-social',
-              title: 'Sample Campaign Outputs',
-              platform: 'Facebook',
-              role: 'Social Media Manager',
-              period: '2026',
-              description: 'Testing landscape page screenshot and lightbox.',
-              responsibilities: ['Created weekly promotional posts.'],
-              screenshot: '/rozana-1.png',
-              screenshots: ['/rozana-2.png'],
-              isPlaceholder: false,
-            },
-          ],
-        },
-      }
-    })
-
-    await page.goto('/social-media')
-    const shotBtns = page.getByTestId('social-screenshot-btn')
-    await expect(shotBtns).toHaveCount(1)
+    // Open lightbox on first page screenshot and close via Escape
     await shotBtns.first().click()
-
     const lightbox = page.getByTestId('social-lightbox')
     await expect(lightbox).toBeVisible()
     await page.keyboard.press('Escape')

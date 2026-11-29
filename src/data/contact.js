@@ -36,8 +36,8 @@ export const contactData = {
     },
     {
       name: 'Facebook',
-      handle: 'Prince Peñaflor', // EDIT ME: Palitan ng Facebook handle mo
-      url: 'https://www.facebook.com/', // EDIT ME: Palitan ng eksaktong Facebook profile URL mo (hal. https://www.facebook.com/username-mo)
+      handle: 'prynzpenaflor10',
+      url: 'https://www.facebook.com/prynzpenaflor10',
       svg: siFacebook.path,
     },
   ],

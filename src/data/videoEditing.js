@@ -1,13 +1,8 @@
 /**
- * Video Editing Portfolio Data (Church Reels & Short-Form Vertical Edits)
+ * Video Editing Portfolio Data (Church Reels — DCJCC & Youth Unlimited 24/7)
  *
- * Paano maglagay ng sarili mong playable reels:
- * 1. OPTION A (Local MP4/WebM — pinakamabilis):
- *    - Ilagay ang `.mp4` reels mo sa `public/videos/` (hal. `public/videos/church-reel-01.mp4`).
- *    - Ilagay sa entry: `videoSrc: '/videos/church-reel-01.mp4'`, `isPlaceholder: false`.
- *
- * 2. OPTION B (YouTube Shorts, Vimeo, o Google Drive share link):
- *    - I-paste lang ang link sa `embedUrl` (awtomatikong kino-convert ng `resolveEmbedUrl()`).
+ * All videos and poster thumbnails are web-optimized and organized in `public/videos/`.
+ * Native HTML5 `<video preload="metadata">` keeps initial page loads fast and responsive.
  */
 
 /**
@@ -56,61 +51,81 @@ export function resolveEmbedUrl(rawUrl) {
 
 export const videoEditingData = {
   intro:
-    'Focused on editing vertical Reels for our church—crafting meaningful Sunday service highlights, worship moments, sermon clips, and ministry announcements optimized for Facebook Reels, Instagram, and TikTok.',
+    'Vertical 9:16 sermon and ministry Reels edited for Divine Covenant of Jesus Christ Church (DCJCC) and Youth Unlimited 24/7—crafted for Facebook Reels, Instagram, TikTok, and YouTube Shorts with branded framing, dynamic captions, and clear vocal audio.',
   capabilities: [
-    'Church Reels & vertical 9:16 short-form editing',
-    'Sermon clip pacing, clean cuts & smooth transitions',
-    'Readable scripture, lyrics & message captions',
-    'Clear vocal audio & background worship music balance',
+    'Vertical 9:16 framing & consistent church branding templates',
+    'Sermon highlight selection, tight pacing & clean cuts',
+    'Dynamic kinetic subtitles & bold topic headers',
+    'Clear vocal balancing & web/social export optimization',
   ],
   samples: [
     {
-      id: 'church-reel-01',
-      title: 'Sunday Service Highlight Reel', // EDIT ME: Palitan ng actual title ng church reel mo
-      category: 'Church Reel · 9:16',
+      id: 'dcjcc-reel-01',
+      title: 'Takot Ka Pa Ba Sa Persecution?',
+      category: 'DCJCC Sermon Reel',
+      duration: '2:17',
       aspectRatio: '9/16',
       role: 'Church Media Video Editor',
-      year: '2026', // EDIT ME
-      editingStyle: 'Heartfelt storytelling pacing with smooth transitions and clean message captions',
-      techniques: ['9:16 Vertical Framing', 'Sermon Clip Cutting', 'Clean Subtitles', 'Music Sync'],
+      year: '2026',
+      editingStyle: 'Branded 9:16 layout with kinetic highlighted Tagalog captions and focused speaker pacing',
+      techniques: ['Kinetic Captions', 'Branded Layout', 'Sermon Cutting', 'Vocal Clarity'],
       description:
-        'Vertical recap Reel capturing key fellowship and Sunday service moments for church social media posting. Drop your `.mp4` or embed link in `videoEditing.js` to play live.', // EDIT ME
-      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-01.mp4'
-      embedUrl: '', // EDIT ME: hal. YouTube Shorts o Google Drive link
-      poster: '', // EDIT ME: opsyonal na thumbnail image
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video
+        'Vertical sermon clip edited for @DCJCCWorship exploring courage and faith amidst persecution, featuring word-highlighted subtitles and branded social footer.',
+      videoSrc: '/videos/reels-1.mp4',
+      embedUrl: '',
+      poster: '/videos/reels-1-poster.jpg',
+      isPlaceholder: false,
     },
     {
-      id: 'church-reel-02',
-      title: 'Worship & Ministry Moment Reel', // EDIT ME
-      category: 'Worship Reel · 9:16',
+      id: 'dcjcc-reel-02',
+      title: 'Nag-Repent Ka Na Ba Talaga?',
+      category: 'DCJCC Sermon Reel',
+      duration: '1:55',
       aspectRatio: '9/16',
       role: 'Church Media Video Editor',
-      year: '2026', // EDIT ME
-      editingStyle: 'Beat-matched worship cuts with atmospheric color balance and lyric overlays',
-      techniques: ['Worship Audio Balance', 'Lyric / Verse Captions', 'Color Tone Adjustment', 'B-Roll Flow'],
+      year: '2026',
+      editingStyle: 'Clean hook-title framing with steady message flow and crisp audio leveling',
+      techniques: ['Hook Headline', '9:16 Framing', 'Audio Balancing', 'Social Export'],
       description:
-        'Short-form vertical Reel highlighting worship and youth ministry moments built for clear mobile viewing and social engagement.', // EDIT ME
-      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-02.mp4'
-      embedUrl: '', // EDIT ME
-      poster: '',
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video
+        'Reflective vertical preaching clip for @DCJCCWorship centered on genuine repentance, formatted cleanly for mobile scrolling across Facebook, Instagram, and TikTok.',
+      videoSrc: '/videos/reels-2.mp4',
+      embedUrl: '',
+      poster: '/videos/reels-2-poster.jpg',
+      isPlaceholder: false,
     },
     {
-      id: 'church-reel-03',
-      title: 'Church Event & Announcement Reel', // EDIT ME
-      category: 'Event Promo · 9:16',
+      id: 'dcjcc-reel-03',
+      title: 'Ano Ba Ang Dapat Mong Pahalagahan?',
+      category: 'DCJCC Teaching Reel',
+      duration: '1:35',
       aspectRatio: '9/16',
       role: 'Church Media Video Editor',
-      year: '2026', // EDIT ME
-      editingStyle: 'Clear, engaging announcement pacing with legible dates, details, and call-to-action',
-      techniques: ['Hook Opening', 'Title Overlays', 'Audio Ducking', 'Social Export Optimization'],
+      year: '2026',
+      editingStyle: 'Concise pastoral highlight cut with consistent church header/footer graphics',
+      techniques: ['Message Clipping', 'Consistent Branding', 'Noise & Vocal Cleanup', 'Pacing'],
       description:
-        'Promotional vertical Reel created for upcoming church gatherings, youth fellowships, and community events posted on church pages.', // EDIT ME
-      videoSrc: '', // EDIT ME: hal. '/videos/church-reel-03.mp4'
-      embedUrl: '', // EDIT ME
-      poster: '',
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag nailagay na ang totoong video
+        'Focused teaching excerpt for @DCJCCWorship highlighting spiritual priorities, edited into a digestible short-form Reel with clean visual hierarchy.',
+      videoSrc: '/videos/reels-3.mp4',
+      embedUrl: '',
+      poster: '/videos/reels-3-poster.jpg',
+      isPlaceholder: false,
+    },
+    {
+      id: 'dcjcc-reel-04',
+      title: 'Jesus Is The Light',
+      category: 'Youth Unlimited 24/7',
+      duration: '2:34',
+      aspectRatio: '9/16',
+      role: 'Youth Media Video Editor',
+      year: '2026',
+      editingStyle: 'Youth ministry themed vertical branding with vibrant header/footer and clean delivery',
+      techniques: ['Youth Branding', 'Multi-Channel Footer', 'Speaker Framing', 'Audio Mixing'],
+      description:
+        'Vertical youth ministry message Reel edited for @DCJCCYouthUnlimited and @DCJCCWorship, styled with custom Youth Unlimited branding for social distribution.',
+      videoSrc: '/videos/reels-4.mp4',
+      embedUrl: '',
+      poster: '/videos/reels-4-poster.jpg',
+      isPlaceholder: false,
     },
   ],
 }

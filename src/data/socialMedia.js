@@ -1,80 +1,78 @@
 /**
  * Social Media Management Portfolio Data
  *
- * Paano maglagay ng actual page screenshot mo (landscape 16:9 default):
- * 1. Ilagay ang landscape screenshot ng page sa `public/social/` (hal. `public/social/page-01.png`).
- * 2. Ilagay ang path sa `screenshot: '/social/page-01.png'` (o `screenshots: [...]` kung higit sa isa).
- * 3. Palitan ang `// EDIT ME` fields at gawing `isPlaceholder: false`.
+ * Screenshots are organized cleanly inside `public/social/`.
+ * Default display orientation is 16:9 landscape with click-to-expand lightbox.
  */
 
 export const socialMediaData = {
   intro:
-    'Practical experience managing social media pages, preparing consistent posts and Reels, and communicating clearly with online audiences and inquiries.',
+    'Hands-on experience managing active Facebook pages across tech/app startups, travel & visa agencies, and local public service—handling branding visuals, consistent announcements, and direct audience communication.',
   coreActivities: [
     {
+      title: 'Page Setup & Visual Branding',
+      detail: 'Creating clean cover graphics, profile branding, and organized page details that build immediate trust.',
+    },
+    {
       title: 'Content Creation & Posting',
-      detail: 'Preparing visual posts, Reels, and captions to keep pages active and organized.',
+      detail: 'Publishing promotional posts, service announcements, Reels, and community updates consistently.',
     },
     {
-      title: 'Page Management & Consistency',
-      detail: 'Maintaining clear page layout, timely announcements, and approachable messaging.',
-    },
-    {
-      title: 'Audience Communication',
-      detail: 'Responding politely and promptly to comments, messages, and inquiries.',
+      title: 'Audience & Inquiry Communication',
+      detail: 'Guiding Messenger inquiries, answering comments clearly, and maintaining an approachable voice.',
     },
   ],
   projects: [
     {
-      id: 'social-sample-01',
-      title: 'Page Feed & Content Management', // EDIT ME: Palitan ng pangalan ng page
-      platform: 'Facebook Page', // EDIT ME
-      role: 'Social Media Manager', // EDIT ME
-      period: '2025 – 2026', // EDIT ME
+      id: 'social-smart-mappia',
+      title: 'Smart Mappia',
+      platform: 'Facebook · App Page',
+      role: 'Social Media Manager & Content Creator',
+      period: '2025 – 2026',
       description:
-        'Managed regular page posts, announcements, and content updates to keep followers informed and engaged.', // EDIT ME
+        'Official Facebook page for Smart Mappia—an all-in-one food delivery, e-commerce, and airport Pick & Drop app in Riyadh, Saudi Arabia available on Google Play and the App Store.',
       responsibilities: [
-        'Published scheduled posts, Reels, and event updates consistently.',
-        'Wrote clear captions and maintained an approachable page voice.',
-        'Monitored comments and responded to audience inquiries promptly.',
+        'Produced branded cover graphics, launch announcements, and promotional posts.',
+        'Highlighted core app services (Food Delivery, E-Commerce, Pick & Drop) clearly for mobile users.',
+        'Kept page details, featured posts, and audience messaging consistent and up to date.',
       ],
-      screenshot: '', // EDIT ME: Landscape screenshot ng page (hal. '/social/page-01.png')
-      screenshots: [], // Optional extra screenshots
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
+      screenshot: '/social/social-1.png',
+      screenshots: [],
+      isPlaceholder: false,
     },
     {
-      id: 'social-sample-02',
-      title: 'Promotional Content & Announcements', // EDIT ME
-      platform: 'Facebook / Instagram', // EDIT ME
-      role: 'Content Creator', // EDIT ME
-      period: '2025 – 2026', // EDIT ME
+      id: 'social-rozana-travels',
+      title: 'Rozana Tours & Travels',
+      platform: 'Facebook · Travel Agency',
+      role: 'Social Media Manager & Content Creator',
+      period: '2025 – 2026',
       description:
-        'Created promotional posts, visual graphics, and timely announcements tailored for clear mobile and desktop viewing.', // EDIT ME
+        'Official Facebook page for Rozana Tours & Travels in Riyadh—showcasing international travel packages, flights, worldwide visa assistance, Umrah, and certified translation services.',
       responsibilities: [
-        'Designed simple announcement visuals and readable post layouts.',
-        'Structured captions with clear dates, details, and calls to action.',
-        'Updated content quickly based on feedback and event changes.',
+        'Managed page presentation, logo/cover branding, and concise service descriptions.',
+        'Published travel offers, visa updates, and bilingual-friendly promotional posts.',
+        'Guided prospective travelers toward direct DM and consultation bookings.',
       ],
-      screenshot: '', // EDIT ME: hal. '/social/page-02.png'
+      screenshot: '/social/social-2.png',
       screenshots: [],
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
+      isPlaceholder: false,
     },
     {
-      id: 'social-sample-03',
-      title: 'Community & Live Audience Engagement', // EDIT ME
-      platform: 'Facebook Live / Messenger', // EDIT ME
-      role: 'Page Coordinator', // EDIT ME
-      period: '2025 – 2026', // EDIT ME
+      id: 'social-kagawad-albert',
+      title: 'Kagawad Albert Peñaflor',
+      platform: 'Facebook · Public Service',
+      role: 'Page Manager & Community Content Creator',
+      period: '2025 – Present',
       description:
-        'Supported live posts, answered viewer questions in real time, and followed up on inquiries cleanly across channels.', // EDIT ME
+        'Official public service Facebook page for Barangay San Isidro, Antipolo City—dedicated to sharing timely barangay announcements, community initiatives, and local activity updates.',
       responsibilities: [
-        'Promoted live sessions and engaged with active comments.',
-        'Organized incoming buyer and community questions clearly.',
-        'Maintained friendly, accurate, and dependable communication.',
+        'Published community announcements, event highlights, and public service updates.',
+        'Wrote clear, respectful, and easy-to-read captions for local residents.',
+        'Maintained consistent posting and monitored incoming resident inquiries.',
       ],
-      screenshot: '', // EDIT ME: hal. '/social/page-03.png'
+      screenshot: '/social/social-3.png',
       screenshots: [],
-      isPlaceholder: true, // EDIT ME: Gawing `false` kapag may actual screenshot na
+      isPlaceholder: false,
     },
   ],
 }

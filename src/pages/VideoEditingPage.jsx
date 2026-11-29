@@ -46,14 +46,14 @@ export default function VideoEditingPage({ data = videoEditingData }) {
         </ul>
       )}
 
-      {/* Side-by-Side 3-Column Church Reels Grid */}
+      {/* Side-by-Side Responsive Church Reels Grid */}
       {samples.length === 0 ? (
         <p className="py-10 font-mono text-xs text-muted border-y border-line">
           // no video editing samples added yet
         </p>
       ) : (
         <div
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"
           data-testid="video-samples-list"
         >
           {samples.map((sample, idx) => {
@@ -68,22 +68,26 @@ export default function VideoEditingPage({ data = videoEditingData }) {
                   className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
                 >
                   {/* Top: Vertical Reel Player Frame */}
-                  <div className="p-4 bg-surface/40 border-b border-line flex items-center justify-center">
+                  <div className="p-3.5 bg-surface/40 border-b border-line flex items-center justify-center">
                     <VideoPlayer sample={sample} />
                   </div>
 
                   {/* Bottom: Compact Reel Details */}
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
-                    <div className="space-y-2.5">
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3.5 min-w-0">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-subtle">
                         <span className="tabular-nums truncate">
                           {String(idx + 1).padStart(2, '0')}
                           {sample.category ? ` · ${sample.category}` : ''}
                         </span>
-                        {sample.isPlaceholder && (
-                          <span className="shrink-0 border border-line-strong bg-surface px-1.5 py-0.5 text-[9px] text-ink">
-                            Ready
-                          </span>
+                        {sample.duration ? (
+                          <span className="shrink-0 tabular-nums">{sample.duration}</span>
+                        ) : (
+                          sample.isPlaceholder && (
+                            <span className="shrink-0 border border-line-strong bg-surface px-1.5 py-0.5 text-[9px] text-ink">
+                              Ready
+                            </span>
+                          )
                         )}
                       </div>
 
