@@ -136,9 +136,14 @@ export default function SocialMediaPage({ data = socialMediaData }) {
     >
       {/* Core Activities Strip */}
       {activities.length > 0 && (
-        <Reveal delay={0.04} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           {activities.map((act, idx) => (
-            <div key={act.title} className="border border-line bg-surface/40 p-4 space-y-1.5">
+            <Reveal
+              key={act.title}
+              variant="scale"
+              delay={idx * 0.16}
+              className="border border-line bg-surface/40 p-4 space-y-1.5"
+            >
               <span className="font-mono text-[10px] text-subtle tabular-nums">
                 {String(idx + 1).padStart(2, '0')}
               </span>
@@ -146,9 +151,9 @@ export default function SocialMediaPage({ data = socialMediaData }) {
                 {act.title}
               </h2>
               <p className="text-xs text-muted leading-relaxed">{act.detail}</p>
-            </div>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       )}
 
       {/* Compact 3-Column Grid with Default Landscape (16:9) Page Screenshot */}
@@ -167,7 +172,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
             <Reveal
               key={project.id || project.title}
               variant="scale"
-              delay={Math.min(idx * 0.1, 0.3)}
+              delay={idx * 0.22}
             >
               <article
                 data-testid="social-project-card"

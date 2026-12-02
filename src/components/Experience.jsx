@@ -11,7 +11,7 @@ import { SPRING, EASE, DURATION } from '../lib/motion'
 import Section from './Section'
 import Reveal from './Reveal'
 
-function TimelineEntry({ item, tabId, defaultOpen }) {
+function TimelineEntry({ item, tabId, defaultOpen, index = 0 }) {
   const [expanded, setExpanded] = useState(defaultOpen)
   const shouldReduceMotion = useReducedMotion()
 
@@ -28,7 +28,12 @@ function TimelineEntry({ item, tabId, defaultOpen }) {
   const metaParts = [org, item.location, item.type, duration].filter(Boolean)
 
   return (
-    <li className="relative pl-7 sm:pl-9 pb-10 last:pb-0 min-w-0">
+    <motion.li
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 36 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.62, delay: shouldReduceMotion ? 0 : index * 0.16, ease: EASE }}
+      className="relative pl-7 sm:pl-9 pb-10 last:pb-0 min-w-0"
+    >
       {/* Timeline Node Dot */}
       <span
         aria-hidden="true"
@@ -130,7 +135,7 @@ function TimelineEntry({ item, tabId, defaultOpen }) {
           </div>
         )}
       </div>
-    </li>
+    </motion.li>
   )
 }
 
@@ -255,6 +260,7 @@ export default function Experience({ data = experienceData }) {
                       item={item}
                       tabId={activeTabId}
                       defaultOpen={idx === 0}
+                      index={idx}
                     />
                   ))}
                 </motion.ol>

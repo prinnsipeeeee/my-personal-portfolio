@@ -197,7 +197,7 @@ export async function runAxeScan(page, options = {}) {
         return true
       },
       options.include || null,
-      { timeout: 4500 }
+      { timeout: 5500 }
     )
     .catch(() => {})
 

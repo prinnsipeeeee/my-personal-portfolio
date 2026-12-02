@@ -73,10 +73,10 @@ export default function Sidebar() {
                   <NavLink
                     to={link.to}
                     end={link.to === '/'}
-                    className={`group relative flex items-center gap-2.5 px-3 py-2 text-[13px] transition-all duration-200 ${
+                    className={`group relative flex items-center gap-2.5 px-3 py-2 text-[13px] transition-colors duration-200 ${
                       isActive
                         ? 'text-ink font-medium'
-                        : 'text-muted hover:text-ink hover:bg-surface/60 hover:translate-x-1'
+                        : 'text-muted hover:text-ink hover:bg-surface/60'
                     }`}
                   >
                     {isActive && (
@@ -90,11 +90,13 @@ export default function Sidebar() {
                     <span className="font-mono text-[10px] text-subtle w-4 shrink-0 tabular-nums">
                       {link.num}
                     </span>
-                    <NavIcon
-                      name={link.icon}
-                      className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    />
-                    <span className="nav-underline-link truncate pb-0.5">{link.label}</span>
+                    <span className="inline-flex items-center gap-2.5 min-w-0 transition-transform duration-200 group-hover:translate-x-1">
+                      <NavIcon
+                        name={link.icon}
+                        className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      />
+                      <span className="nav-underline-link truncate pb-0.5">{link.label}</span>
+                    </span>
                   </NavLink>
                 </li>
               )

@@ -147,9 +147,9 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
 
               return (
                 <Reveal
-                  key={project.id || project.title}
+                  key={`${activeFilter}-${project.id || project.title}`}
                   variant="scale"
-                  delay={Math.min(idx * 0.08, 0.42)}
+                  delay={(idx % 3) * 0.18 + Math.floor(idx / 3) * 0.1}
                 >
                   <article
                     data-testid="work-card"

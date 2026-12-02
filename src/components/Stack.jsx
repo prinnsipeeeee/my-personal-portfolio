@@ -66,7 +66,8 @@ export default function Stack({ data = skillsData, headingLevel = 'h2' }) {
             return (
               <Reveal
                 key={group.id || group.label}
-                delay={groupIdx * 0.04}
+                variant="scale"
+                delay={groupIdx * 0.18}
                 className="border-t border-line pt-6"
               >
                 <div

@@ -157,17 +157,19 @@ export default function MobileNav() {
                             to={link.to}
                             end={link.to === '/'}
                             onClick={closeDrawer}
-                            className={`flex items-center gap-3 px-3 py-2.5 text-sm border-l-2 transition-all duration-200 ${
+                            className={`group flex items-center gap-3 px-3 py-2.5 text-sm border-l-2 transition-colors duration-200 ${
                               isActive
                                 ? 'border-ink bg-surface text-ink font-medium'
-                                : 'border-transparent text-muted hover:text-ink hover:translate-x-1'
+                                : 'border-transparent text-muted hover:text-ink'
                             }`}
                           >
                             <span className="font-mono text-[11px] text-subtle w-5 tabular-nums">
                               {link.num}
                             </span>
-                            <NavIcon name={link.icon} className="w-4 h-4 shrink-0" />
-                            <span className="nav-underline-link pb-0.5">{link.label}</span>
+                            <span className="inline-flex items-center gap-3 transition-transform duration-200 group-hover:translate-x-1">
+                              <NavIcon name={link.icon} className="w-4 h-4 shrink-0" />
+                              <span className="nav-underline-link pb-0.5">{link.label}</span>
+                            </span>
                           </NavLink>
                         </li>
                       )

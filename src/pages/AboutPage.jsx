@@ -27,7 +27,7 @@ export default function AboutPage() {
             {paragraphs.length > 0 && (
               <div className="space-y-5 text-sm sm:text-base text-muted leading-relaxed">
                 {paragraphs.map((text, idx) => (
-                  <Reveal key={idx} variant="left" delay={idx * 0.08} as="p">
+                  <Reveal key={idx} variant="left" delay={idx * 0.16} as="p">
                     {text}
                   </Reveal>
                 ))}
@@ -35,7 +35,7 @@ export default function AboutPage() {
             )}
 
             {facts.length > 0 && (
-              <Reveal delay={0.18}>
+              <Reveal delay={0.32}>
                 <h2 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
                   Quick facts
                 </h2>
@@ -59,7 +59,7 @@ export default function AboutPage() {
           </div>
 
           {/* Right: Monochrome Framed Portrait */}
-          <Reveal variant="right" delay={0.08} className="lg:col-span-5">
+          <Reveal variant="right" delay={0.22} className="lg:col-span-5">
             <figure className="max-w-xs sm:max-w-sm lg:max-w-none mx-auto lg:mx-0">
               <div className="relative border border-line p-2 bg-canvas">
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface">
@@ -106,7 +106,7 @@ export default function AboutPage() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {values.map((item, idx) => (
-              <Reveal key={item.title} variant="scale" delay={idx * 0.1}>
+              <Reveal key={item.title} variant="scale" delay={idx * 0.18}>
                 <div className="interactive-card h-full border border-line bg-canvas hover:border-line-strong p-6 space-y-2.5">
                   <span className="font-mono text-[11px] text-subtle tabular-nums">
                     {String(idx + 1).padStart(2, '0')}

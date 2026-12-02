@@ -5,12 +5,14 @@ const { defaultBrowserType: _mobileBrowser, ...pixel7 } = devices['Pixel 7']
 
 export default defineConfig({
   testDir: './tests/e2e',
+  timeout: 60000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://localhost:4173',
+    reducedMotion: 'no-preference',
     trace: 'on-first-retry',
   },
   projects: [

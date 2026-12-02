@@ -3,8 +3,9 @@ import { flushSync } from 'react-dom'
 
 const ThemeContext = createContext(null)
 
-const WAVE_DURATION_MS = 1050
-const WAVE_EASING = 'cubic-bezier(0.42, 0, 0.18, 1)'
+const WAVE_DURATION_MS = 1150
+const WAVE_REDUCED_DURATION_MS = 700
+const WAVE_EASING = 'cubic-bezier(0.45, 0.05, 0.2, 1)'
 const WAVE_RING_BASE_SIZE = 160
 
 function readStoredTheme() {
@@ -142,12 +143,13 @@ export function ThemeProvider({ children }) {
       applyThemeToDOM(next, next)
     }
 
-    // Honor prefers-reduced-motion: switch cleanly without wave animation
-    if (prefersReducedMotion() || typeof window === 'undefined') {
+    if (typeof window === 'undefined') {
       commitTheme()
       return
     }
 
+    const isReduced = prefersReducedMotion()
+    const durationMs = isReduced ? WAVE_REDUCED_DURATION_MS : WAVE_DURATION_MS
     const { x, y } = resolveWaveOrigin(originOrEvent)
     const maxRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
@@ -197,7 +199,7 @@ export function ThemeProvider({ children }) {
             ],
           },
           {
-            duration: WAVE_DURATION_MS,
+            duration: durationMs,
             easing: WAVE_EASING,
             pseudoElement: '::view-transition-new(root)',
             fill: 'both',
@@ -207,10 +209,10 @@ export function ThemeProvider({ children }) {
         // 2. Subtle depth settle on the outgoing theme beneath the incoming wave
         root.animate(
           {
-            filter: ['brightness(1)', 'brightness(0.92)'],
+            filter: ['brightness(1)', 'brightness(0.88)'],
           },
           {
-            duration: WAVE_DURATION_MS,
+            duration: durationMs,
             easing: WAVE_EASING,
             pseudoElement: '::view-transition-old(root)',
             fill: 'both',
@@ -222,10 +224,10 @@ export function ThemeProvider({ children }) {
         root.animate(
           {
             transform: ['scale(0.06)', `scale(${finalRingScale})`],
-            opacity: [0.95, 0.72, 0.35, 0],
+            opacity: [1, 0.85, 0.45, 0],
           },
           {
-            duration: WAVE_DURATION_MS,
+            duration: durationMs,
             easing: WAVE_EASING,
             pseudoElement: '::view-transition-new(theme-wave-ring)',
             fill: 'both',
@@ -235,11 +237,11 @@ export function ThemeProvider({ children }) {
         // 4. Visible radial glow & ripple burst centered directly around the theme toggle button
         root.animate(
           {
-            transform: ['scale(0.35)', 'scale(3.2)'],
-            opacity: [0.95, 0.55, 0],
+            transform: ['scale(0.3)', 'scale(3.8)'],
+            opacity: [1, 0.65, 0],
           },
           {
-            duration: 740,
+            duration: Math.min(820, durationMs),
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(theme-toggle-glow)',
             fill: 'both',

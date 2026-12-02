@@ -85,7 +85,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
 
           {/* Monochrome Availability Status */}
           {source?.availability && (
-            <Reveal delay={0.05} className="space-y-1.5">
+            <Reveal delay={0.18} className="space-y-1.5">
               <div className="inline-flex items-center gap-2.5 font-mono text-xs text-ink">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   {isAvailable && !shouldReduceMotion && (
@@ -114,7 +114,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
 
           {/* Helpful to Include Checklist */}
           {checklist.length > 0 && (
-            <Reveal delay={0.1} className="pt-5 border-t border-line">
+            <Reveal delay={0.32} className="pt-5 border-t border-line">
               <h3 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
                 Helpful to include
               </h3>
@@ -164,7 +164,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
 
           {/* 2. Email Directly (Large Email + Copy / Open) */}
           {email && (
-            <Reveal delay={0.05} className="py-9">
+            <Reveal delay={0.22} className="py-9">
               <h3 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-4">
                 Email me directly
               </h3>
@@ -237,7 +237,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
 
           {/* 3. Find Me On (Social Rows) */}
           {socials.length > 0 && (
-            <Reveal delay={0.1} className="py-9">
+            <Reveal delay={0.38} className="py-9">
               <h3 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
                 Find me on
               </h3>

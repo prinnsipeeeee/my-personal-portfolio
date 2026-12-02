@@ -29,7 +29,7 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
           const photoSrc = typeof item.image === 'string' ? item.image.trim() : ''
 
           return (
-            <Reveal key={item.id} variant="scale" delay={idx * 0.1}>
+            <Reveal key={item.id} variant="scale" delay={idx * 0.22}>
               <article
                 data-testid={`other-role-${item.id}`}
                 className="interactive-card group flex flex-col h-full border border-line bg-canvas hover:border-line-strong overflow-hidden"

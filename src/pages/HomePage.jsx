@@ -179,11 +179,11 @@ export default function HomePage() {
                   {...(shouldReduceMotion
                     ? {}
                     : {
-                        initial: { opacity: 0, y: 34, scale: 0.94 },
+                        initial: { opacity: 0, y: 46, scale: 0.9 },
                         animate: { opacity: 1, y: 0, scale: 1 },
                         transition: {
-                          duration: 0.62,
-                          delay: 0.4 + idx * 0.09,
+                          duration: 0.72,
+                          delay: 0.44 + idx * 0.16,
                           ease: EASE_OUT_EXPO,
                         },
                       })}
@@ -213,7 +213,7 @@ export default function HomePage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="home-directory">
           {profileData.directoryCards.map((card, idx) => (
-            <Reveal key={card.to} variant="scale" delay={idx * 0.08}>
+            <Reveal key={card.to} variant="scale" delay={idx * 0.16}>
               <Link
                 to={card.to}
                 data-testid={`directory-card-${card.to.replace('/', '')}`}
@@ -260,7 +260,7 @@ export default function HomePage() {
             {featuredProjects.map((project, idx) => {
               const cover = getProjectImages(project)[0]?.src
               return (
-                <Reveal key={project.id} variant="scale" delay={idx * 0.12}>
+                <Reveal key={project.id} variant="scale" delay={idx * 0.22}>
                   <article className="interactive-card group h-full border border-line bg-canvas hover:border-line-strong overflow-hidden flex flex-col">
                     {cover && (
                       <div className="aspect-[16/10] bg-surface border-b border-line overflow-hidden">

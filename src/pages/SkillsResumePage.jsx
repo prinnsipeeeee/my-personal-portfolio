@@ -54,7 +54,7 @@ export default function SkillsResumePage() {
           data-testid="skills-pillars"
         >
           {pillars.map((pillar, idx) => (
-            <Reveal key={pillar.id} variant="scale" delay={idx * 0.1}>
+            <Reveal key={pillar.id} variant="scale" delay={idx * 0.22}>
               <div
                 data-testid={`skill-pillar-${pillar.id}`}
                 className="interactive-card flex flex-col h-full border border-line bg-canvas hover:border-line-strong p-5 space-y-4 min-w-0"

@@ -28,24 +28,25 @@ export default function VideoEditingPage({ data = videoEditingData }) {
     >
       {/* Compact Capabilities Strip */}
       {capabilities.length > 0 && (
-        <Reveal delay={0.04}>
-          <ul
-            aria-label="Video editing capabilities"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
-          >
-            {capabilities.map((cap, idx) => (
-              <li
-                key={idx}
-                className="border border-line bg-surface/50 px-3.5 py-2.5 text-xs text-ink flex items-start gap-2"
-              >
-                <span className="font-mono text-[10px] text-subtle tabular-nums shrink-0 mt-0.5">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="leading-snug">{cap}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <ul
+          aria-label="Video editing capabilities"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
+        >
+          {capabilities.map((cap, idx) => (
+            <Reveal
+              key={idx}
+              as="li"
+              variant="scale"
+              delay={idx * 0.12}
+              className="border border-line bg-surface/50 px-3.5 py-2.5 text-xs text-ink flex items-start gap-2"
+            >
+              <span className="font-mono text-[10px] text-subtle tabular-nums shrink-0 mt-0.5">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="leading-snug">{cap}</span>
+            </Reveal>
+          ))}
+        </ul>
       )}
 
       {/* Side-by-Side Responsive Church Reels Grid */}
@@ -67,7 +68,7 @@ export default function VideoEditingPage({ data = videoEditingData }) {
               <Reveal
                 key={sample.id || sample.title}
                 variant="scale"
-                delay={Math.min(idx * 0.1, 0.36)}
+                delay={idx * 0.2}
               >
                 <article
                   data-testid="video-sample-card"

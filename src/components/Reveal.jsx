@@ -4,7 +4,7 @@ import { EASE_OUT_EXPO, DURATION, VIEWPORT } from '../lib/motion'
 export default function Reveal({
   children,
   delay = 0,
-  y = 44,
+  y = 52,
   variant = 'up', // 'up' | 'scale' | 'left' | 'right' | 'image'
   className = '',
   as = 'div',
@@ -22,21 +22,21 @@ export default function Reveal({
   let duration = DURATION.base
 
   if (variant === 'scale') {
-    initial = { opacity: 0, y: Math.max(y, 48), scale: 0.91 }
+    initial = { opacity: 0, y: Math.max(y, 64), scale: 0.88 }
     target = { opacity: 1, y: 0, scale: 1 }
-    duration = 0.68
+    duration = 0.76
   } else if (variant === 'left') {
-    initial = { opacity: 0, x: -46, scale: 0.96 }
+    initial = { opacity: 0, x: -60, scale: 0.93 }
     target = { opacity: 1, x: 0, scale: 1 }
-    duration = 0.68
+    duration = 0.76
   } else if (variant === 'right') {
-    initial = { opacity: 0, x: 46, scale: 0.96 }
+    initial = { opacity: 0, x: 60, scale: 0.93 }
     target = { opacity: 1, x: 0, scale: 1 }
-    duration = 0.68
+    duration = 0.76
   } else if (variant === 'image') {
-    initial = { opacity: 0, y: 36, scale: 1.07 }
+    initial = { opacity: 0, y: 44, scale: 1.1 }
     target = { opacity: 1, y: 0, scale: 1 }
-    duration = 0.78
+    duration = 0.84
   }
 
   return (

@@ -27,16 +27,14 @@ export default function Layout({ children, footer = null }) {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [pathname])
 
-  // Delegated tactile ripple burst on .interactive-btn clicks (skipped under reduced motion)
+  // Delegated tactile ripple burst on .interactive-btn clicks
   useEffect(() => {
-    if (shouldReduceMotion) return undefined
-
     const onPointerDown = (event) => {
       const target = event.target?.closest?.('.interactive-btn')
       if (!target || target.disabled) return
 
       const rect = target.getBoundingClientRect()
-      const size = Math.max(rect.width, rect.height) * 2.2
+      const size = Math.max(rect.width, rect.height) * 2.4
       const x = event.clientX ? event.clientX - rect.left : rect.width / 2
       const y = event.clientY ? event.clientY - rect.top : rect.height / 2
 
@@ -57,12 +55,12 @@ export default function Layout({ children, footer = null }) {
         ripple.remove()
       }
       ripple.addEventListener('animationend', cleanup, { once: true })
-      window.setTimeout(cleanup, 650)
+      window.setTimeout(cleanup, 700)
     }
 
     document.addEventListener('pointerdown', onPointerDown)
     return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [shouldReduceMotion])
+  }, [])
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
@@ -70,13 +68,11 @@ export default function Layout({ children, footer = null }) {
       <div className="bg-grain-overlay" aria-hidden="true" data-testid="grain-overlay" />
 
       {/* Monochrome Route-Opening Hairline Sweep */}
-      {!shouldReduceMotion && (
-        <div
-          key={`route-bar-${pathname}`}
-          aria-hidden="true"
-          className="route-sweep-bar fixed top-0 left-0 lg:left-64 right-0 h-[3px] bg-ink z-50 pointer-events-none opacity-0"
-        />
-      )}
+      <div
+        key={`route-bar-${pathname}`}
+        aria-hidden="true"
+        className="route-sweep-bar fixed top-0 left-0 lg:left-64 right-0 h-[3px] bg-ink z-50 pointer-events-none opacity-0"
+      />
 
       {/* Keyboard Skip Link */}
       <a href="#main-content" className="skip-link">
