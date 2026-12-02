@@ -64,7 +64,7 @@ test.describe('Theme and grain texture', () => {
       .toBe(!before)
   })
 
-  test('wave transition cleans up cleanly and honors prefers-reduced-motion', async ({ page }) => {
+  test('wave transition runs in both directions, cleans up cleanly, and honors prefers-reduced-motion', async ({ page }) => {
     const errors = []
     page.on('pageerror', (err) => errors.push(err.message))
 
@@ -73,20 +73,33 @@ test.describe('Theme and grain texture', () => {
     await page.goto('/')
 
     const toggle = page.locator('[data-testid="theme-toggle"]:visible').first()
+
+    // Direction 1: Light -> Dark
     await toggle.click()
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
-
-    // Wait for wave transition cleanup
     await expect
       .poll(() => page.evaluate(() => document.documentElement.classList.contains('theme-transitioning')), {
-        timeout: 2500,
+        timeout: 3000,
       })
       .toBe(false)
+
+    // Direction 2: Dark -> Light
+    await toggle.click()
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('theme-transitioning')), {
+        timeout: 3000,
+      })
+      .toBe(false)
+
+    // Ensure temporary wave overlay nodes are unmounted after completion
+    await expect(page.locator('[data-testid="theme-wave-ring"]')).toHaveCount(0)
+    await expect(page.locator('[data-testid="theme-toggle-glow"]')).toHaveCount(0)
 
     // With prefers-reduced-motion: reduce, theme switches immediately without theme-transitioning
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await toggle.click()
-    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
     const hasTransitionClass = await page.evaluate(() =>
       document.documentElement.classList.contains('theme-transitioning')
     )

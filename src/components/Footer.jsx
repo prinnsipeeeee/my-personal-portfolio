@@ -29,7 +29,7 @@ export default function Footer() {
             <Link
               key={link.id}
               to={link.to}
-              className="hover:text-ink transition-colors duration-150"
+              className="nav-underline-link pb-0.5 hover:text-ink transition-colors duration-200"
             >
               {link.label}
             </Link>
@@ -50,10 +50,10 @@ export default function Footer() {
             type="button"
             onClick={handleBackToTop}
             data-testid="footer-back-to-top"
-            className="group inline-flex items-center gap-1.5 self-start sm:self-auto min-h-[32px] text-muted hover:text-ink transition-colors duration-150"
+            className="interactive-btn group inline-flex items-center gap-1.5 self-start sm:self-auto min-h-[32px] px-2.5 py-1 border border-transparent hover:border-line text-muted hover:text-ink"
           >
             <ArrowUp
-              className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-150"
+              className="w-3.5 h-3.5 group-hover:-translate-y-1 transition-transform duration-200"
               aria-hidden="true"
             />
             <span>Back to top</span>

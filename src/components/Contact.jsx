@@ -147,9 +147,9 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
                     key={item.id}
                     href={buildMailtoHref(email, item.subject, item.body)}
                     data-testid="project-type-pill"
-                    whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 border border-line bg-canvas font-mono text-xs text-ink hover:border-line-strong hover:bg-invert-bg hover:text-invert-fg transition-colors duration-150"
+                    whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.02 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    className="interactive-btn inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 border border-line bg-canvas font-mono text-xs text-ink hover:border-line-strong hover:bg-invert-bg hover:text-invert-fg"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -187,7 +187,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
                     onClick={handleCopyEmail}
                     data-testid="contact-copy-email"
                     aria-label={copied ? 'Copied email address' : 'Copy email address'}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[82px] px-3 py-1.5 border border-line font-mono text-xs text-ink hover:border-line-strong hover:bg-surface transition-colors duration-150"
+                    className="interactive-btn inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[82px] px-3 py-1.5 border border-line font-mono text-xs text-ink hover:border-line-strong hover:bg-surface"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       {copied ? (
@@ -221,7 +221,7 @@ export default function Contact({ data = contactData, headingLevel = 'h1' }) {
                   <a
                     href={`mailto:${email}`}
                     data-testid="contact-open-email"
-                    className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 border border-line font-mono text-xs text-ink hover:border-line-strong hover:bg-surface transition-colors duration-150"
+                    className="interactive-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 border border-line font-mono text-xs text-ink hover:border-line-strong hover:bg-surface"
                   >
                     <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Open</span>

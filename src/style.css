@@ -19,6 +19,9 @@
     --grid-dot: rgba(10, 10, 10, 0.09);
     --grid-line: rgba(10, 10, 10, 0.05);
     --grain-opacity: 0.045;
+    --card-hover-shadow: 0 18px 36px -14px rgba(10, 10, 10, 0.22), 0 0 0 1px rgba(10, 10, 10, 0.22);
+    --toggle-glow: 0 0 18px 2px rgba(10, 10, 10, 0.22);
+    --wave-crest-glow: rgba(10, 10, 10, 0.42);
   }
 
   :root:has(> head > meta[name='color-scheme'][content='dark']) {
@@ -43,11 +46,15 @@
     --grid-dot: rgba(255, 255, 255, 0.08);
     --grid-line: rgba(255, 255, 255, 0.045);
     --grain-opacity: 0.055;
+    --card-hover-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.28);
+    --toggle-glow: 0 0 20px 3px rgba(255, 255, 255, 0.28);
+    --wave-crest-glow: rgba(255, 255, 255, 0.52);
   }
 
   html {
     background-color: var(--bg);
     color: var(--fg);
+    overflow-x: clip;
   }
 
   body {
@@ -138,7 +145,19 @@
   }
 }
 
-/* Dark <-> Light circular wave View Transition */
+/* Dark <-> Light full-screen circular wave View Transition */
+html.theme-transitioning::view-transition,
+html.theme-transitioning::view-transition-group(*),
+html.theme-transitioning::view-transition-image-pair(*),
+html.theme-transitioning::view-transition-old(*),
+html.theme-transitioning::view-transition-new(*) {
+  pointer-events: none;
+}
+
+html.theme-transitioning::view-transition-group(root) {
+  z-index: 1;
+}
+
 html.theme-transitioning::view-transition-old(root),
 html.theme-transitioning::view-transition-new(root) {
   animation: none;
@@ -150,7 +169,58 @@ html.theme-transitioning::view-transition-old(root) {
 }
 
 html.theme-transitioning::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.theme-transitioning::view-transition-group(theme-wave-ring),
+html.theme-transitioning::view-transition-new(theme-wave-ring) {
+  animation: none;
+  z-index: 10;
+}
+
+html.theme-transitioning::view-transition-group(theme-toggle-glow),
+html.theme-transitioning::view-transition-new(theme-toggle-glow) {
+  animation: none;
+  z-index: 11;
+}
+
+html.theme-transitioning::view-transition-old(theme-wave-ring),
+html.theme-transitioning::view-transition-old(theme-toggle-glow) {
+  display: none;
+  animation: none;
+}
+
+/* Synchronized luminous monochrome wave crest riding the circular clip-path edge */
+.theme-wave-ring-el {
+  position: fixed;
+  width: 160px;
+  height: 160px;
+  margin-left: -80px;
+  margin-top: -80px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  view-transition-name: theme-wave-ring;
+  border: 2.5px solid var(--fg);
+  box-shadow:
+    0 0 18px 4px var(--wave-crest-glow),
+    inset 0 0 14px 2px var(--wave-crest-glow);
+}
+
+/* Visible radial ripple & glow halo bursting around the theme toggle button */
+.theme-toggle-glow-el {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -32px;
+  border-radius: 9999px;
+  pointer-events: none;
   z-index: 9999;
+  view-transition-name: theme-toggle-glow;
+  border: 2px solid var(--fg);
+  background: radial-gradient(circle, var(--wave-crest-glow) 0%, transparent 72%);
+  box-shadow: 0 0 24px 6px var(--wave-crest-glow);
 }
 
 /* Fallback radial monochrome wave host (non-blocking, clipped to viewport) */
@@ -171,40 +241,148 @@ html.theme-transitioning::view-transition-new(root) {
   margin-left: calc(var(--wave-size, 200vmax) / -2);
   margin-top: calc(var(--wave-size, 200vmax) / -2);
   border-radius: 9999px;
-  border: 2px solid var(--fg);
+  border: 3px solid var(--fg);
   background: radial-gradient(
     circle,
-    transparent 42%,
-    var(--border-strong) 72%,
+    transparent 40%,
+    var(--wave-crest-glow) 70%,
     transparent 100%
   );
   transform: scale(0);
   opacity: 0;
 }
 
+/* Interactive Cards, Buttons, Nav Links & Toggle Hover Glow */
+.theme-toggle-btn:hover {
+  box-shadow: var(--toggle-glow);
+}
+
+.interactive-card {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .interactive-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: var(--card-hover-shadow);
+    }
+  }
+}
+
+.interactive-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactive-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -10px var(--wave-crest-glow);
+  }
+
+  .interactive-btn:active {
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+.click-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.28;
+  transform: translate(-50%, -50%) scale(0);
+  animation: btn-click-ripple 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated sliding underline for nav links and inline links */
+.nav-underline-link {
+  position: relative;
+}
+
+.nav-underline-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nav-underline-link:hover::after,
+.nav-underline-link:focus-visible::after,
+.nav-underline-link[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: 0% 50%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .theme-wave-fallback {
-    animation: theme-wave-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: theme-wave-ripple 1050ms cubic-bezier(0.42, 0, 0.18, 1) forwards;
   }
 
   .theme-toggle-ring {
-    animation: theme-toggle-wave 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: theme-toggle-wave 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .theme-icon-morph {
+    animation: theme-icon-spin 580ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .route-sweep-bar {
     transform-origin: 0% 50%;
-    animation: route-opening-sweep 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: route-opening-sweep 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes btn-click-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes theme-icon-spin {
+  0% {
+    transform: rotate(-180deg) scale(0.75);
+  }
+  65% {
+    transform: rotate(18deg) scale(1.14);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
   }
 }
 
 @keyframes route-opening-sweep {
   0% {
     transform: scaleX(0);
-    opacity: 0.9;
+    opacity: 0.95;
   }
   65% {
     transform: scaleX(1);
-    opacity: 0.75;
+    opacity: 0.85;
   }
   100% {
     transform: scaleX(1);
@@ -215,10 +393,10 @@ html.theme-transitioning::view-transition-new(root) {
 @keyframes theme-wave-ripple {
   0% {
     transform: scale(0.02);
-    opacity: 0.72;
+    opacity: 0.85;
   }
-  70% {
-    opacity: 0.32;
+  65% {
+    opacity: 0.45;
   }
   100% {
     transform: scale(1);
@@ -228,11 +406,11 @@ html.theme-transitioning::view-transition-new(root) {
 
 @keyframes theme-toggle-wave {
   0% {
-    transform: scale(0.35);
-    opacity: 0.65;
+    transform: scale(0.3);
+    opacity: 0.85;
   }
   100% {
-    transform: scale(1.75);
+    transform: scale(2);
     opacity: 0;
   }
 }
@@ -240,6 +418,10 @@ html.theme-transitioning::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .nav-underline-link::after {
+    transition: none;
   }
 
   ::view-transition-group(*),

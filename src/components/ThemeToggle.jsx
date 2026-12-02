@@ -21,20 +21,26 @@ export default function ThemeToggle({ className = '' }) {
       onClick={handleClick}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       data-testid="theme-toggle"
-      className={`group relative overflow-hidden inline-flex items-center justify-center min-w-[36px] min-h-[36px] px-2.5 py-1.5 border border-line text-muted hover:text-ink hover:border-line-strong transition-colors duration-150 ${className}`}
+      className={`theme-toggle-btn group relative overflow-hidden inline-flex items-center justify-center min-w-[38px] min-h-[38px] px-2.5 py-1.5 border border-line bg-canvas text-muted hover:text-ink hover:border-line-strong active:scale-90 transition-all duration-200 ${className}`}
     >
+      {/* Expanding inner monochrome ripple burst on click */}
       {pulseCount > 0 && !shouldReduceMotion && (
         <span
-          key={pulseCount}
+          key={`ring-${pulseCount}`}
           aria-hidden="true"
-          className="theme-toggle-ring pointer-events-none absolute inset-0 rounded-full border border-ink/50"
+          className="theme-toggle-ring pointer-events-none absolute inset-0 rounded-full border-2 border-ink/70"
         />
       )}
+
+      {/* Animated Sun <-> Moon morph & rotation */}
       <span
+        key={shouldReduceMotion ? 'static' : `icon-${isDark ? 'dark' : 'light'}-${pulseCount}`}
         className={
           shouldReduceMotion
             ? 'inline-flex items-center justify-center'
-            : 'inline-flex items-center justify-center transition-transform duration-300 ease-out group-hover:rotate-12 group-active:scale-90'
+            : `inline-flex items-center justify-center transition-transform duration-300 ease-out group-hover:rotate-45 group-hover:scale-110 ${
+                pulseCount > 0 ? 'theme-icon-morph' : ''
+              }`
         }
       >
         {isDark ? (

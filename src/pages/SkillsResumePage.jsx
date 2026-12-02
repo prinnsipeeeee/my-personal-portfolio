@@ -40,7 +40,7 @@ export default function SkillsResumePage() {
               href={profileData.cvPath}
               download
               data-testid="resume-download-cv"
-              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity shrink-0"
+              className="interactive-btn inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90 shrink-0"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>Download CV (PDF)</span>
@@ -54,10 +54,10 @@ export default function SkillsResumePage() {
           data-testid="skills-pillars"
         >
           {pillars.map((pillar, idx) => (
-            <Reveal key={pillar.id} variant="scale" delay={idx * 0.06}>
+            <Reveal key={pillar.id} variant="scale" delay={idx * 0.1}>
               <div
                 data-testid={`skill-pillar-${pillar.id}`}
-                className="flex flex-col h-full border border-line bg-canvas p-5 space-y-4 min-w-0"
+                className="interactive-card flex flex-col h-full border border-line bg-canvas hover:border-line-strong p-5 space-y-4 min-w-0"
               >
                 <div className="space-y-1.5 pb-3 border-b border-line">
                   <p className="font-mono text-[10px] text-subtle tabular-nums">
@@ -113,14 +113,14 @@ export default function SkillsResumePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/other-experience"
-                className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+                className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
               >
                 <span>Other Work Experiences</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+                className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
               >
                 <span>Contact Me</span>
               </Link>

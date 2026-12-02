@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { siteConfig } from '../config'
-import { EASE } from '../lib/motion'
+import { EASE_OUT_EXPO } from '../lib/motion'
 import Sidebar from './Sidebar'
 import MobileNav from './MobileNav'
 
@@ -27,6 +27,43 @@ export default function Layout({ children, footer = null }) {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [pathname])
 
+  // Delegated tactile ripple burst on .interactive-btn clicks (skipped under reduced motion)
+  useEffect(() => {
+    if (shouldReduceMotion) return undefined
+
+    const onPointerDown = (event) => {
+      const target = event.target?.closest?.('.interactive-btn')
+      if (!target || target.disabled) return
+
+      const rect = target.getBoundingClientRect()
+      const size = Math.max(rect.width, rect.height) * 2.2
+      const x = event.clientX ? event.clientX - rect.left : rect.width / 2
+      const y = event.clientY ? event.clientY - rect.top : rect.height / 2
+
+      const ripple = document.createElement('span')
+      ripple.className = 'click-ripple-wave'
+      ripple.setAttribute('aria-hidden', 'true')
+      ripple.style.width = `${size}px`
+      ripple.style.height = `${size}px`
+      ripple.style.left = `${x}px`
+      ripple.style.top = `${y}px`
+
+      target.appendChild(ripple)
+
+      let removed = false
+      const cleanup = () => {
+        if (removed) return
+        removed = true
+        ripple.remove()
+      }
+      ripple.addEventListener('animationend', cleanup, { once: true })
+      window.setTimeout(cleanup, 650)
+    }
+
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [shouldReduceMotion])
+
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
       {/* Global Fixed Grain Texture Overlay */}
@@ -37,7 +74,7 @@ export default function Layout({ children, footer = null }) {
         <div
           key={`route-bar-${pathname}`}
           aria-hidden="true"
-          className="route-sweep-bar fixed top-0 left-0 lg:left-64 right-0 h-[2px] bg-ink z-50 pointer-events-none opacity-0"
+          className="route-sweep-bar fixed top-0 left-0 lg:left-64 right-0 h-[3px] bg-ink z-50 pointer-events-none opacity-0"
         />
       )}
 
@@ -64,9 +101,9 @@ export default function Layout({ children, footer = null }) {
           ) : (
             <motion.div
               key={pathname}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, ease: EASE }}
+              initial={{ opacity: 0, y: 30, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.56, ease: EASE_OUT_EXPO }}
             >
               {children}
             </motion.div>

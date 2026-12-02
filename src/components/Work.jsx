@@ -149,12 +149,12 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
                 <Reveal
                   key={project.id || project.title}
                   variant="scale"
-                  delay={Math.min(idx * 0.045, 0.18)}
+                  delay={Math.min(idx * 0.08, 0.42)}
                 >
                   <article
                     data-testid="work-card"
                     data-project-type={project.type}
-                    className="group relative flex flex-col h-full border border-line bg-canvas hover:border-line-strong transition-colors duration-200 overflow-hidden"
+                    className="interactive-card group relative flex flex-col h-full border border-line bg-canvas hover:border-line-strong overflow-hidden"
                   >
                     {/* Top Half: Preview Image (auto-hidden when blank) */}
                     {coverImage && (
@@ -169,7 +169,7 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
                           className={`block w-full h-full object-cover object-top ${
                             shouldReduceMotion
                               ? ''
-                              : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                              : 'transition-transform duration-500 ease-out group-hover:scale-[1.06]'
                           }`}
                         />
 
@@ -237,10 +237,13 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
                       <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                         <span
                           aria-hidden="true"
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-muted group-hover:text-ink transition-colors duration-150"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] text-muted group-hover:text-ink transition-colors duration-200"
                         >
                           <span>{slides.length > 1 ? 'Slideshow' : 'Details'}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ArrowUpRight
+                            className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                            aria-hidden="true"
+                          />
                         </span>
 
                         {liveUrl && (
@@ -250,7 +253,7 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
                             rel="noopener noreferrer"
                             data-testid="work-card-live"
                             aria-label={`Visit ${project.title} live website`}
-                            className="relative z-10 inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 bg-invert-bg text-invert-fg font-mono text-[10px] uppercase tracking-wider hover:opacity-85 transition-opacity duration-150"
+                            className="interactive-btn relative z-10 inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 bg-invert-bg text-invert-fg font-mono text-[10px] uppercase tracking-wider hover:opacity-90"
                           >
                             <span>Live</span>
                             <ExternalLink className="w-3 h-3" aria-hidden="true" />

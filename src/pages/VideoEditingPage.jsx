@@ -67,11 +67,11 @@ export default function VideoEditingPage({ data = videoEditingData }) {
               <Reveal
                 key={sample.id || sample.title}
                 variant="scale"
-                delay={Math.min(idx * 0.055, 0.18)}
+                delay={Math.min(idx * 0.1, 0.36)}
               >
                 <article
                   data-testid="video-sample-card"
-                  className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
+                  className="interactive-card flex flex-col h-full border border-line bg-canvas hover:border-line-strong overflow-hidden"
                 >
                   {/* Top: Vertical Reel Player Frame */}
                   <div className="p-3.5 bg-surface/40 border-b border-line flex items-center justify-center">
@@ -153,14 +153,14 @@ export default function VideoEditingPage({ data = videoEditingData }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/social-media"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
           >
             <span>Social Media Work</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
           >
             <span>Inquire About Editing</span>
           </Link>

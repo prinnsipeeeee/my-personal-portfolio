@@ -27,7 +27,7 @@ export default function AboutPage() {
             {paragraphs.length > 0 && (
               <div className="space-y-5 text-sm sm:text-base text-muted leading-relaxed">
                 {paragraphs.map((text, idx) => (
-                  <Reveal key={idx} delay={idx * 0.04} as="p">
+                  <Reveal key={idx} variant="left" delay={idx * 0.08} as="p">
                     {text}
                   </Reveal>
                 ))}
@@ -35,7 +35,7 @@ export default function AboutPage() {
             )}
 
             {facts.length > 0 && (
-              <Reveal delay={0.1}>
+              <Reveal delay={0.18}>
                 <h2 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
                   Quick facts
                 </h2>
@@ -106,8 +106,8 @@ export default function AboutPage() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {values.map((item, idx) => (
-              <Reveal key={item.title} variant="scale" delay={idx * 0.05}>
-                <div className="h-full border border-line bg-canvas p-6 space-y-2.5">
+              <Reveal key={item.title} variant="scale" delay={idx * 0.1}>
+                <div className="interactive-card h-full border border-line bg-canvas hover:border-line-strong p-6 space-y-2.5">
                   <span className="font-mono text-[11px] text-subtle tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -122,17 +122,17 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <Reveal delay={0.14} className="mt-10 flex flex-wrap items-center gap-3">
+          <Reveal delay={0.18} className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               to="/other-experience"
-              className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+              className="interactive-btn inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
             >
               <span>See Other Work Experiences</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               to="/skills-resume"
-              className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 border border-line-strong bg-canvas text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+              className="interactive-btn inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 border border-line-strong bg-canvas text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
             >
               <span>Skills &amp; Digital CV</span>
             </Link>

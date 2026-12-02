@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import {
   VIEWPORT,
+  sectionBorderSweep,
   sectionHeaderContainer,
   sectionRuleDraw,
   sectionEyebrow,
@@ -55,13 +56,26 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative scroll-mt-20 lg:scroll-mt-8 py-12 sm:py-16 border-b border-line ${textureClass} ${className}`}
+      className={`relative overflow-x-clip scroll-mt-20 lg:scroll-mt-8 py-12 sm:py-16 border-b border-line ${textureClass} ${className}`}
     >
+      {/* Full-width top section entrance sweep line */}
+      {!shouldReduceMotion && (
+        <motion.span
+          aria-hidden="true"
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          variants={sectionBorderSweep}
+          style={{ transformOrigin: '0% 50%' }}
+          className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-ink/30"
+        />
+      )}
+
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         {(label || heading) &&
           (shouldReduceMotion ? (
             <header className="mb-8 sm:mb-10">
-              <div aria-hidden="true" className="h-[2px] w-10 bg-ink mb-4" />
+              <div aria-hidden="true" className="h-[2.5px] w-14 bg-ink mb-4" />
               {label && (
                 <p className="font-mono text-xs tracking-wider text-muted mb-2.5">
                   // {label}
@@ -93,7 +107,7 @@ export default function Section({
                 aria-hidden="true"
                 variants={sectionRuleDraw}
                 style={{ transformOrigin: '0% 50%' }}
-                className="h-[2px] w-10 bg-ink mb-4"
+                className="h-[2.5px] w-14 bg-ink mb-4"
               />
               {label && (
                 <motion.p
@@ -104,7 +118,7 @@ export default function Section({
                 </motion.p>
               )}
               {heading && (
-                <div className="overflow-hidden pb-1.5 -mb-1.5 pr-1">
+                <div className="overflow-hidden pb-2 -mb-2 pr-1.5">
                   <MotionHeading
                     variants={sectionHeadline}
                     className={`font-display font-semibold tracking-tight text-ink ${headingSizeClass}`}

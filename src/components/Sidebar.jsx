@@ -73,10 +73,10 @@ export default function Sidebar() {
                   <NavLink
                     to={link.to}
                     end={link.to === '/'}
-                    className={`relative flex items-center gap-2.5 px-3 py-2 text-[13px] transition-colors duration-150 ${
+                    className={`group relative flex items-center gap-2.5 px-3 py-2 text-[13px] transition-all duration-200 ${
                       isActive
                         ? 'text-ink font-medium'
-                        : 'text-muted hover:text-ink hover:bg-surface/60'
+                        : 'text-muted hover:text-ink hover:bg-surface/60 hover:translate-x-1'
                     }`}
                   >
                     {isActive && (
@@ -90,8 +90,11 @@ export default function Sidebar() {
                     <span className="font-mono text-[10px] text-subtle w-4 shrink-0 tabular-nums">
                       {link.num}
                     </span>
-                    <NavIcon name={link.icon} className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{link.label}</span>
+                    <NavIcon
+                      name={link.icon}
+                      className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    />
+                    <span className="nav-underline-link truncate pb-0.5">{link.label}</span>
                   </NavLink>
                 </li>
               )
@@ -127,7 +130,7 @@ export default function Sidebar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line text-muted hover:text-ink hover:border-line-strong transition-colors duration-150"
+                className="interactive-btn inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line text-muted hover:text-ink hover:border-line-strong"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={social.svg} />

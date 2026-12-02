@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { EASE, DURATION, VIEWPORT } from '../lib/motion'
+import { EASE_OUT_EXPO, DURATION, VIEWPORT } from '../lib/motion'
 
 export default function Reveal({
   children,
   delay = 0,
-  y = 20,
-  variant = 'up', // 'up' | 'scale' | 'left' | 'right'
+  y = 44,
+  variant = 'up', // 'up' | 'scale' | 'left' | 'right' | 'image'
   className = '',
   as = 'div',
 }) {
@@ -19,16 +19,24 @@ export default function Reveal({
 
   let initial = { opacity: 0, y }
   let target = { opacity: 1, y: 0 }
+  let duration = DURATION.base
 
   if (variant === 'scale') {
-    initial = { opacity: 0, y: Math.min(y, 18), scale: 0.975 }
+    initial = { opacity: 0, y: Math.max(y, 48), scale: 0.91 }
     target = { opacity: 1, y: 0, scale: 1 }
+    duration = 0.68
   } else if (variant === 'left') {
-    initial = { opacity: 0, x: -18 }
-    target = { opacity: 1, x: 0 }
+    initial = { opacity: 0, x: -46, scale: 0.96 }
+    target = { opacity: 1, x: 0, scale: 1 }
+    duration = 0.68
   } else if (variant === 'right') {
-    initial = { opacity: 0, x: 18 }
-    target = { opacity: 1, x: 0 }
+    initial = { opacity: 0, x: 46, scale: 0.96 }
+    target = { opacity: 1, x: 0, scale: 1 }
+    duration = 0.68
+  } else if (variant === 'image') {
+    initial = { opacity: 0, y: 36, scale: 1.07 }
+    target = { opacity: 1, y: 0, scale: 1 }
+    duration = 0.78
   }
 
   return (
@@ -36,7 +44,7 @@ export default function Reveal({
       initial={initial}
       whileInView={target}
       viewport={VIEWPORT}
-      transition={{ duration: DURATION.base, delay, ease: EASE }}
+      transition={{ duration, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}

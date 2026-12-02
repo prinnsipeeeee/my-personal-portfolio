@@ -29,10 +29,10 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
           const photoSrc = typeof item.image === 'string' ? item.image.trim() : ''
 
           return (
-            <Reveal key={item.id} variant="scale" delay={idx * 0.06}>
+            <Reveal key={item.id} variant="scale" delay={idx * 0.1}>
               <article
                 data-testid={`other-role-${item.id}`}
-                className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
+                className="interactive-card group flex flex-col h-full border border-line bg-canvas hover:border-line-strong overflow-hidden"
               >
                 {/* Top Photo Frame (shows real photo when added, or clean upload slot) */}
                 <div className="border-b border-line bg-surface/40 shrink-0">
@@ -45,7 +45,7 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
                         height={400}
                         loading="lazy"
                         decoding="async"
-                        className="block w-full h-full object-cover"
+                        className="block w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
                     </div>
                   ) : (
@@ -138,14 +138,14 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/skills-resume"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
           >
             <span>Skills &amp; Digital CV</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
           >
             <span>Contact Me</span>
           </Link>

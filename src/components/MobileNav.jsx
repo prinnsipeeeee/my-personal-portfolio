@@ -68,7 +68,7 @@ export default function MobileNav() {
             aria-expanded={open}
             aria-controls="mobile-drawer"
             data-testid="mobile-menu-button"
-            className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line bg-canvas text-ink hover:border-line-strong transition-colors duration-150"
+            className="interactive-btn inline-flex items-center justify-center min-w-[38px] min-h-[38px] border border-line bg-canvas text-ink hover:border-line-strong"
           >
             <Menu className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -157,17 +157,17 @@ export default function MobileNav() {
                             to={link.to}
                             end={link.to === '/'}
                             onClick={closeDrawer}
-                            className={`flex items-center gap-3 px-3 py-2.5 text-sm border-l-2 transition-colors ${
+                            className={`flex items-center gap-3 px-3 py-2.5 text-sm border-l-2 transition-all duration-200 ${
                               isActive
                                 ? 'border-ink bg-surface text-ink font-medium'
-                                : 'border-transparent text-muted hover:text-ink'
+                                : 'border-transparent text-muted hover:text-ink hover:translate-x-1'
                             }`}
                           >
                             <span className="font-mono text-[11px] text-subtle w-5 tabular-nums">
                               {link.num}
                             </span>
                             <NavIcon name={link.icon} className="w-4 h-4 shrink-0" />
-                            <span>{link.label}</span>
+                            <span className="nav-underline-link pb-0.5">{link.label}</span>
                           </NavLink>
                         </li>
                       )

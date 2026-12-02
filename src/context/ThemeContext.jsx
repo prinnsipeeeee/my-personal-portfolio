@@ -3,8 +3,9 @@ import { flushSync } from 'react-dom'
 
 const ThemeContext = createContext(null)
 
-const WAVE_DURATION_MS = 680
-const WAVE_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const WAVE_DURATION_MS = 1050
+const WAVE_EASING = 'cubic-bezier(0.42, 0, 0.18, 1)'
+const WAVE_RING_BASE_SIZE = 160
 
 function readStoredTheme() {
   try {
@@ -41,12 +42,7 @@ function resolveWaveOrigin(originOrEvent) {
   if (originOrEvent && typeof originOrEvent === 'object') {
     const { clientX, clientY, currentTarget, x, y } = originOrEvent
 
-    // Mouse / pointer click coordinates
-    if (typeof clientX === 'number' && typeof clientY === 'number' && (clientX !== 0 || clientY !== 0)) {
-      return { x: clientX, y: clientY }
-    }
-
-    // Keyboard activation (Enter / Space) on toggle button -> use button center
+    // Always prefer the toggle button's exact center if available so the wave blooms cleanly from the icon
     if (currentTarget && typeof currentTarget.getBoundingClientRect === 'function') {
       const rect = currentTarget.getBoundingClientRect()
       if (rect.width > 0 || rect.height > 0) {
@@ -55,6 +51,11 @@ function resolveWaveOrigin(originOrEvent) {
           y: rect.top + rect.height / 2,
         }
       }
+    }
+
+    // Fallback to raw pointer click coordinates
+    if (typeof clientX === 'number' && typeof clientY === 'number' && (clientX !== 0 || clientY !== 0)) {
+      return { x: clientX, y: clientY }
     }
 
     // Explicit { x, y } coordinates
@@ -90,12 +91,13 @@ function spawnFallbackWave(x, y, maxRadius) {
   }
 
   ring.addEventListener('animationend', cleanup, { once: true })
-  window.setTimeout(cleanup, WAVE_DURATION_MS + 100)
+  window.setTimeout(cleanup, WAVE_DURATION_MS + 120)
 }
 
 export function ThemeProvider({ children }) {
   const [storedTheme, setStoredTheme] = useState(() => readStoredTheme())
   const [systemDark, setSystemDark] = useState(() => getSystemPrefersDark())
+  const [waveOrigin, setWaveOrigin] = useState(null)
   const transitionIdRef = useRef(0)
 
   const theme = storedTheme ?? (systemDark ? 'dark' : 'light')
@@ -171,11 +173,13 @@ export function ThemeProvider({ children }) {
     try {
       transition = document.startViewTransition(() => {
         flushSync(() => {
+          setWaveOrigin({ x, y, id: transitionId })
           commitTheme()
         })
       })
     } catch {
       root.classList.remove('theme-transitioning')
+      setWaveOrigin(null)
       commitTheme()
       return
     }
@@ -183,6 +187,8 @@ export function ThemeProvider({ children }) {
     transition.ready
       .then(() => {
         if (transitionIdRef.current !== transitionId) return
+
+        // 1. Primary expanding circular wave revealing the full new theme across the viewport
         root.animate(
           {
             clipPath: [
@@ -197,6 +203,48 @@ export function ThemeProvider({ children }) {
             fill: 'both',
           }
         )
+
+        // 2. Subtle depth settle on the outgoing theme beneath the incoming wave
+        root.animate(
+          {
+            filter: ['brightness(1)', 'brightness(0.92)'],
+          },
+          {
+            duration: WAVE_DURATION_MS,
+            easing: WAVE_EASING,
+            pseudoElement: '::view-transition-old(root)',
+            fill: 'both',
+          }
+        )
+
+        // 3. Synchronized luminous monochrome wave crest riding the exact expanding circular edge
+        const finalRingScale = (maxRadius * 2) / WAVE_RING_BASE_SIZE
+        root.animate(
+          {
+            transform: ['scale(0.06)', `scale(${finalRingScale})`],
+            opacity: [0.95, 0.72, 0.35, 0],
+          },
+          {
+            duration: WAVE_DURATION_MS,
+            easing: WAVE_EASING,
+            pseudoElement: '::view-transition-new(theme-wave-ring)',
+            fill: 'both',
+          }
+        )
+
+        // 4. Visible radial glow & ripple burst centered directly around the theme toggle button
+        root.animate(
+          {
+            transform: ['scale(0.35)', 'scale(3.2)'],
+            opacity: [0.95, 0.55, 0],
+          },
+          {
+            duration: 740,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(theme-toggle-glow)',
+            fill: 'both',
+          }
+        )
       })
       .catch(() => {
         // Ignore AbortError when toggling rapidly
@@ -207,6 +255,7 @@ export function ThemeProvider({ children }) {
       .finally(() => {
         if (transitionIdRef.current === transitionId) {
           root.classList.remove('theme-transitioning')
+          setWaveOrigin(null)
         }
       })
   }, [])
@@ -222,6 +271,22 @@ export function ThemeProvider({ children }) {
   return (
     <ThemeContext.Provider value={{ theme, isDark, toggleTheme, setTheme }}>
       {children}
+      {waveOrigin && (
+        <>
+          <div
+            aria-hidden="true"
+            data-testid="theme-wave-ring"
+            className="theme-wave-ring-el"
+            style={{ left: `${waveOrigin.x}px`, top: `${waveOrigin.y}px` }}
+          />
+          <div
+            aria-hidden="true"
+            data-testid="theme-toggle-glow"
+            className="theme-toggle-glow-el"
+            style={{ left: `${waveOrigin.x}px`, top: `${waveOrigin.y}px` }}
+          />
+        </>
+      )}
     </ThemeContext.Provider>
   )
 }

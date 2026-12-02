@@ -111,7 +111,7 @@ export default function ProjectModal({ project, onClose, triggerRef }) {
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 bg-invert-bg text-invert-fg font-mono text-[11px] uppercase tracking-wider hover:opacity-85 transition-opacity duration-150"
+                    className="interactive-btn hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 bg-invert-bg text-invert-fg font-mono text-[11px] uppercase tracking-wider hover:opacity-90"
                   >
                     <span>Visit Live</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,7 +123,7 @@ export default function ProjectModal({ project, onClose, triggerRef }) {
                   onClick={onClose}
                   aria-label="Close project details"
                   data-testid="project-modal-close"
-                  className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] border border-line-strong bg-canvas text-muted hover:text-ink hover:bg-surface transition-colors duration-150"
+                  className="interactive-btn inline-flex items-center justify-center min-w-[38px] min-h-[38px] border border-line-strong bg-canvas text-muted hover:text-ink hover:bg-surface"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -322,7 +322,7 @@ export default function ProjectModal({ project, onClose, triggerRef }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-testid="project-modal-live"
-                          className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity duration-150"
+                          className="interactive-btn inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
                         >
                           <span>Live Site</span>
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -335,7 +335,7 @@ export default function ProjectModal({ project, onClose, triggerRef }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-testid="project-modal-repo"
-                          className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2.5 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-invert-bg hover:text-invert-fg transition-colors duration-150"
+                          className="interactive-btn inline-flex items-center gap-2 min-h-[42px] px-4 py-2.5 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-invert-bg hover:text-invert-fg"
                         >
                           <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Source Code</span>

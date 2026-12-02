@@ -167,11 +167,11 @@ export default function SocialMediaPage({ data = socialMediaData }) {
             <Reveal
               key={project.id || project.title}
               variant="scale"
-              delay={Math.min(idx * 0.055, 0.18)}
+              delay={Math.min(idx * 0.1, 0.3)}
             >
               <article
                 data-testid="social-project-card"
-                className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
+                className="interactive-card group flex flex-col h-full border border-line bg-canvas hover:border-line-strong overflow-hidden"
               >
                 {/* Top: Single Landscape (16:9) Page Screenshot */}
                 <div className="border-b border-line bg-surface/40">
@@ -193,7 +193,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
                         height={450}
                         loading="lazy"
                         decoding="async"
-                        className="block w-full h-full object-cover object-top"
+                        className="block w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
                       <span
                         aria-hidden="true"
@@ -281,14 +281,14 @@ export default function SocialMediaPage({ data = socialMediaData }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/other-experience"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface transition-colors"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
           >
             <span>Other Work Experiences</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
+            className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-90"
           >
             <span>Get in Touch</span>
           </Link>
