@@ -59,7 +59,7 @@ export default function AboutPage() {
           </div>
 
           {/* Right: Monochrome Framed Portrait */}
-          <Reveal delay={0.06} className="lg:col-span-5">
+          <Reveal variant="right" delay={0.08} className="lg:col-span-5">
             <figure className="max-w-xs sm:max-w-sm lg:max-w-none mx-auto lg:mx-0">
               <div className="relative border border-line p-2 bg-canvas">
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface">
@@ -106,7 +106,7 @@ export default function AboutPage() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {values.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.04}>
+              <Reveal key={item.title} variant="scale" delay={idx * 0.05}>
                 <div className="h-full border border-line bg-canvas p-6 space-y-2.5">
                   <span className="font-mono text-[11px] text-subtle tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
@@ -122,7 +122,7 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Reveal delay={0.14} className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               to="/other-experience"
               className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-invert-bg text-invert-fg font-mono text-xs uppercase tracking-wide hover:opacity-85 transition-opacity"
@@ -136,7 +136,7 @@ export default function AboutPage() {
             >
               <span>Skills &amp; Digital CV</span>
             </Link>
-          </div>
+          </Reveal>
         </Section>
       )}
     </>

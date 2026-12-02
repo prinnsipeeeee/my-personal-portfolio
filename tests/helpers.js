@@ -178,10 +178,11 @@ export async function mockGitHubAPIs(page, { mode = 'success' } = {}) {
  * @param {{ include?: string, exclude?: string[] }} [options]
  */
 export async function runAxeScan(page, options = {}) {
-  // Wait for motion/react fade-in animations (including delayed reveals) in viewport to reach opacity: 1
+  // Wait for theme wave transition & motion/react opening animations in viewport to reach opacity: 1
   await page
     .waitForFunction(
       (includeSelector) => {
+        if (document.documentElement.classList.contains('theme-transitioning')) return false
         const root = includeSelector ? document.querySelector(includeSelector) : document
         if (!root) return true
         const vh = window.innerHeight
@@ -196,7 +197,7 @@ export async function runAxeScan(page, options = {}) {
         return true
       },
       options.include || null,
-      { timeout: 3000 }
+      { timeout: 3500 }
     )
     .catch(() => {})
 

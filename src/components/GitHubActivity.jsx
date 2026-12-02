@@ -222,95 +222,97 @@ export default function GitHubActivity() {
         <div className="space-y-12">
           {/* 52-Week Monochrome Contribution Heatmap */}
           {weeks.length > 0 && (
-            <figure className="space-y-3">
-              <div
-                tabIndex={0}
-                role="region"
-                aria-label="GitHub 52-week contribution heatmap"
-                className="overflow-x-auto pb-2 border border-line bg-canvas p-4 sm:p-5"
-              >
-                <svg
-                  data-testid="github-heatmap"
-                  role="img"
-                  aria-label={`GitHub contribution heatmap: ${totalCount} contributions over the last 52 weeks`}
-                  viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                  width={svgWidth}
-                  height={svgHeight}
-                  className="block min-w-[700px] w-full h-auto"
-                  onMouseLeave={() => setHoveredCell(null)}
+            <Reveal variant="scale" delay={0.06}>
+              <figure className="space-y-3">
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label="GitHub 52-week contribution heatmap"
+                  className="overflow-x-auto pb-2 border border-line bg-canvas p-4 sm:p-5"
                 >
-                  {/* Month Labels */}
-                  {monthLabels.map((m) => (
-                    <text
-                      key={`${m.label}-${m.weekIndex}`}
-                      x={m.weekIndex * step}
-                      y={11}
-                      fill="var(--subtle)"
-                      fontSize="10"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      {m.label}
-                    </text>
-                  ))}
+                  <svg
+                    data-testid="github-heatmap"
+                    role="img"
+                    aria-label={`GitHub contribution heatmap: ${totalCount} contributions over the last 52 weeks`}
+                    viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+                    width={svgWidth}
+                    height={svgHeight}
+                    className="block min-w-[700px] w-full h-auto"
+                    onMouseLeave={() => setHoveredCell(null)}
+                  >
+                    {/* Month Labels */}
+                    {monthLabels.map((m) => (
+                      <text
+                        key={`${m.label}-${m.weekIndex}`}
+                        x={m.weekIndex * step}
+                        y={11}
+                        fill="var(--subtle)"
+                        fontSize="10"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {m.label}
+                      </text>
+                    ))}
 
-                  {/* 52 Columns x 7 Rows */}
-                  {weeks.map((week, wIdx) =>
-                    week.map((day, dIdx) => {
-                      const level = Math.min(4, Math.max(0, day.level ?? 0))
-                      return (
-                        <rect
-                          key={day.date}
-                          data-testid="heatmap-cell"
-                          data-date={day.date}
-                          data-count={day.count}
-                          data-level={level}
-                          x={wIdx * step}
-                          y={topOffset + dIdx * step}
-                          width={cellSize}
-                          height={cellSize}
-                          rx={2}
-                          fill="var(--fg)"
-                          fillOpacity={LEVEL_OPACITY[level]}
-                          stroke={level === 0 ? 'var(--border)' : 'none'}
-                          strokeWidth={level === 0 ? 0.75 : 0}
-                          onMouseEnter={() => setHoveredCell(day)}
-                          className="cursor-crosshair"
-                        >
-                          <title>{formatTooltipText(day)}</title>
-                        </rect>
-                      )
-                    })
-                  )}
-                </svg>
-              </div>
+                    {/* 52 Columns x 7 Rows */}
+                    {weeks.map((week, wIdx) =>
+                      week.map((day, dIdx) => {
+                        const level = Math.min(4, Math.max(0, day.level ?? 0))
+                        return (
+                          <rect
+                            key={day.date}
+                            data-testid="heatmap-cell"
+                            data-date={day.date}
+                            data-count={day.count}
+                            data-level={level}
+                            x={wIdx * step}
+                            y={topOffset + dIdx * step}
+                            width={cellSize}
+                            height={cellSize}
+                            rx={2}
+                            fill="var(--fg)"
+                            fillOpacity={LEVEL_OPACITY[level]}
+                            stroke={level === 0 ? 'var(--border)' : 'none'}
+                            strokeWidth={level === 0 ? 0.75 : 0}
+                            onMouseEnter={() => setHoveredCell(day)}
+                            className="cursor-crosshair"
+                          >
+                            <title>{formatTooltipText(day)}</title>
+                          </rect>
+                        )
+                      })
+                    )}
+                  </svg>
+                </div>
 
-              {/* Tooltip Readout + Monochrome Scale Legend */}
-              <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
-                <span data-testid="github-tooltip">
-                  {formatTooltipText(hoveredCell)}
-                </span>
+                {/* Tooltip Readout + Monochrome Scale Legend */}
+                <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
+                  <span data-testid="github-tooltip">
+                    {formatTooltipText(hoveredCell)}
+                  </span>
 
-                <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-                  <span className="text-subtle">Less</span>
-                  {LEVEL_OPACITY.map((opacity, lvl) => (
-                    <span
-                      key={lvl}
-                      className="inline-block w-2.5 h-2.5 rounded-[2px]"
-                      style={{
-                        backgroundColor: 'var(--fg)',
-                        opacity,
-                        border: lvl === 0 ? '1px solid var(--border)' : 'none',
-                      }}
-                    />
-                  ))}
-                  <span className="text-subtle">More</span>
-                </span>
-              </figcaption>
-            </figure>
+                  <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+                    <span className="text-subtle">Less</span>
+                    {LEVEL_OPACITY.map((opacity, lvl) => (
+                      <span
+                        key={lvl}
+                        className="inline-block w-2.5 h-2.5 rounded-[2px]"
+                        style={{
+                          backgroundColor: 'var(--fg)',
+                          opacity,
+                          border: lvl === 0 ? '1px solid var(--border)' : 'none',
+                        }}
+                      />
+                    ))}
+                    <span className="text-subtle">More</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
           )}
 
           {/* Recent Public Pushes */}
-          <div>
+          <Reveal delay={0.1}>
             <h3 className="font-mono text-[11px] uppercase tracking-wider text-subtle mb-3">
               Recent pushes
             </h3>
@@ -359,7 +361,7 @@ export default function GitHubActivity() {
                 ))}
               </ul>
             )}
-          </div>
+          </Reveal>
         </div>
       )}
     </Section>

@@ -28,22 +28,24 @@ export default function VideoEditingPage({ data = videoEditingData }) {
     >
       {/* Compact Capabilities Strip */}
       {capabilities.length > 0 && (
-        <ul
-          aria-label="Video editing capabilities"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
-        >
-          {capabilities.map((cap, idx) => (
-            <li
-              key={idx}
-              className="border border-line bg-surface/50 px-3.5 py-2.5 text-xs text-ink flex items-start gap-2"
-            >
-              <span className="font-mono text-[10px] text-subtle tabular-nums shrink-0 mt-0.5">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span className="leading-snug">{cap}</span>
-            </li>
-          ))}
-        </ul>
+        <Reveal delay={0.04}>
+          <ul
+            aria-label="Video editing capabilities"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
+          >
+            {capabilities.map((cap, idx) => (
+              <li
+                key={idx}
+                className="border border-line bg-surface/50 px-3.5 py-2.5 text-xs text-ink flex items-start gap-2"
+              >
+                <span className="font-mono text-[10px] text-subtle tabular-nums shrink-0 mt-0.5">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="leading-snug">{cap}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       )}
 
       {/* Side-by-Side Responsive Church Reels Grid */}
@@ -62,7 +64,11 @@ export default function VideoEditingPage({ data = videoEditingData }) {
               : []
 
             return (
-              <Reveal key={sample.id || sample.title} delay={Math.min(idx * 0.04, 0.12)}>
+              <Reveal
+                key={sample.id || sample.title}
+                variant="scale"
+                delay={Math.min(idx * 0.055, 0.18)}
+              >
                 <article
                   data-testid="video-sample-card"
                   className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
@@ -140,7 +146,7 @@ export default function VideoEditingPage({ data = videoEditingData }) {
       )}
 
       {/* Next Navigation CTA */}
-      <div className="mt-10 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
+      <Reveal delay={0.1} className="mt-10 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted">
           Looking for clean church Reels or vertical short-form video editing?
         </p>
@@ -159,7 +165,7 @@ export default function VideoEditingPage({ data = videoEditingData }) {
             <span>Inquire About Editing</span>
           </Link>
         </div>
-      </div>
+      </Reveal>
     </Section>
   )
 }

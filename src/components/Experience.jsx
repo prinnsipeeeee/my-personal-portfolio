@@ -9,6 +9,7 @@ import {
 } from '../data/experience'
 import { SPRING, EASE, DURATION } from '../lib/motion'
 import Section from './Section'
+import Reveal from './Reveal'
 
 function TimelineEntry({ item, tabId, defaultOpen }) {
   const [expanded, setExpanded] = useState(defaultOpen)
@@ -230,32 +231,36 @@ export default function Experience({ data = experienceData }) {
           )}
 
           {/* Right Column: Hairline Vertical Timeline */}
-          <div
-            id={`exp-panel-${activeTabId}`}
-            role="tabpanel"
-            aria-labelledby={tabs.length > 1 ? `exp-tab-${activeTabId}` : undefined}
+          <Reveal
+            delay={0.08}
             className={tabs.length > 1 ? 'lg:col-span-8 min-w-0' : 'lg:col-span-12 min-w-0'}
           >
-            <AnimatePresence mode="wait">
-              <motion.ol
-                key={activeTabId}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: DURATION.fast, ease: EASE }}
-                className="relative border-l border-line ml-1.5"
-              >
-                {activeTabObj.items.map((item, idx) => (
-                  <TimelineEntry
-                    key={item.id || `${activeTabId}-${idx}`}
-                    item={item}
-                    tabId={activeTabId}
-                    defaultOpen={idx === 0}
-                  />
-                ))}
-              </motion.ol>
-            </AnimatePresence>
-          </div>
+            <div
+              id={`exp-panel-${activeTabId}`}
+              role="tabpanel"
+              aria-labelledby={tabs.length > 1 ? `exp-tab-${activeTabId}` : undefined}
+            >
+              <AnimatePresence mode="wait">
+                <motion.ol
+                  key={activeTabId}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: DURATION.fast, ease: EASE }}
+                  className="relative border-l border-line ml-1.5"
+                >
+                  {activeTabObj.items.map((item, idx) => (
+                    <TimelineEntry
+                      key={item.id || `${activeTabId}-${idx}`}
+                      item={item}
+                      tabId={activeTabId}
+                      defaultOpen={idx === 0}
+                    />
+                  ))}
+                </motion.ol>
+              </AnimatePresence>
+            </div>
+          </Reveal>
         </div>
       )}
     </Section>

@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Download, Mail } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { profileData } from '../data/profile'
 import { projectsData, getProjectImages } from '../data/projects'
-import { EASE, DURATION } from '../lib/motion'
+import { EASE, EASE_OUT_EXPO, DURATION } from '../lib/motion'
 import Section from '../components/Section'
 import Reveal from '../components/Reveal'
 
@@ -12,11 +12,11 @@ export default function HomePage() {
   const isAvailable = profileData.availability?.open
   const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 2)
 
-  const itemProps = (delay = 0) =>
+  const itemProps = (delay = 0, y = 18) =>
     shouldReduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 12 },
+          initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
           transition: { duration: DURATION.base, delay, ease: EASE },
         }
@@ -29,9 +29,29 @@ export default function HomePage() {
         className="relative border-b border-line bg-dot-grid"
       >
         <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
+          {/* Editorial Top Opening Accent Rule */}
+          {shouldReduceMotion ? (
+            <div aria-hidden="true" className="h-[2px] w-12 bg-ink mb-6" />
+          ) : (
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              style={{ transformOrigin: '0% 50%' }}
+              className="h-[2px] w-12 bg-ink mb-6"
+            />
+          )}
+
           {/* Eyebrow & Availability */}
           <motion.div
-            {...itemProps(0)}
+            {...(shouldReduceMotion
+              ? {}
+              : {
+                  initial: { opacity: 0, x: -14 },
+                  animate: { opacity: 1, x: 0 },
+                  transition: { duration: 0.42, delay: 0.04, ease: EASE },
+                })}
             className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8"
           >
             <span className="font-mono text-xs tracking-wider text-muted">
@@ -60,21 +80,33 @@ export default function HomePage() {
           </motion.div>
 
           {/* Primary Name & Broad Professional Identity */}
-          <motion.div {...itemProps(0.05)}>
-            <h1 className="font-display tracking-tighter text-ink leading-[1.08]">
-              <span className="block uppercase text-[clamp(2.6rem,7.8vw,5.75rem)] font-bold">
+          <h1 className="font-display tracking-tighter text-ink leading-[1.08]">
+            <span className="block overflow-hidden pb-1.5 -mb-1.5">
+              <motion.span
+                {...(shouldReduceMotion
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 40 },
+                      animate: { opacity: 1, y: 0 },
+                      transition: { duration: 0.6, delay: 0.08, ease: EASE_OUT_EXPO },
+                    })}
+                className="block uppercase text-[clamp(2.6rem,7.8vw,5.75rem)] font-bold"
+              >
                 {profileData.firstName}{' '}
                 <span className="font-medium text-muted">{profileData.lastName}</span>
-              </span>
-              <span className="block mt-4 font-mono text-xs sm:text-sm tracking-wide uppercase text-ink">
-                {profileData.identityLine}
-              </span>
-            </h1>
-          </motion.div>
+              </motion.span>
+            </span>
+            <motion.span
+              {...itemProps(0.14, 14)}
+              className="block mt-4 font-mono text-xs sm:text-sm tracking-wide uppercase text-ink"
+            >
+              {profileData.identityLine}
+            </motion.span>
+          </h1>
 
           {/* Editorial Overview Statement */}
           <motion.p
-            {...itemProps(0.1)}
+            {...itemProps(0.18, 18)}
             className="mt-6 max-w-2xl font-serif-accent italic text-2xl sm:text-3xl md:text-4xl text-muted leading-snug"
           >
             {profileData.taglinePrefix}{' '}
@@ -84,7 +116,7 @@ export default function HomePage() {
 
           {/* Employer-Focused Primary Actions */}
           <motion.div
-            {...itemProps(0.15)}
+            {...itemProps(0.24, 16)}
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Link
@@ -126,23 +158,38 @@ export default function HomePage() {
             </Link>
           </motion.div>
 
-          {/* Snapshot Highlights Grid */}
-          <motion.dl
-            {...itemProps(0.2)}
-            className="mt-14 pt-8 border-t border-line grid grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {profileData.highlights.map((item) => (
-              <div key={item.label} className="space-y-1 min-w-0">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-                  {item.label}
-                </dt>
-                <dd className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-                  {item.value}
-                </dd>
-                <dd className="text-xs text-muted leading-snug">{item.detail}</dd>
-              </div>
-            ))}
-          </motion.dl>
+          {/* Snapshot Highlights Grid with Animated Divider */}
+          <div className="mt-14">
+            {shouldReduceMotion ? (
+              <div aria-hidden="true" className="h-px w-full bg-line mb-8" />
+            ) : (
+              <motion.div
+                aria-hidden="true"
+                initial={{ scaleX: 0, opacity: 0.3 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.62, delay: 0.26, ease: EASE_OUT_EXPO }}
+                style={{ transformOrigin: '0% 50%' }}
+                className="h-px w-full bg-line mb-8"
+              />
+            )}
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {profileData.highlights.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  {...itemProps(0.28 + idx * 0.05, 14)}
+                  className="space-y-1 min-w-0"
+                >
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-subtle">
+                    {item.label}
+                  </dt>
+                  <dd className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+                    {item.value}
+                  </dd>
+                  <dd className="text-xs text-muted leading-snug">{item.detail}</dd>
+                </motion.div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -156,7 +203,7 @@ export default function HomePage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="home-directory">
           {profileData.directoryCards.map((card, idx) => (
-            <Reveal key={card.to} delay={Math.min(idx * 0.04, 0.16)}>
+            <Reveal key={card.to} variant="scale" delay={Math.min(idx * 0.05, 0.2)}>
               <Link
                 to={card.to}
                 data-testid={`directory-card-${card.to.replace('/', '')}`}
@@ -200,65 +247,68 @@ export default function HomePage() {
           className="border-b-0"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredProjects.map((project) => {
+            {featuredProjects.map((project, idx) => {
               const cover = getProjectImages(project)[0]?.src
               return (
-                <article
-                  key={project.id}
-                  className="group border border-line bg-canvas hover:border-line-strong transition-colors duration-150 overflow-hidden flex flex-col"
-                >
-                  {cover && (
-                    <div className="aspect-[16/10] bg-surface border-b border-line overflow-hidden">
-                      <img
-                        src={cover}
-                        alt={`${project.title} preview`}
-                        width={800}
-                        height={500}
-                        loading="lazy"
-                        decoding="async"
-                        className="block w-full h-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-                    <div className="space-y-2">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-                        {project.role} · {project.year}
-                      </p>
-                      <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-xs">
-                      <Link
-                        to="/web-development"
-                        className="inline-flex items-center gap-1.5 text-ink hover:underline"
-                      >
-                        <span>Inspect in Web Dev</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                      {project.live && (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-muted hover:text-ink"
+                <Reveal key={project.id} variant="scale" delay={idx * 0.08}>
+                  <article className="group h-full border border-line bg-canvas hover:border-line-strong transition-colors duration-150 overflow-hidden flex flex-col">
+                    {cover && (
+                      <div className="aspect-[16/10] bg-surface border-b border-line overflow-hidden">
+                        <img
+                          src={cover}
+                          alt={`${project.title} preview`}
+                          width={800}
+                          height={500}
+                          loading="lazy"
+                          decoding="async"
+                          className={`block w-full h-full object-cover object-top ${
+                            shouldReduceMotion
+                              ? ''
+                              : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                          }`}
+                        />
+                      </div>
+                    )}
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">
+                          {project.role} · {project.year}
+                        </p>
+                        <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                          {project.title}
+                        </h3>
+                        <p className="text-sm text-muted leading-relaxed line-clamp-2">
+                          {project.description}
+                        </p>
+                      </div>
+                      <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-xs">
+                        <Link
+                          to="/web-development"
+                          className="inline-flex items-center gap-1.5 text-ink hover:underline"
                         >
-                          <span>Live</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </a>
-                      )}
+                          <span>Inspect in Web Dev</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-muted hover:text-ink"
+                          >
+                            <span>Live</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               )
             })}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-line bg-canvas p-5 sm:p-6">
+          <Reveal delay={0.12} className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-line bg-canvas p-5 sm:p-6">
             <div className="space-y-1">
               <p className="font-display text-base sm:text-lg font-semibold text-ink">
                 Looking for someone adaptable across web, creative, or team roles?
@@ -282,7 +332,7 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </Reveal>
         </Section>
       )}
     </>

@@ -136,7 +136,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
     >
       {/* Core Activities Strip */}
       {activities.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <Reveal delay={0.04} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           {activities.map((act, idx) => (
             <div key={act.title} className="border border-line bg-surface/40 p-4 space-y-1.5">
               <span className="font-mono text-[10px] text-subtle tabular-nums">
@@ -148,7 +148,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
               <p className="text-xs text-muted leading-relaxed">{act.detail}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       )}
 
       {/* Compact 3-Column Grid with Default Landscape (16:9) Page Screenshot */}
@@ -164,7 +164,11 @@ export default function SocialMediaPage({ data = socialMediaData }) {
             : []
 
           return (
-            <Reveal key={project.id || project.title} delay={Math.min(idx * 0.04, 0.12)}>
+            <Reveal
+              key={project.id || project.title}
+              variant="scale"
+              delay={Math.min(idx * 0.055, 0.18)}
+            >
               <article
                 data-testid="social-project-card"
                 className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
@@ -270,7 +274,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
       </div>
 
       {/* Footer Navigation CTA */}
-      <div className="mt-10 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
+      <Reveal delay={0.1} className="mt-10 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted">
           See the hands-on customer &amp; community roles that built my communication style.
         </p>
@@ -289,7 +293,7 @@ export default function SocialMediaPage({ data = socialMediaData }) {
             <span>Get in Touch</span>
           </Link>
         </div>
-      </div>
+      </Reveal>
 
       <ScreenshotLightbox
         item={lightboxState.item}

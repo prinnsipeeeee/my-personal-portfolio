@@ -59,8 +59,39 @@ test.describe('Theme and grain texture', () => {
     const toggle = page.locator('[data-testid="theme-toggle"]:visible').first()
     const before = await page.evaluate(() => document.documentElement.classList.contains('dark'))
     await toggle.click()
-    const after = await page.evaluate(() => document.documentElement.classList.contains('dark'))
-    expect(after).toBe(!before)
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
+      .toBe(!before)
+  })
+
+  test('wave transition cleans up cleanly and honors prefers-reduced-motion', async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (err) => errors.push(err.message))
+
+    await mockGitHubAPIs(page)
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/')
+
+    const toggle = page.locator('[data-testid="theme-toggle"]:visible').first()
+    await toggle.click()
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+
+    // Wait for wave transition cleanup
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.classList.contains('theme-transitioning')), {
+        timeout: 2500,
+      })
+      .toBe(false)
+
+    // With prefers-reduced-motion: reduce, theme switches immediately without theme-transitioning
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await toggle.click()
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    const hasTransitionClass = await page.evaluate(() =>
+      document.documentElement.classList.contains('theme-transitioning')
+    )
+    expect(hasTransitionClass).toBe(false)
+    expect(errors).toEqual([])
   })
 
   test('passes axe accessibility scan in light and dark modes', async ({ page }) => {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { profileData } from '../data/profile'
+import Reveal from './Reveal'
 
 const START_YEAR = 2026
 
@@ -21,7 +22,7 @@ export default function Footer() {
       role="contentinfo"
       className="border-t border-line bg-canvas text-ink overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-5 space-y-5">
+      <Reveal className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-5 space-y-5">
         {/* Quick Page Directory Links */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-5 border-b border-line font-mono text-xs text-muted">
           {profileData.navLinks.map((link) => (
@@ -58,15 +59,19 @@ export default function Footer() {
             <span>Back to top</span>
           </button>
         </div>
-      </div>
+      </Reveal>
 
       {/* Giant Decorative Outline Name */}
-      <div
-        aria-hidden="true"
-        data-testid="footer-giant-name"
+      <Reveal
+        delay={0.08}
+        y={24}
         className="max-w-6xl mx-auto px-4 sm:px-8 pt-2 -mb-3 sm:-mb-5 md:-mb-7 select-none overflow-hidden footer-giant-fade"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 font-display font-bold uppercase tracking-tighter leading-[0.88] text-[clamp(2.8rem,10.5vw,8.75rem)]">
+        <div
+          aria-hidden="true"
+          data-testid="footer-giant-name"
+          className="flex flex-wrap items-baseline justify-between gap-x-4 font-display font-bold uppercase tracking-tighter leading-[0.88] text-[clamp(2.8rem,10.5vw,8.75rem)]"
+        >
           <span className="inline-flex">
             {firstLetters.map((char, i) => (
               <span key={`f-${i}`} className="footer-outline-letter inline-block">
@@ -82,7 +87,7 @@ export default function Footer() {
             ))}
           </span>
         </div>
-      </div>
+      </Reveal>
     </footer>
   )
 }

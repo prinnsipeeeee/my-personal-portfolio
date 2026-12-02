@@ -22,7 +22,7 @@ export default function SkillsResumePage() {
         description="Organized breakdown of my technical, creative, and professional capabilities—alongside formal training, experience, and downloadable PDF CV."
       >
         {/* Prominent Downloadable CV Bar */}
-        <div className="mb-8 border border-line-strong bg-surface/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <Reveal delay={0.04} className="mb-8 border border-line-strong bg-surface/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">
               Curriculum Vitae · PDF
@@ -46,7 +46,7 @@ export default function SkillsResumePage() {
               <span>Download CV (PDF)</span>
             </a>
           )}
-        </div>
+        </Reveal>
 
         {/* 3 Core Pillars Side-by-Side (Technical, Creative, Professional) */}
         <div
@@ -54,7 +54,7 @@ export default function SkillsResumePage() {
           data-testid="skills-pillars"
         >
           {pillars.map((pillar, idx) => (
-            <Reveal key={pillar.id} delay={idx * 0.04}>
+            <Reveal key={pillar.id} variant="scale" delay={idx * 0.06}>
               <div
                 data-testid={`skill-pillar-${pillar.id}`}
                 className="flex flex-col h-full border border-line bg-canvas p-5 space-y-4 min-w-0"
@@ -101,7 +101,7 @@ export default function SkillsResumePage() {
       {/* Cross-link to Other Work Experiences & Contact */}
       <section className="py-10 bg-canvas">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="border border-line p-5 flex flex-wrap items-center justify-between gap-4">
+          <Reveal className="border border-line p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-0.5">
               <p className="font-display text-base font-semibold text-ink">
                 Also see my hands-on non-IT roles
@@ -125,7 +125,7 @@ export default function SkillsResumePage() {
                 <span>Contact Me</span>
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

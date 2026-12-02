@@ -29,7 +29,7 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
           const photoSrc = typeof item.image === 'string' ? item.image.trim() : ''
 
           return (
-            <Reveal key={item.id} delay={idx * 0.04}>
+            <Reveal key={item.id} variant="scale" delay={idx * 0.06}>
               <article
                 data-testid={`other-role-${item.id}`}
                 className="flex flex-col h-full border border-line bg-canvas overflow-hidden"
@@ -126,7 +126,7 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
       </div>
 
       {/* Next Step CTA */}
-      <div className="mt-10 border border-line bg-canvas p-5 flex flex-wrap items-center justify-between gap-4">
+      <Reveal delay={0.12} className="mt-10 border border-line bg-canvas p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-0.5">
           <p className="font-display text-base font-semibold text-ink">
             Ready to review all capabilities in one place?
@@ -150,7 +150,7 @@ export default function OtherExperiencePage({ data = otherExperienceData }) {
             <span>Contact Me</span>
           </Link>
         </div>
-      </div>
+      </Reveal>
     </Section>
   )
 }

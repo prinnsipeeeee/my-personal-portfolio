@@ -146,7 +146,11 @@ export default function Work({ data = projectsData, headingLevel = 'h1' }) {
               const liveUrl = normalizeExternalUrl(project.live)
 
               return (
-                <Reveal key={project.id || project.title} delay={Math.min(idx * 0.03, 0.12)}>
+                <Reveal
+                  key={project.id || project.title}
+                  variant="scale"
+                  delay={Math.min(idx * 0.045, 0.18)}
+                >
                   <article
                     data-testid="work-card"
                     data-project-type={project.type}
