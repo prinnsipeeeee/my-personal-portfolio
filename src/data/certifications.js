@@ -1,72 +1,37 @@
 /**
- * Certifications & Accredited Training Data
+ * Certifications Showcase Data
  *
- * Paano i-edit o magdagdag ng bagong certificate:
- * 1. Kung may scan/screenshot ka ng certificate, ilagay ang image sa `public/certifications/`
- *    (hal. `public/certifications/java-nc3-sil.jpg`) at ilagay ang path sa `image: '/certifications/java-nc3-sil.jpg'`.
- * 2. Kung blank ang `image: ''`, awtomatikong magpapakita ng malinis na monochrome credential plaque.
- * 3. Kung may online verification link, ilagay sa `credentialUrl: 'https://...'` (auto-hide kapag blank).
+ * Paano magdagdag ng certifications & images:
+ * 1. Ilagay ang mga picture ng certificates mo sa `public/certifications/`
+ *    (hal. `public/certifications/cert-1.jpg`, `public/certifications/cert-2.png`).
+ * 2. Mag-copy-paste lang ng bagong object sa `items` array sa ibaba:
+ *    {
+ *      id: 'cert-3',
+ *      title: 'Pangalan ng Certificate',
+ *      description: 'Maikling description tungkol sa certificate o training na ito.',
+ *      image: '/certifications/cert-3.jpg',
+ *    }
+ * 3. Kapag blank ang `image: ''`, awtomatikong magpapakita ng malinis na image placeholder.
  */
 
 export const certificationsData = {
   intro:
-    'Formal competency training, industry immersion, and accredited technical credentials supporting my software and front-end development foundation.',
-
-  stats: [
-    { label: 'Verified Programs', value: '02', detail: 'Accredited training & immersion' },
-    { label: 'Training Hours', value: '361 hrs', detail: 'Combined lab & industry hours' },
-    { label: 'Core Track', value: 'Java NC III', detail: 'TESDA competency & OOP' },
-  ],
+    'A visual showcase of my certifications and completed trainings. Click any card to zoom in and read the details.',
 
   items: [
     {
       id: 'java-nc3-sil',
-      num: '01',
       title: 'Supervised Industry Learning (SIL) — Programming (Java) NC III',
-      issuer: 'SpringValleyTech Corp.',
-      category: 'Industry Immersion',
-      year: '2026',
-      period: 'May 2026',
-      hours: '120 Training Hours',
-      status: 'Completed',
-      summary:
-        'Completed 120 hours of supervised industry immersion applying Java programming, object-oriented architecture, structured debugging, and real-world team development workflows.',
-      competencies: ['Java Programming', 'Object-Oriented Design', 'Industry Immersion', 'Testing & Debugging'],
+      description:
+        'Completed 120 hours of Supervised Industry Learning at SpringValleyTech Corp. (May 2026), applying Java programming, object-oriented design, testing, and collaborative development workflows.',
       image: '',
-      imageAlt: 'Supervised Industry Learning Programming Java NC III certificate',
-      credentialId: 'SIL-JAVA-NCIII-2026',
-      credentialUrl: '',
     },
     {
       id: 'java-nc3-training',
-      num: '02',
       title: 'Programming (Java) NC III — Competency Training',
-      issuer: 'Center for International Industries Competence Corp. (CIICC)',
-      category: 'TESDA NC III',
-      year: '2026',
-      period: 'Mar – May 2026',
-      hours: '241 Training Hours',
-      status: 'Completed',
-      summary:
-        'Completed 241 hours of accredited national competency training covering core Java development, data structures, control logic, software problem-solving, and clean application builds.',
-      competencies: ['Java NC III', 'Data Structures', 'Algorithms', 'Clean Code', 'Software Logic'],
+      description:
+        'Completed 241 hours of TESDA-aligned national competency training at the Center for International Industries Competence Corp. (CIICC, Mar – May 2026) covering core Java, data structures, and clean application logic.',
       image: '',
-      imageAlt: 'Programming Java NC III Competency Training certificate from CIICC',
-      credentialId: 'CIICC-JAVA-NCIII-2026',
-      credentialUrl: '',
     },
   ],
-}
-
-export function getCertificationCategories(items = []) {
-  const seen = new Set()
-  const categories = []
-  for (const item of items) {
-    const cat = typeof item?.category === 'string' ? item.category.trim() : ''
-    if (cat && !seen.has(cat)) {
-      seen.add(cat)
-      categories.push(cat)
-    }
-  }
-  return categories
 }

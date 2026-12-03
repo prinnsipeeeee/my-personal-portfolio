@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { formatVisitCount } from '../../src/lib/visits.js'
-import { certificationsData, getCertificationCategories } from '../../src/data/certifications.js'
+import { certificationsData } from '../../src/data/certifications.js'
 import { calculateLongestStreak, buildActivityFeed } from '../../src/lib/github.js'
 
 describe('Certifications, Visitor Counter & GitHub helpers', () => {
@@ -13,10 +13,14 @@ describe('Certifications, Visitor Counter & GitHub helpers', () => {
     expect(formatVisitCount(undefined)).toBe('—')
   })
 
-  it('extracts unique certification categories from certificationsData', () => {
-    const categories = getCertificationCategories(certificationsData.items)
-    expect(categories).toEqual(['Industry Immersion', 'TESDA NC III'])
-    expect(certificationsData.items).toHaveLength(2)
+  it('defines clean showcase certifications with title, description, and image slot', () => {
+    expect(certificationsData.items.length).toBeGreaterThanOrEqual(2)
+    for (const cert of certificationsData.items) {
+      expect(cert.id).toBeTruthy()
+      expect(cert.title).toBeTruthy()
+      expect(cert.description).toBeTruthy()
+      expect(typeof cert.image).toBe('string')
+    }
   })
 
   it('computes longest GitHub contribution streak accurately', () => {

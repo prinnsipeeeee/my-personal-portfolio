@@ -2,33 +2,46 @@ import { test, expect } from '@playwright/test'
 import { mockGitHubAPIs, runAxeScan } from '../helpers.js'
 
 test.describe('Certifications page and Visitor Counter toggle', () => {
-  test('renders dedicated Certifications page with cards, category filters, modal, and passes axe', async ({ page }) => {
+  test('renders filter-free certificate image cards (title only) with zoom-in description modal and passes axe', async ({ page }) => {
     await mockGitHubAPIs(page)
     await page.goto('/certifications')
 
     const section = page.locator('#certifications')
     await expect(section.locator('h1')).toBeVisible()
-    await expect(page.getByTestId('certifications-stats')).toContainText('361 hrs')
+
+    // No category filter tabs — all certificates showcased together
+    await expect(section.getByRole('tab')).toHaveCount(0)
 
     const cards = page.getByTestId('cert-card')
     await expect(cards).toHaveCount(2)
-    await expect(section).toContainText('Supervised Industry Learning (SIL)')
-    await expect(section).toContainText('SpringValleyTech Corp.')
-    await expect(section).toContainText('Programming (Java) NC III — Competency Training')
-    await expect(section).toContainText('CIICC')
+    await expect(cards.first()).toContainText('Supervised Industry Learning (SIL)')
+    await expect(cards.first().getByTestId('cert-image-placeholder')).toBeVisible()
 
-    // Filter by category
-    await section.getByRole('tab', { name: /TESDA NC III/i }).click()
-    await expect(cards).toHaveCount(1)
-    await section.getByRole('tab', { name: /All/i }).click()
-    await expect(cards).toHaveCount(2)
+    // Description is hidden from the card face and shown inside the zoom modal on click
+    await expect(cards.first()).not.toContainText('SpringValleyTech Corp.')
 
-    // Open Certificate Detail Modal and close via Escape
+    // Click first card -> opens zoom-in modal with description, zoom toggle, and next/prev navigation
     const firstTrigger = page.getByTestId('cert-card-trigger').first()
     await firstTrigger.click()
     const modal = page.getByTestId('cert-modal')
     await expect(modal).toBeVisible()
-    await expect(modal).toContainText('SpringValleyTech Corp.')
+    await expect(modal.getByTestId('cert-modal-counter')).toHaveText('01 / 02')
+    await expect(modal.getByTestId('cert-modal-description')).toContainText('SpringValleyTech Corp.')
+
+    // Toggle zoom in and out
+    const zoomBtn = modal.getByTestId('cert-modal-zoom')
+    await expect(zoomBtn).toHaveAttribute('aria-pressed', 'false')
+    await zoomBtn.click()
+    await expect(zoomBtn).toHaveAttribute('aria-pressed', 'true')
+    await zoomBtn.click()
+    await expect(zoomBtn).toHaveAttribute('aria-pressed', 'false')
+
+    // Next certificate inside zoom modal
+    await modal.getByTestId('cert-modal-next').click()
+    await expect(modal.getByTestId('cert-modal-counter')).toHaveText('02 / 02')
+    await expect(modal.getByTestId('cert-modal-description')).toContainText('CIICC')
+
+    // Escape closes modal cleanly
     await page.keyboard.press('Escape')
     await expect(modal).toBeHidden()
 
