@@ -137,7 +137,25 @@ export async function mockGitHubAPIs(page, { mode = 'success' } = {}) {
     })
   })
 
+  await page.route('**/api/visits**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ count: 142, source: 'live' }),
+    })
+  })
+
+  await page.route('**/*abacus.jasoncameron.dev/**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ value: 142 }),
+    })
+  })
+
   await page.route('**/*api.github.com/**', async (route) => {
+    const url = route.request().url()
+
     if (mode === 'error') {
       await route.fulfill({
         status: 500,
@@ -158,7 +176,57 @@ export async function mockGitHubAPIs(page, { mode = 'success' } = {}) {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify([]),
+        body: JSON.stringify(url.includes('/events/') || url.includes('/repos') ? [] : {}),
+      })
+      return
+    }
+
+    if (url.includes('/repos')) {
+      const now = Date.now()
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            id: 101,
+            name: 'my-personal-portfolio',
+            full_name: 'prinnsipeeeee/my-personal-portfolio',
+            description: 'Multi-page personal portfolio and digital CV.',
+            language: 'JavaScript',
+            stargazers_count: 1,
+            pushed_at: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
+            html_url: 'https://github.com/prinnsipeeeee/my-personal-portfolio',
+          },
+          {
+            id: 102,
+            name: 'yaramay-website-2026',
+            full_name: 'prinnsipeeeee/yaramay-website-2026',
+            description: 'Corporate agency web build.',
+            language: 'PHP',
+            stargazers_count: 0,
+            pushed_at: new Date(now - 24 * 60 * 60 * 1000).toISOString(),
+            html_url: 'https://github.com/prinnsipeeeee/yaramay-website-2026',
+          },
+          {
+            id: 103,
+            name: 'AgosBank-System-TesdaProject',
+            full_name: 'prinnsipeeeee/AgosBank-System-TesdaProject',
+            description: 'TESDA Java NC III banking simulation.',
+            language: 'Java',
+            stargazers_count: 0,
+            pushed_at: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+            html_url: 'https://github.com/prinnsipeeeee/AgosBank-System-TesdaProject',
+          },
+        ]),
+      })
+      return
+    }
+
+    if (!url.includes('/events/')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ public_repos: 20, followers: 11 }),
       })
       return
     }

@@ -5,6 +5,7 @@ import { useManilaTime } from '../hooks/useManilaTime'
 import { SPRING } from '../lib/motion'
 import NavIcon from './NavIcon'
 import ThemeToggle from './ThemeToggle'
+import VisitorCounter from './VisitorCounter'
 
 export default function Sidebar() {
   const { pathname } = useLocation()
@@ -105,8 +106,10 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      {/* Bottom: Theme Toggle, Live Manila Clock, Socials */}
-      <div className="border-t border-line pt-4 mt-6 space-y-4">
+      {/* Bottom: Visitor Counter Toggle, Theme Toggle, Live Manila Clock, Socials */}
+      <div className="border-t border-line pt-4 mt-5 space-y-3.5">
+        <VisitorCounter idSuffix="desktop" />
+
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="block font-mono text-[10px] uppercase tracking-wider text-subtle">

@@ -64,6 +64,14 @@ export const profileData = {
     },
     {
       num: '05',
+      to: '/certifications',
+      title: 'Certifications',
+      subtitle: 'TESDA Java NC III competency training & supervised industry learning',
+      meta: '361+ accredited training hours',
+      cta: 'View certifications',
+    },
+    {
+      num: '06',
       to: '/skills-resume',
       title: 'Skills & Resume',
       subtitle: 'Technical, creative & professional capabilities plus downloadable CV',
@@ -71,12 +79,13 @@ export const profileData = {
       cta: 'Open digital CV',
     },
     {
-      num: '06',
+      num: '07',
       to: '/about',
       title: 'About Me',
       subtitle: 'Background, work attitude, communication style & willingness to learn',
       meta: 'Antipolo City, Philippines',
       cta: 'Get to know me',
+      spanFull: true,
     },
   ],
 
@@ -129,7 +138,8 @@ export const profileData = {
     { id: 'video-editing', num: '04', label: 'Video Editing', to: '/video-editing', icon: 'video' },
     { id: 'social-media', num: '05', label: 'Social Media', to: '/social-media', icon: 'share' },
     { id: 'other-experience', num: '06', label: 'Other Work', to: '/other-experience', icon: 'briefcase' },
-    { id: 'skills-resume', num: '07', label: 'Skills & CV', to: '/skills-resume', icon: 'file' },
-    { id: 'contact', num: '08', label: 'Contact', to: '/contact', icon: 'mail' },
+    { id: 'certifications', num: '07', label: 'Certifications', to: '/certifications', icon: 'award' },
+    { id: 'skills-resume', num: '08', label: 'Skills & CV', to: '/skills-resume', icon: 'file' },
+    { id: 'contact', num: '09', label: 'Contact', to: '/contact', icon: 'mail' },
   ],
 }

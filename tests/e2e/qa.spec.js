@@ -8,6 +8,7 @@ const ALL_ROUTES = [
   '/video-editing',
   '/social-media',
   '/other-experience',
+  '/certifications',
   '/skills-resume',
   '/contact',
 ]

@@ -2,7 +2,7 @@
  * Pure GitHub Activity Helpers & Public API Fetchers (No Token Required)
  */
 
-const CACHE_PREFIX = 'portfolio_github_v1_'
+const CACHE_PREFIX = 'portfolio_github_v2_'
 
 /**
  * Maps daily contribution count to a 0–4 intensity level.
@@ -42,6 +42,24 @@ export function calculateCurrentStreak(contributions = []) {
     idx -= 1
   }
   return streak
+}
+
+/**
+ * Computes the longest consecutive active contribution streak across the dataset.
+ */
+export function calculateLongestStreak(contributions = []) {
+  if (!Array.isArray(contributions) || contributions.length === 0) return 0
+  let longest = 0
+  let current = 0
+  for (const day of contributions) {
+    if ((Number(day?.count) || 0) > 0) {
+      current += 1
+      if (current > longest) longest = current
+    } else {
+      current = 0
+    }
+  }
+  return longest
 }
 
 /**
@@ -133,7 +151,9 @@ export function extractRecentPushes(events = [], limit = 6) {
     .map((ev) => {
       const commits = ev.payload?.commits || []
       const latest = commits[commits.length - 1]
-      const rawMsg = latest?.message || `Pushed to ${ev.payload?.ref?.replace('refs/heads/', '') || 'main'}`
+      const branch = ev.payload?.ref?.replace('refs/heads/', '') || 'main'
+      const hasCommitMsg = Boolean(latest?.message)
+      const rawMsg = latest?.message || `Pushed update to ${branch}`
       const singleLine = String(rawMsg).split(/\r?\n/)[0].trim()
       const fullRepo = ev.repo.name
       const shortRepo = fullRepo.includes('/') ? fullRepo.split('/')[1] : fullRepo
@@ -143,10 +163,38 @@ export function extractRecentPushes(events = [], limit = 6) {
         repo: shortRepo,
         fullRepo,
         message: singleLine,
+        hasCommitMsg,
         createdAt: ev.created_at,
         url: `https://github.com/${fullRepo}`,
       }
     })
+}
+
+/**
+ * Builds the cleanest recent push feed: prefers real commit messages from PushEvents,
+ * and falls back to live pushed repositories when GitHub strips commit payloads.
+ */
+export function buildActivityFeed(eventsPushes = [], recentRepos = [], limit = 6) {
+  const withRealMessages = eventsPushes.filter((p) => p?.hasCommitMsg)
+  if (withRealMessages.length > 0) {
+    return withRealMessages.slice(0, limit)
+  }
+
+  if (Array.isArray(recentRepos) && recentRepos.length > 0) {
+    return recentRepos.slice(0, limit).map((repo) => ({
+      id: `repo-push-${repo.id || repo.name}`,
+      repo: repo.name,
+      fullRepo: repo.fullName || repo.name,
+      message:
+        repo.description ||
+        (repo.language ? `Updated ${repo.language} codebase` : 'Pushed latest updates to main'),
+      createdAt: repo.pushedAt,
+      url: repo.url,
+      language: repo.language || '',
+    }))
+  }
+
+  return eventsPushes.slice(0, limit)
 }
 
 export function readGitHubCache(username, ttlMs) {
@@ -170,6 +218,14 @@ export function writeGitHubCache(username, data) {
     )
   } catch {
     // Ignore storage quota or privacy-mode errors
+  }
+}
+
+export function clearGitHubCache(username) {
+  try {
+    localStorage.removeItem(`${CACHE_PREFIX}${username}`)
+  } catch {
+    // Ignore storage access errors
   }
 }
 
@@ -208,4 +264,43 @@ export async function fetchRecentPushes(username, limit = 6, signal) {
   }
   const json = await res.json()
   return extractRecentPushes(json, limit)
+}
+
+export async function fetchRecentRepos(username, limit = 6, signal) {
+  const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&direction=desc&per_page=${limit}`
+  const res = await fetch(url, {
+    signal,
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+  if (!res.ok) return []
+  const json = await res.json()
+  if (!Array.isArray(json)) return []
+  return json
+    .filter((repo) => repo && typeof repo.name === 'string' && repo.pushed_at && repo.html_url)
+    .slice(0, limit)
+    .map((repo) => ({
+      id: repo.id || repo.name,
+      name: repo.name,
+      fullName: repo.full_name || `${username}/${repo.name}`,
+      description: typeof repo.description === 'string' ? repo.description.trim() : '',
+      language: repo.language || '',
+      stars: Number(repo.stargazers_count) || 0,
+      pushedAt: repo.pushed_at,
+      url: repo.html_url,
+    }))
+}
+
+export async function fetchGitHubProfile(username, signal) {
+  const url = `https://api.github.com/users/${encodeURIComponent(username)}`
+  const res = await fetch(url, {
+    signal,
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+  if (!res.ok) return null
+  const json = await res.json()
+  if (!json || Array.isArray(json) || typeof json.public_repos !== 'number') return null
+  return {
+    publicRepos: json.public_repos,
+    followers: Number(json.followers) || 0,
+  }
 }

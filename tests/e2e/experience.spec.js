@@ -33,13 +33,17 @@ test.describe('Experience and Education section', () => {
     await expect(exp).toContainText('Present')
     await expect(exp).toContainText('University of Rizal System')
 
-    // Switch to Certifications tab
-    const certTab = exp.getByRole('tab', { name: /Certifications/i })
-    await certTab.click()
-    await expect(certTab).toHaveAttribute('aria-selected', 'true')
-    await expect(exp).toContainText('Programming (Java) NC III')
+    // Certifications are separated into their own dedicated page
+    await expect(exp.getByRole('tab', { name: /Certifications/i })).toHaveCount(0)
 
     await runAxeScan(page, { include: '#experience' })
+
+    // Verify dedicated Certifications cross-link on Skills & Resume navigates cleanly
+    const certLink = page.getByTestId('resume-certifications-link')
+    await certLink.scrollIntoViewIfNeeded()
+    await certLink.click()
+    await expect(page).toHaveURL(/\/certifications$/)
+    await expect(page.locator('#certifications')).toBeVisible()
   })
 
   test('renders clean empty state without crashing when all tabs have 0 entries', async ({ page }) => {

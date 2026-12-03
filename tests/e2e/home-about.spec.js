@@ -15,8 +15,8 @@ test.describe('Home and About pages', () => {
     await expect(home.locator('h1')).toContainText(/Front-End Web Developer/i)
     await expect(home.locator('h1')).toContainText(/Creative Professional/i)
 
-    // Directory provides quick multi-page navigation cards
-    await expect(page.getByTestId('home-directory').locator('a')).toHaveCount(6)
+    // Directory provides quick multi-page navigation cards (including Certifications)
+    await expect(page.getByTestId('home-directory').locator('a')).toHaveCount(7)
 
     // Download CV link points to reachable PDF
     const cvLink = page.getByTestId('home-cta-cv')

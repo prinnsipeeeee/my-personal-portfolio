@@ -8,6 +8,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap'
 import { EASE, DURATION } from '../lib/motion'
 import NavIcon from './NavIcon'
 import ThemeToggle from './ThemeToggle'
+import VisitorCounter from './VisitorCounter'
 
 export default function MobileNav() {
   const { pathname } = useLocation()
@@ -178,33 +179,37 @@ export default function MobileNav() {
                 </nav>
               </div>
 
-              <div className="border-t border-line pt-4 mt-6 flex items-center justify-between gap-3">
-                <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-subtle">
-                    Manila
-                  </span>
-                  <span aria-live="off" className="font-mono text-xs text-ink tabular-nums">
-                    {manilaTime}
-                  </span>
-                </div>
-                {visibleSocials.length > 0 && (
-                  <div className="flex items-center gap-2">
-                    {visibleSocials.map((social) => (
-                      <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={social.name}
-                        className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line text-muted hover:text-ink"
-                      >
-                        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d={social.svg} />
-                        </svg>
-                      </a>
-                    ))}
+              <div className="border-t border-line pt-4 mt-6 space-y-4">
+                <VisitorCounter idSuffix="mobile" />
+
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-subtle">
+                      Manila
+                    </span>
+                    <span aria-live="off" className="font-mono text-xs text-ink tabular-nums">
+                      {manilaTime}
+                    </span>
                   </div>
-                )}
+                  {visibleSocials.length > 0 && (
+                    <div className="flex items-center gap-2">
+                      {visibleSocials.map((social) => (
+                        <a
+                          key={social.name}
+                          href={social.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.name}
+                          className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] border border-line text-muted hover:text-ink"
+                        >
+                          <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d={social.svg} />
+                          </svg>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.div>
           </div>

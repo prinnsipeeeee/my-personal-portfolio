@@ -98,25 +98,32 @@ export default function SkillsResumePage() {
       {/* Formal Web Dev Experience, Education & Certifications */}
       <Experience />
 
-      {/* Cross-link to Other Work Experiences & Contact */}
+      {/* Cross-link to Certifications, Other Work Experiences & Contact */}
       <section className="py-10 bg-canvas">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal className="border border-line p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-0.5">
               <p className="font-display text-base font-semibold text-ink">
-                Also see my hands-on non-IT roles
+                Explore my dedicated Certifications &amp; Other Work pages
               </p>
               <p className="text-xs sm:text-sm text-muted">
-                Kiddie Pool Playground Organizer, Live Seller, and Tricycle Driver.
+                TESDA Java NC III training credentials plus hands-on customer &amp; community roles.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                to="/other-experience"
+                to="/certifications"
+                data-testid="resume-certifications-link"
                 className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line-strong text-ink font-mono text-xs uppercase tracking-wide hover:bg-surface"
               >
-                <span>Other Work Experiences</span>
+                <span>Certifications</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/other-experience"
+                className="interactive-btn inline-flex items-center gap-2 min-h-[38px] px-4 py-2 border border-line text-muted hover:text-ink hover:border-line-strong font-mono text-xs uppercase tracking-wide"
+              >
+                <span>Other Work</span>
               </Link>
               <Link
                 to="/contact"

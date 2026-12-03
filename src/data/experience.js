@@ -97,20 +97,6 @@ export const experienceData = {
     },
   ],
 
-  certifications: [
-    {
-      id: 'java-nc3-sil',
-      name: 'Supervised Industry Learning (SIL) — Programming (Java) NC III',
-      issuer: 'SpringValleyTech Corp.',
-      year: '2026',
-      note: '120 Training Hours (May 2026)',
-    },
-    {
-      id: 'java-nc3-training',
-      name: 'Programming (Java) NC III — Competency Training',
-      issuer: 'Center for International Industries Competence Corp. (CIICC)',
-      year: '2026',
-      note: '241 Training Hours (Mar – May 2026)',
-    },
-  ],
+  // Certifications now have their own dedicated page and data file at src/data/certifications.js
+  certifications: [],
 }

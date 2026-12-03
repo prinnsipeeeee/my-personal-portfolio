@@ -213,7 +213,12 @@ export default function HomePage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="home-directory">
           {profileData.directoryCards.map((card, idx) => (
-            <Reveal key={card.to} variant="scale" delay={idx * 0.16}>
+            <Reveal
+              key={card.to}
+              variant="scale"
+              delay={idx * 0.14}
+              className={card.spanFull ? 'sm:col-span-2 lg:col-span-3' : ''}
+            >
               <Link
                 to={card.to}
                 data-testid={`directory-card-${card.to.replace('/', '')}`}

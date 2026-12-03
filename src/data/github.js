@@ -12,8 +12,14 @@ import { siteConfig } from '../config'
 export const githubConfig = {
   username: siteConfig.githubUsername, // EDIT ME sa src/config.js
   profileUrl: `https://github.com/${siteConfig.githubUsername}`,
-  cacheTtlMs: 60 * 60 * 1000, // 1 hour client-side cache
+  cacheTtlMs: 15 * 60 * 1000, // 15-minute client-side cache for fresher live activity
   maxPushes: 6,
+  maxRepos: 6,
+}
+
+export const sampleProfile = {
+  publicRepos: 20,
+  followers: 11,
 }
 
 export function buildSampleContributions(days = 364) {
@@ -49,40 +55,75 @@ export const samplePushes = [
     id: 'sample-1',
     repo: 'my-personal-portfolio',
     fullRepo: `${siteConfig.githubUsername}/my-personal-portfolio`,
-    message: 'feat: refine monochrome sidebar layout and typography', // EDIT ME
-    createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+    message: 'feat: add dedicated certifications page, wave theme transition & live visitor counter',
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
     url: `https://github.com/${siteConfig.githubUsername}/my-personal-portfolio`,
+    language: 'JavaScript',
   },
   {
     id: 'sample-2',
-    repo: 'react-landing-template',
-    fullRepo: `${siteConfig.githubUsername}/react-landing-template`,
-    message: 'perf: optimize hero image loading and font subsets', // EDIT ME
-    createdAt: new Date(Date.now() - 28 * 60 * 60 * 1000).toISOString(),
-    url: `https://github.com/${siteConfig.githubUsername}`,
+    repo: 'yaramay-website-2026',
+    fullRepo: `${siteConfig.githubUsername}/yaramay-website-2026`,
+    message: 'feat: refine agency service sections and mobile responsiveness',
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/yaramay-website-2026`,
+    language: 'PHP',
   },
   {
     id: 'sample-3',
-    repo: 'saas-product-page',
-    fullRepo: `${siteConfig.githubUsername}/saas-product-page`,
-    message: 'a11y: add focus trap and keyboard tab navigation', // EDIT ME
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    url: `https://github.com/${siteConfig.githubUsername}`,
+    repo: 'AgosBank-System-TesdaProject',
+    fullRepo: `${siteConfig.githubUsername}/AgosBank-System-TesdaProject`,
+    message: 'feat: polish Java NC III banking simulation dashboard and account flows',
+    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/AgosBank-System-TesdaProject`,
+    language: 'Java',
   },
   {
     id: 'sample-4',
-    repo: 'client-booking-ui',
-    fullRepo: `${siteConfig.githubUsername}/client-booking-ui`,
-    message: 'style: align responsive spacing across 375px and 768px', // EDIT ME
-    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
-    url: `https://github.com/${siteConfig.githubUsername}`,
+    repo: 'ArkilaCameraRental-Website',
+    fullRepo: `${siteConfig.githubUsername}/ArkilaCameraRental-Website`,
+    message: 'style: update equipment catalog cards and booking inquiry layout',
+    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/ArkilaCameraRental-Website`,
+    language: 'HTML',
   },
   {
     id: 'sample-5',
-    repo: 'ui-motion-snippets',
-    fullRepo: `${siteConfig.githubUsername}/ui-motion-snippets`,
-    message: 'fix: respect prefers-reduced-motion on section reveals', // EDIT ME
-    createdAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
-    url: `https://github.com/${siteConfig.githubUsername}`,
+    repo: 'The-Ramayan-Sibs',
+    fullRepo: `${siteConfig.githubUsername}/The-Ramayan-Sibs`,
+    message: 'perf: optimize gallery media loading and editorial typography',
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/The-Ramayan-Sibs`,
+    language: 'JavaScript',
+  },
+]
+
+export const sampleRepos = [
+  {
+    id: 'repo-1',
+    name: 'my-personal-portfolio',
+    description: 'Multi-page personal portfolio & digital CV with monochrome editorial UI and animations.',
+    language: 'JavaScript',
+    stars: 0,
+    pushedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/my-personal-portfolio`,
+  },
+  {
+    id: 'repo-2',
+    name: 'yaramay-website-2026',
+    description: 'Corporate IT agency website serving global and Middle East clients.',
+    language: 'PHP',
+    stars: 0,
+    pushedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/yaramay-website-2026`,
+  },
+  {
+    id: 'repo-3',
+    name: 'AgosBank-System-TesdaProject',
+    description: 'TESDA Java NC III banking simulation system with structured OOP workflows.',
+    language: 'Java',
+    stars: 0,
+    pushedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    url: `https://github.com/${siteConfig.githubUsername}/AgosBank-System-TesdaProject`,
   },
 ]

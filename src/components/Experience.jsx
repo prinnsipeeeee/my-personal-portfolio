@@ -176,10 +176,10 @@ export default function Experience({ data = experienceData }) {
   return (
     <Section
       id="experience"
-      label="background & credentials"
-      heading="Experience, education &"
-      headingAccent="training."
-      description="Web development experience, academic background, and accredited programming competency training."
+      label="experience & education"
+      heading="Experience &"
+      headingAccent="education."
+      description="Web development experience and formal academic background. Accredited training certificates now live on the dedicated Certifications page."
       texture="dots"
     >
       {tabs.length === 0 ? (

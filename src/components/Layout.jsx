@@ -13,6 +13,7 @@ const ROUTE_TITLES = {
   '/video-editing': 'Video Editing — Prince Peñaflor',
   '/social-media': 'Social Media Management — Prince Peñaflor',
   '/other-experience': 'Other Work Experiences — Prince Peñaflor',
+  '/certifications': 'Certifications — Prince Peñaflor',
   '/skills-resume': 'Skills & Resume — Prince Peñaflor',
   '/contact': 'Contact — Prince Peñaflor',
 }
