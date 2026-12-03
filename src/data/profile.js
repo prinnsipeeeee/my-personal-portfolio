@@ -1,11 +1,3 @@
-/**
- * Profile, Identity & Multi-Page Navigation Data
- *
- * Paano i-edit:
- * - Ang `socials`, `email`, at `availability` ay kinukuha mula sa `contact.js` para iisa lang ang source of truth.
- * - Ang `navLinks` ang nagpapatakbo ng Sidebar at Mobile Drawer routing sa lahat ng pages.
- */
-
 import { contactData } from './contact'
 
 export const profileData = {
@@ -92,7 +84,7 @@ export const profileData = {
     heading: 'Dependable craft,',
     headingAccent: 'ready to adapt.',
     paragraphs: [
-      'I am Prince Peñaflor—a Front-End Web Developer and creative professional based in Antipolo City, Philippines, with 3+ years of programming experience building clean, responsive, and user-friendly websites alongside practical experience in back-end integration and releasing mobile apps to the Google Play Store and Apple App Store.',
+      'I am Prince Albert Cinco Peñaflor, a Front-End Web Developer and creative professional based in Antipolo City, Philippines, with 3+ years of programming experience building clean, responsive, and user-friendly websites alongside practical experience in back-end integration and releasing mobile apps to the Google Play Store and Apple App Store.',
       'Beyond coding, I bring hands-on creative capabilities in video editing and social media content management, as well as grounded real-world experience working directly with customers and communities—from organizing kiddie pool playground events and hosting live selling sessions to daily passenger service as a tricycle driver.',
       'Every role I have taken taught me the same core habits: communicate clearly, stay calm under pressure, treat people with respect, and take full ownership of the outcome. Whether I am joining an engineering team, supporting creative campaigns, or stepping into a new operational environment, I learn quickly and show up ready to contribute.',
     ],
