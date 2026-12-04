@@ -24,14 +24,21 @@ export const certificationsData = {
       title: 'Supervised Industry Learning (SIL) — Programming (Java) NC III',
       description:
         'Completed 120 hours of Supervised Industry Learning at SpringValleyTech Corp. (May 2026), applying Java programming, object-oriented design, testing, and collaborative development workflows.',
-      image: '',
+      image: '/certs/SIL.jpg',
     },
     {
       id: 'java-nc3-training',
       title: 'Programming (Java) NC III — Competency Training',
       description:
         'Completed 241 hours of TESDA-aligned national competency training at the Center for International Industries Competence Corp. (CIICC, Mar – May 2026) covering core Java, data structures, and clean application logic.',
-      image: '',
+      image: '/certs/TESDA.jpg',
     },
+    {
+      id: 'computer-hardware-troubleshooting',
+      title: 'Certificate of Appreciation — Computer Hardware Troubleshooting Seminar',
+      description:
+        'Recognized for actively participating in the seminar titled "Crash Course to Computer Hardware Troubleshooting" organized by the Association of Concerned Computer Engineering Students (ACCSS) at the University of Rizal System – Antipolo Campus on November 17, 2023.',
+      image: '/certs/CRASH.png',
+    }
   ],
 }

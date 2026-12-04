@@ -135,7 +135,7 @@ function CertificateZoomModal({ items, activeIndex, onChangeIndex, onClose, trig
             </div>
 
             {/* Widescreen Zoomable Certificate Stage */}
-            <div className="relative bg-surface border-b border-line">
+            <div data-testid="cert-modal-stage" className="relative bg-surface border-b border-line">
               <div
                 className={`relative w-full aspect-[16/10] max-h-[64vh] flex items-center justify-center ${
                   zoomed ? 'overflow-auto' : 'overflow-hidden'
@@ -182,7 +182,7 @@ function CertificateZoomModal({ items, activeIndex, onChangeIndex, onClose, trig
                 </AnimatePresence>
               </div>
 
-              {/* Prev / Next Arrows */}
+              {/* Prev / Next Arrows — centered vertically on left & right edges of stage */}
               {hasMultiple && (
                 <>
                   <button
@@ -190,7 +190,7 @@ function CertificateZoomModal({ items, activeIndex, onChangeIndex, onClose, trig
                     onClick={handlePrev}
                     aria-label="Previous certificate"
                     data-testid="cert-modal-prev"
-                    className="interactive-btn absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 border border-line-strong bg-canvas text-ink hover:bg-invert-bg hover:text-invert-fg"
+                    className="z-10 absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 border border-line-strong bg-canvas/95 text-ink hover:bg-invert-bg hover:text-invert-fg active:scale-95 transition-all duration-150"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -200,7 +200,7 @@ function CertificateZoomModal({ items, activeIndex, onChangeIndex, onClose, trig
                     onClick={handleNext}
                     aria-label="Next certificate"
                     data-testid="cert-modal-next"
-                    className="interactive-btn absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 border border-line-strong bg-canvas text-ink hover:bg-invert-bg hover:text-invert-fg"
+                    className="z-10 absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 border border-line-strong bg-canvas/95 text-ink hover:bg-invert-bg hover:text-invert-fg active:scale-95 transition-all duration-150"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>

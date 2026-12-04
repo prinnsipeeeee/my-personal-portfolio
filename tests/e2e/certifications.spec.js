@@ -13,20 +13,44 @@ test.describe('Certifications page and Visitor Counter toggle', () => {
     await expect(section.getByRole('tab')).toHaveCount(0)
 
     const cards = page.getByTestId('cert-card')
-    await expect(cards).toHaveCount(2)
+    const cardCount = await cards.count()
+    expect(cardCount).toBeGreaterThanOrEqual(2)
     await expect(cards.first()).toContainText('Supervised Industry Learning (SIL)')
-    await expect(cards.first().getByTestId('cert-image-placeholder')).toBeVisible()
 
     // Description is hidden from the card face and shown inside the zoom modal on click
     await expect(cards.first()).not.toContainText('SpringValleyTech Corp.')
 
+    // Verify all visible certificate images load cleanly
+    const imgs = section.locator('article img')
+    const imgCount = await imgs.count()
+    for (let i = 0; i < imgCount; i++) {
+      const img = imgs.nth(i)
+      await img.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0), { timeout: 5000 })
+        .toBe(true)
+    }
+
     // Click first card -> opens zoom-in modal with description, zoom toggle, and next/prev navigation
+    const pad = (n) => String(n).padStart(2, '0')
     const firstTrigger = page.getByTestId('cert-card-trigger').first()
     await firstTrigger.click()
     const modal = page.getByTestId('cert-modal')
     await expect(modal).toBeVisible()
-    await expect(modal.getByTestId('cert-modal-counter')).toHaveText('01 / 02')
+    await expect(modal.getByTestId('cert-modal-counter')).toHaveText(`01 / ${pad(cardCount)}`)
     await expect(modal.getByTestId('cert-modal-description')).toContainText('SpringValleyTech Corp.')
+
+    // Verify Prev / Next arrows are positioned centered vertically on the left & right sides of the stage
+    const stageBox = await modal.getByTestId('cert-modal-stage').boundingBox()
+    const prevBox = await modal.getByTestId('cert-modal-prev').boundingBox()
+    const nextBox = await modal.getByTestId('cert-modal-next').boundingBox()
+    expect(stageBox && prevBox && nextBox).toBeTruthy()
+    const stageMidY = stageBox.y + stageBox.height / 2
+    const stageMidX = stageBox.x + stageBox.width / 2
+    expect(Math.abs(prevBox.y + prevBox.height / 2 - stageMidY)).toBeLessThan(8)
+    expect(Math.abs(nextBox.y + nextBox.height / 2 - stageMidY)).toBeLessThan(8)
+    expect(prevBox.x).toBeLessThan(stageMidX)
+    expect(nextBox.x).toBeGreaterThan(stageMidX)
 
     // Toggle zoom in and out
     const zoomBtn = modal.getByTestId('cert-modal-zoom')
@@ -38,7 +62,7 @@ test.describe('Certifications page and Visitor Counter toggle', () => {
 
     // Next certificate inside zoom modal
     await modal.getByTestId('cert-modal-next').click()
-    await expect(modal.getByTestId('cert-modal-counter')).toHaveText('02 / 02')
+    await expect(modal.getByTestId('cert-modal-counter')).toHaveText(`02 / ${pad(cardCount)}`)
     await expect(modal.getByTestId('cert-modal-description')).toContainText('CIICC')
 
     // Escape closes modal cleanly
